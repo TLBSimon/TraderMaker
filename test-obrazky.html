@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test obrázkov</title>
+<style>body{font:15px system-ui;background:#0b0b0d;color:#eee;padding:20px}
+.r{display:flex;gap:14px;align-items:center;margin:10px 0;padding:10px;border:1px solid #333;border-radius:10px}
+img{width:140px;height:90px;object-fit:cover;border-radius:6px;background:#222}
+.ok{color:#5f5}.bad{color:#f55;font-weight:700}code{color:#D4AF37}</style></head><body>
+<h1>Test obrázkov GP-7A</h1>
+<p>Táto stránka je len diagnostika. Po otestovaní ju môžeš zmazať.</p>
+<div id="out"></div>
+<script>
+var files=["tm-c6b692b653fe.webp","tm-55a2080df25c.webp","tm-ff2f022aff56.webp"];
+var out=document.getElementById("out");
+files.forEach(function(f){
+  var url="/assets/img/"+f, d=document.createElement("div"); d.className="r";
+  d.innerHTML='<img src="'+url+'" alt=""><div><code>'+url+'</code><br><span>kontrolujem…</span></div>';
+  out.appendChild(d);
+  var s=d.querySelector("span"), im=d.querySelector("img");
+  im.onload=function(){s.textContent="OBRÁZOK SA ZOBRAZIL ("+im.naturalWidth+"×"+im.naturalHeight+")";s.className="ok"};
+  im.onerror=function(){s.textContent="OBRÁZOK SA NENAČÍTAL";s.className="bad"};
+  fetch(url,{cache:"no-store"}).then(function(r){s.textContent+=" | HTTP "+r.status+" | "+r.headers.get("content-type")}).catch(function(e){s.textContent+=" | fetch chyba"});
+});
+</script></body></html>

@@ -198,6 +198,11 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 .wxstat.old{color:#E8B923;font-weight:600}
 @media(max-width:560px){.wxgrid{grid-template-columns:1fr 1fr}.wxbox{margin:-70px 14px 30px}}
 </style>
+<meta property="og:title" content="Počasie | Spoveď počasia | TraderMaker">
+<meta property="og:description" content="Päť udalostí: včera, dnes, zajtra. Nie predpoveď. Spoveď.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tradermaker.app/pocasie.html">
+<meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-57790490caf0.jpg">
 </head>
 <body>
 <div class="rain" aria-hidden="true"></div>
@@ -508,6 +513,11 @@ btn.addEventListener('click',()=>{
   /* ---------- /NASTAVENIA ---------- */
 
   var root = document.documentElement;
+  var ISL = { ostrov: 1, zahrada: 1, sud: 1, stanica: 1, majak: 1, pivnica: 1 };
+  function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
+    var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
+    return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
+  }
   var PAGE = root.getAttribute('data-tm-page') || '';
   var TOP = root.getAttribute('data-tm-top') || 'over';   // over | pad | own
   var busy = false, ov = null;
@@ -591,8 +601,8 @@ btn.addEventListener('click',()=>{
       '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
       '<span class="tm-brand">TRADERMAKER</span></div>' +
       (toIndex
-        ? '<a class="tm-home" href="index.html" data-walk data-sk="DOMOV" data-en="HOME">DOMOV</a>'
-        : '<a class="tm-home" href="ostrov.html" data-walk>OSTROV</a>');
+        ? '<a class="tm-home" href="' + U('index') + '" data-walk data-sk="DOMOV" data-en="HOME">DOMOV</a>'
+        : '<a class="tm-home" href="' + U('ostrov') + '" data-walk>OSTROV</a>');
     document.body.insertBefore(h, document.body.firstChild);
     h.querySelectorAll('[data-tmlang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
@@ -604,7 +614,7 @@ btn.addEventListener('click',()=>{
     n.className = 'tm-pill';
     n.setAttribute('aria-label', 'TraderMaker');
     n.innerHTML = PILL.map(function (p) {
-      return '<a href="' + p[0] + '.html" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
+      return '<a href="' + U(p[0]) + '" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
     }).join('');
     document.body.appendChild(n);
     var on = n.querySelector('a.on');
@@ -615,8 +625,8 @@ btn.addEventListener('click',()=>{
     if (!f || !slot) return;
     slot.className = 'tm-walknav';
     slot.innerHTML =
-      '<a href="' + f.back + '.html" data-walk data-sk="SPÄŤ" data-en="BACK">SPÄŤ</a>' +
-      '<a class="primary" href="' + f.next + '.html" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">POKRAČOVAŤ V PRECHÁDZKE</a>';
+      '<a href="' + U(f.back) + '" data-walk data-sk="SPÄŤ" data-en="BACK">SPÄŤ</a>' +
+      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">POKRAČOVAŤ V PRECHÁDZKE</a>';
   }
 
   /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */

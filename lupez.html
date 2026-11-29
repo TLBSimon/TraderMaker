@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="sk" data-tm-page="lupez" data-tm-top="pad">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Organizovaná Lúpež - Katalóg | TraderMaker</title>
+<title>Organized Robbery - Catalogue | TraderMaker</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{--vy:-16px}
@@ -29,7 +29,7 @@ header b{color:#E8B923;letter-spacing:2px}
 .side button{display:flex;align-items:center;gap:7px;background:none;color:rgba(255,255,255,.35);font-size:10px;letter-spacing:.12em}
 .side button i{width:7px;height:7px;border-radius:50%;background:currentColor;transition:.35s}
 .side button.on{color:#E8B923}.side button.on i{box-shadow:0 0 10px #E8B923;transform:scale(1.4)}
-.pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(16,22,42,.82);border:1px solid rgba(232,185,35,.3);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.6);view-transition-name:pill;white-space:nowrap}
+.pill{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(16,22,42,.82);border:1px solid rgba(232,185,35,.3);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.6);view-transition-name:pill;white-space:nowrap}
 .pill button{background:none;color:rgba(255,255,255,.45);padding:10px 13px;border-radius:999px;font-size:10px;letter-spacing:.12em;display:flex;align-items:center;gap:7px;transition:.35s}
 .pill button i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .pill button.on{color:#0A0E1A;background:#E8B923;box-shadow:0 0 18px rgba(232,185,35,.45)}
@@ -39,8 +39,8 @@ header b{color:#E8B923;letter-spacing:2px}
 .hero{text-align:center;padding:14px 0 6px}
 .hero h1{font-size:clamp(28px,6vw,46px);letter-spacing:.06em}
 .hero p{color:#E8B923;font-style:italic;margin-top:6px;font-size:14px}
-.bridge{display:flex;flex-direction:column;align-items:center;gap:8px;margin:26px 0 6px}
-.bridge .go{background:none;border:1px solid #E8B923;color:#E8B923;padding:11px 20px;border-radius:999px;font:700 12px Arial,sans-serif;letter-spacing:.08em}
+.bridge{display:flex;flex-direction:column;align-items:center;gap:12px;margin:26px 0 6px}
+.bridge .go{background:none;border:1px solid #E8B923;color:#E8B923;padding:11px 20px;border-radius:999px;font:700 12px Arial,sans-serif;letter-spacing:.08em;transform:translateY(6px)}
 .bridge .go:hover{background:rgba(232,185,35,.12)}
 .crumbwrap{position:relative;width:70%;height:46px}
 .crumble{width:100%;height:2px;background:linear-gradient(90deg,transparent,#E8B923 20%,#E8B923 45%,rgba(232,185,35,.25) 75%,transparent);-webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 11px,#000 11px 30px,transparent 30px 33px);mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 11px,#000 11px 30px,transparent 30px 33px)}
@@ -148,137 +148,100 @@ body.fade{transition:opacity .175s}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important}}
 </style>
-<style id="tm-walk-css">
-/* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
-html{background:#070E1A}
-#tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
-#tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
-#tm-walk .tm-w-t{font:600 clamp(18px,4vw,26px) Georgia,serif;letter-spacing:.32em;padding-left:.32em;color:#E8E0C8}
-#tm-walk .tm-w-bar{width:min(320px,70vw);height:4px;border-radius:4px;overflow:hidden;background:rgba(232,185,35,.18)}
-#tm-walk .tm-w-bar i{display:block;height:100%;background:#E8B923;transform:scaleX(0);transform-origin:left center}
-#tm-walk.on .tm-w-bar i{transform:scaleX(1);transition:transform 1.1s linear}
-#tm-walk.tm-rm{transition:opacity .2s ease}
-#tm-walk.tm-rm .tm-w-bar{display:none}
-#tm-walk.tm-rm.on .tm-w-bar i{transition:none}
-
-.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
-.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
-.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
-.tm-lang button{min-width:44px;min-height:44px;background:none;border:0;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
-.tm-lang button[aria-pressed="true"]{background:#E8B923;color:#070E1A}
-.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
-.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
-.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
-
-.tm-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:rgba(10,14,26,.92);border:1px solid rgba(232,185,35,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.tm-pill::-webkit-scrollbar{display:none}
-.tm-pill a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.68);text-decoration:none;font:600 10px Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
-.tm-pill a:hover{color:#fff}
-.tm-pill a.on{background:#E8B923;color:#070E1A}
-
-.tm-walknav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:920px;margin:20px auto 0;padding:0 18px}
-.tm-walknav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.08em}
-.tm-walknav a.primary{background:#E8B923;border-color:#E8B923;color:#070E1A}
-.content .tm-walknav{padding:0;margin-top:20px}
-
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-html[data-tm-top="pad"] body{padding-top:62px}
-html:not([data-tm-top="own"]) .live{top:68px!important}
-html[data-tm-top="over"] .hero-text{top:88px!important}
-
-@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
-@media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
-/* ===== /TM-WALK ===== */
-.pill{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
-</style>
+<meta name="description" content="Organized Robbery: a catalogue of three plans on the wall. Not a signal, a plan. You read it and decide for yourself. Information only, not advice.">
+<meta property="og:title" content="Organized Robbery - Catalogue | TraderMaker">
+<meta property="og:description" content="Organized Robbery: a catalogue of three plans on the wall. Not a signal, a plan. You read it and decide for yourself. Information only, not advice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tradermaker.app/en/lupez.html">
+<meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-57790490caf0.jpg">
 </head>
 <body>
-<div class="live" aria-live="polite"><i></i><span>LIVE • LOCKED</span><b id="liveTxt">01 • LÚPEŽ</b></div>
-<nav class="side" aria-label="Strany"><button id="s1" class="on"><i></i><span>01</span></button><button id="s2"><i></i><span>02</span></button></nav>
+<header><div style="display:flex;align-items:center;gap:14px"><b>TRADERMAKER</b><a class="back" href="lupez.html">← Robbery (Lúpež)</a></div><div class="lang" role="group" aria-label="Jazyk / Language"><button type="button" data-l="sk" aria-pressed="false">SK</button><button type="button" data-l="en" aria-pressed="true">EN</button></div></header>
+<div class="live" aria-live="polite"><i></i><span>LIVE • LOCKED</span><b id="liveTxt">01 • ROBBERY</b></div>
+<nav class="side" aria-label="Pages"><button id="s1" class="on"><i></i><span>01</span></button><button id="s2"><i></i><span>02</span></button></nav>
 <div id="sand" aria-hidden="true"></div>
 
 <main id="p1" class="pg">
-<section class="hero"><h1>Organizovaná Lúpež</h1><p>Stránka 1 • Tri plány na stene. Nie signál. Plán.</p></section>
+<section class="hero"><h1>Organized Robbery</h1><p>Page 1 • Three plans on the wall. Not a signal. A plan.</p></section>
 <div id="plans"></div>
 <div class="guide">
-<p class="k">AKO ČÍTAŤ LÚPEŽ?</p><h2>Nie signál. Plán.</h2>
-<p>Nech ti nikto nehovorí, čo máš kliknúť. Tu si prečítaš plán a rozhodneš sa sám.</p>
+<p class="k">HOW TO READ THE ROBBERY?</p><h2>Not a signal. A plan.</h2>
+<p>Let no one tell you what to click. Here you read the plan and decide yourself.</p>
 <div class="rules">
-<div class="rule"><b>1. VSTUP NIE JE SIGNÁL</b><p>Vstup je miesto, kde ten človek rozmýšľa, že pôjde dnu. Nie pokyn, aby si išiel aj ty.</p></div>
-<div class="rule"><b>2. STOP JE BRZDA</b><p>Každá lúpež má stop. Nie preto, že sa bojí. Preto, že vie, kedy odísť.</p></div>
-<div class="rule"><b>3. DIERA JE DAR</b><p>Keď ti niekto nájde dieru v pláne, nie je to hejt. Je to to najcennejšie, čo ti môže dať.</p></div>
+<div class="rule"><b>1. ENTRY IS NOT A SIGNAL</b><p>Entry is the place where that person is thinking about going in. Not an instruction for you to go too.</p></div>
+<div class="rule"><b>2. STOP IS A BRAKE</b><p>Every robbery has a stop. Not because it's afraid. Because it knows when to leave.</p></div>
+<div class="rule"><b>3. A HOLE IS A GIFT</b><p>When someone finds a hole in your plan, it's not hate. It's the most valuable thing they can give you.</p></div>
 </div>
-<p class="end">Prečítaj si 3 plány hore. Nájdi si v nich svoju dieru. A potom prejdi na Zlatú stenu.</p>
+<p class="end">Read the 3 plans above. Find your hole in them. And then go to the Gold Wall.</p>
 </div>
 <div class="trace" id="trace" aria-hidden="true"></div>
-<div class="bridge"><div class="crumbwrap" id="cw" aria-hidden="true"><div class="crumble"></div></div><button class="go" id="goDown">↓ Stránka 2 - Zlatá stena</button></div>
-<div class="pfoot"><span>Organizovaná Lúpež • Katalóg</span><span class="pnum">STRÁNKA 1 z 2</span><span>Ďalej: Zlatá stena ↓</span></div>
-<p class="disc">Len informácie, nie odporúčanie. Rozhoduješ sa sám.</p>
+<div class="bridge"><div class="crumbwrap" id="cw" aria-hidden="true"><div class="crumble"></div></div><button class="go" id="goDown">↓ Page 2 - Gold Wall</button></div>
+<div class="pfoot"><span>Organized Robbery • Catalogue</span><span class="pnum">PAGE 1 of 2</span><span>Next: Gold Wall ↓</span></div>
+<p class="disc">Information only, not advice. You decide.</p>
 </main>
 
 <main id="p2" class="pg" hidden>
-<div class="bridge" style="margin-top:0"><button class="go" id="goUp">↑ Späť na Stránku 1 - Lúpež</button></div>
-<div class="engr"><h2>ZLATÁ STENA</h2><p>NAJVYTRVALEJŠÍ LÚPEŽNÍCI • VYTESANÉ DO ZLATA</p></div>
-<p class="intro">Odmena za vytrvalosť, nie bonus. Zostal si 3 mesiace, tak máš miesto - a garanciu, že ťa uvidia.</p>
+<div class="bridge" style="margin-top:0"><button class="go" id="goUp">↑ Back to Page 1 - Robbery</button></div>
+<div class="engr"><h2>GOLD WALL</h2><p>MOST PERSISTENT ROBBERS • CARVED IN GOLD</p></div>
+<p class="intro">Reward for persistence, not a bonus. You stayed 3 months, so you have a place - and a guarantee you'll be seen.</p>
 <div id="gold"></div>
 <div class="cesta">
-<p class="k">KROK 3 • AKO SA DOSTANEŠ NA ZLATÚ STENU?</p><h2>Nie bonus. Odmena za vytrvalosť.</h2>
-<p>Nedostaneš sa tam preto, že si najlepší. Dostaneš sa tam preto, že si ostal.</p>
+<p class="k">STEP 3 • HOW DO YOU GET ON THE GOLD WALL?</p><h2>Not a bonus. Reward for persistence.</h2>
+<p>You don't get there because you're the best. You get there because you stayed.</p>
 <div class="steps">
-<div class="step"><b>1. ZOSTAŇ 3 MESIACE</b><p>Stály klient. Nie jeden obchod, nie jeden týždeň. 3 mesiace po sebe, myšlienky na stole, bez flexu.</p></div>
-<div class="step"><b>2. 1× ZA MESIAC SI PRIPNEŠ PLÁN</b><p>Na 1 deň, max týždeň. Tvoj plán, tvoja jednotka, tvoja diera. Ostatní ti povedia, kde máš dieru.</p></div>
-<div class="step"><b>3. PO 12h MÔŽE PRÍSŤ ĎALŠÍ</b><p>Tvoj sa posunie nižšie. Nerozpadne sa hneď.</p>
-<div class="md"><div class="m1">PEVNÉ</div><div class="ar">→</div><div class="m2">ZNIČENÉ</div><div class="ar">→</div><div class="m3">PRACH</div></div><div class="mbar"></div><p class="mlab">PRECHOD • NIE SKOK • POSTUPNE</p></div>
+<div class="step"><b>1. STAY 3 MONTHS</b><p>Regular client. Not one trade, not one week. 3 months in a row, ideas on the table, no flex.</p></div>
+<div class="step"><b>2. 1× A MONTH YOU PIN A PLAN</b><p>For 1 day, max a week. Your plan, your unit, your hole. Others will tell you where your hole is.</p></div>
+<div class="step"><b>3. AFTER 12h ANOTHER CAN COME</b><p>Yours moves lower. It doesn't fall apart right away.</p>
+<div class="md"><div class="m1">SOLID</div><div class="ar">→</div><div class="m2">DESTROYED</div><div class="ar">→</div><div class="m3">DUST</div></div><div class="mbar"></div><p class="mlab">TRANSITION • NOT A JUMP • GRADUALLY</p></div>
 </div>
-<p class="end">Marek, Petra, Jano to už spravili. Nie preto, že trafili všetko. Preto, že ostali.</p>
+<p class="end">Marek, Petra, Jano already did it. Not because they hit everything. Because they stayed.</p>
 </div>
-<div class="pfoot"><span>Zlatá stena • Katalóg</span><span class="pnum">STRÁNKA 2 z 2</span><span>↑ Hore je Stránka 1</span></div>
-<p class="disc">Len informácie, nie odporúčanie. Rozhoduješ sa sám.</p>
+<div class="pfoot"><span>Gold Wall • Catalogue</span><span class="pnum">PAGE 2 of 2</span><span>↑ Page 1 is above</span></div>
+<p class="disc">Information only, not advice. You decide.</p>
 </main>
 
-<div data-tm-walknav></div>
-<div class="pill" role="navigation" aria-label="Katalóg">
-<button class="ar" id="prev" aria-label="Stránka 1" disabled>‹</button>
-<button id="b1" class="on"><i></i>01 LÚPEŽ</button><span class="sep">•</span><button id="b2"><i></i>02 ZLATÁ STENA</button>
-<button class="ar" id="next" aria-label="Stránka 2">›</button>
+<div class="pill" role="navigation" aria-label="Catalogue">
+<button class="ar" id="prev" aria-label="Page 1" disabled>‹</button>
+<button id="b1" class="on"><i></i>01 ROBBERY</button><span class="sep">•</span><button id="b2"><i></i>02 GOLD WALL</button>
+<button class="ar" id="next" aria-label="Page 2">›</button>
 </div>
 
 <script>
 const R=Math.random,$=id=>document.getElementById(id);
 const mk=(p,n,f)=>{for(let k=0;k<n;k++){const i=document.createElement('i');f(i,k);p.appendChild(i)}};
-const NL=['VSTUP','VÝSTUP','STOP','RIZIKO'];
+const NL=['ENTRY','EXIT','STOP','RISK'];
 const plans=[
-{t:'XAU / Zlato',u:'🎯 ODSTREĽOVAČ',d:'Čaká na jeden presný výstrel. Jeden vstup, jeden výstup. Žiadny chaos. Ak netrafí, čaká na ďalší deň.',v:['5 000 $','5 200 $','4 950 $','1 %'],
-why:'Vidím múr okolo vstupu. Cena sa oňho opiera a zatiaľ ho nepustila. Ak sa za ním udrží, vidím schodík k 5 200 $. Ak praskne, plán končí skôr, než začal.',
-w:'Zatvorenie sviečky nad múrom a to, že sa cena späť pod neho nevráti.',
-a:[['Ak múr vydrží','idem.'],['Ak praskne','neklikám.'],['Ak príde knot pod 4 950 $','stop je neskoro, nehonim to.']],
-c:'Dnes a tento týždeň. Piatok po 15:00 neklikaj, lebo to skáče.',o:'Zatvorená sviečka pod 4 950 $ alebo veľká správa tesne pred vstupom. Vtedy je plán mŕtvy.'},
-{t:'EUR / USD',u:'🛡 TANKY',d:'Ťažká jednotka. Pomaly sa tlačí cez múr, drží pozíciu. Neuhýba pri prvom náraze.',v:['1,08','1,12','1,07','0,5 %'],
-why:'Euro stojí v bokovke. Stred ma nezaujíma, tam je len šum. Čakám na okraj, nie na stred. Keď prerazí, idem s tým.',
-w:'Potvrdenie na okraji: cena sa od neho odrazí a nezavrie späť do stredu.',
-a:[['Ak okraj vydrží','idem.'],['Ak sa zavrie pod 1,07','neklikám.'],['Ak príde knot pod 1,07','stop je neskoro, nehonim to.']],
-c:'Tento týždeň. V utorok pozor na falošné prerazenie, čakaj na potvrdenie.',o:'Zatvorenie pod 1,07 alebo pohyb bez potvrdenia, ktorý z bokovky urobí chaos.'},
-{t:'BTC',u:'⚡ RÝCHLA ROTA',d:'Rýchlo dnu, rýchlo von. Scalp, malý zisk, preč. Rýchlosť je jej pancier. Nesedí v obchode hodiny.',v:['95 000 $','110 000 $','90 000 $','1 %'],
-why:'Bitcoin ide po schodíkoch. Jeden schod nič, séria všetko. Beriem to ako sériu malých krokov, nie jeden veľký hod. Stop je moja brzda.',
-w:'Či sa schodík drží a či nová dolina zostáva nad stopom.',
-a:[['Ak schodík drží','idem na malý zisk.'],['Ak sa vráti pod posledný schodík','neklikám.'],['Ak príde knot pod 90 000 $','stop je neskoro.']],
-c:'Dnes. V nedeľu večer to lieta, nechoď vtedy rýchlo. Max 2 rýchle vstupy za deň.',o:'Zatvorenie pod 90 000 $ alebo tretí vstup za deň. Vtedy plán nehrá.'}];
-$('plans').innerHTML=plans.map((p,n)=>`<article class="plan"><p class="tag">PLÁN č. ${n+1}</p><h3>${p.t}</h3><span class="chip">JEDNOTKA: ${p.u}</span><p class="ud">${p.d}</p>
+{t:'XAU (Gold) / Gold',u:'🎯 SNIPER',d:'Waits for one precise shot. One entry, one exit. No chaos. If he misses, he waits for the next day.',v:['5 000 $','5 200 $','4 950 $','1 %'],
+why:'I see a wall around the entry. Price is leaning on it and hasn\'t let go yet. If it holds behind it, I see a step to 5 200 $. If it cracks, the plan ends before it started.',
+w:'Candle closing above the wall and price not coming back below it.',
+a:[['If the wall holds','I go.'],['If it cracks','I don\'t click.'],['If a wick comes under 4 950 $','stop is too late, I\'m not chasing it.']],
+c:'Today and this week. Don\'t click on Friday after 15:00, because it jumps.',o:'Closed candle under 4 950 $ or big news right before entry. Then the plan is dead.'},
+{t:'EUR / USD',u:'🛡 TANKS',d:'Heavy unit. Slowly pushes through the wall, holds position. Doesn\'t dodge at the first hit.',v:['1,08','1,12','1,07','0,5 %'],
+why:'Euro is in a sideways range. The middle doesn\'t interest me, there\'s only noise there. I wait for the edge, not the middle. When it breaks through, I go with it.',
+w:'Confirmation at the edge: price bounces off it and doesn\'t close back into the middle.',
+a:[['If the edge holds','I go.'],['If it closes under 1,07','I don\'t click.'],['If a wick comes under 1,07','stop is too late, I\'m not chasing it.']],
+c:'This week. On Tuesday watch out for a false breakout, wait for confirmation.',o:'Closing under 1,07 or a move without confirmation that turns the sideways range into chaos.'},
+{t:'BTC',u:'⚡ FAST SQUAD',d:'Quickly in, quickly out. Scalp, small profit, gone. Speed is its armour. It doesn\'t sit in a trade for hours.',v:['95 000 $','110 000 $','90 000 $','1 %'],
+why:'Bitcoin goes up steps (Schodíky). One step nothing, series everything. I take it as a series of small steps, not one big throw. Stop is my brake.',
+w:'Whether the step holds and whether the new low stays above the stop.',
+a:[['If the step holds','I go for a small profit.'],['If it comes back under the last step','I don\'t click.'],['If a wick comes under 90 000 $','stop is too late.']],
+c:'Today. On Sunday evening it flies, don\'t go fast then. Max 2 fast entries per day.',o:'Closing under 90 000 $ or a third entry in a day. Then the plan is not playing.'}];
+$('plans').innerHTML=plans.map((p,n)=>`<article class="plan"><p class="tag">PLAN NO. ${n+1}</p><h3>${p.t}</h3><span class="chip">UNIT: ${p.u}</span><p class="ud">${p.d}</p>
 <div class="nums">${p.v.map((x,i)=>`<div><small>${NL[i]}</small><b${i==2?' class="st"':''}>${x}</b></div>`).join('')}</div>
-<div class="row"><h4>PREČO</h4><p>${p.why}</p></div><div class="row"><h4>ČO SLEDUJEM</h4><p>${p.w}</p></div>
-<div class="row"><h4>AK → TAK</h4><ul>${p.a.map(x=>`<li><b>${x[0]}</b> → ${x[1]}</li>`).join('')}</ul></div>
-<div class="row"><h4>ČASOVÉ OKNO</h4><p>${p.c}</p></div><div class="row out"><h4>ČO BY MA VYHODILO</h4><p>${p.o}</p></div></article>`).join('');
+<div class="row"><h4>WHY</h4><p>${p.why}</p></div><div class="row"><h4>WHAT I\'M WATCHING</h4><p>${p.w}</p></div>
+<div class="row"><h4>IF → THEN</h4><ul>${p.a.map(x=>`<li><b>${x[0]}</b> → ${x[1]}</li>`).join('')}</ul></div>
+<div class="row"><h4>TIME WINDOW</h4><p>${p.c}</p></div><div class="row out"><h4>WHAT WOULD KICK ME OUT</h4><p>${p.o}</p></div></article>`).join('');
 const CR='<div class="cracks"><svg width="100%" height="100%" viewBox="0 0 400 300" preserveAspectRatio="none"><path pathLength="1" d="M20 0 L80 90 L60 140 L110 200 L90 300 M200 0 L180 70 L230 130 L210 220 L240 300" stroke="rgba(0,0,0,.55)" stroke-width="1.6" fill="none"/><path pathLength="1" d="M0 110 L70 100 L130 145 L200 125 L260 170 L330 150 L400 190 M400 40 L330 70 L280 60 L210 110" stroke="rgba(0,0,0,.5)" stroke-width="1.3" fill="none"/><path pathLength="1" d="M22 0 L82 90 L62 140 L112 200 M0 112 L70 102 L130 147" stroke="rgba(255,243,176,.3)" stroke-width=".7" fill="none"/></svg></div>';
 const gold=[
-{c:'s1',st:'✦ PEVNÉ ZLATO ✦',pin:'📌 PRIPNUTÉ • 1 DEŇ • PEVNÉ ZLATO',tm:'⏳ Zostáva 18h',n:'1. Marek - XAU / Zlato',h:'Stály klient • 3 mesiace • 12 myšlienok • Ani raz neflexoval',u:'🎯 ODSTREĽOVAČ',d:'<b>🎯 Odstreľovač:</b> Čaká na jeden presný výstrel. Jeden vstup, jeden výstup. Žiadny chaos. Ak netrafí, čaká na ďalší deň.',v:['5 000 $','5 200 $','4 950 $','1 %'],w:'Čakám na múr. Ak múr vydrží, idem. Ak praskne, neklikám. Povedzte mi, kde mám dieru.',f:[['Jano','Stop je neskoro, daj si druhý.'],['Petra','V piatok po 15:00 to skáče.'],['Šimon','Rozdeľ na dva vstupy.']]},
-{c:'s2',st:'⚠ ZNIČENÉ • PRASKLINY',pin:'📌 PRED 14h • ZNIČENÉ',tm:'🕰 Posúva sa nižšie',n:'2. Petra - BTC',h:'Stála klientka • 4 mesiace • 18 myšlienok • Séria, nie jeden obchod',u:'⚡ RÝCHLA ROTA',d:'<b>⚡ Rýchla rota:</b> Rýchlo dnu, rýchlo von. Scalp, malý zisk, preč. Rýchlosť je jej pancier. Nesedí v obchode hodiny.',v:['95 000 $','110 000 $','90 000 $','1 %'],w:'Bitcoin ide po schodíkoch. Jeden schod nič, séria všetko. Stop je moja brzda.',f:[['Marek','Pri rýchlej rote je stop príliš ďaleko. Skráť ho.'],['Jano','V nedeľu večer to lieta, nechoď vtedy rýchlo.'],['Šimon','Daj si max 2 rýchle vstupy za deň, nie 10.']]},
-{c:'s3',st:'☁ PRACH • ROZPADÁ SA',pin:'🕰 PRED 5 DŇAMI • PRACH • SPOMIENKA',tm:'',n:'3. Jano - EUR / USD',h:'Stály klient • 5 mesiacov • 22 myšlienok • Bočná konštrukcia',u:'🛡 TANKY',d:'<b>🛡 Tanky:</b> Ťažká jednotka. Pomaly sa tlačí cez múr, drží pozíciu. Neuhýba pri prvom náraze.',v:['1,08','1,12','1,07','0,5 %'],w:'Euro v bokovke. Čakám na okraj, nie na stred. Keď prerazí, idem s tým.',f:[['Petra','Tanky sú pomalé, ale tu si dal príliš malý stop.'],['Marek','Na euro si daj pozor v utorok, falošné prerazenie.'],['Šimon','Tanky + bokovka = čakaj na potvrdenie.']]}];
+{c:'s1',st:'✦ SOLID GOLD ✦',pin:'📌 PINNED • 1 DAY • SOLID GOLD',tm:'⏳ 18h left',n:'1. Marek - XAU / Gold',h:'Regular client • 3 months • 12 ideas • Never flexed once',u:'🎯 SNIPER',d:'<b>🎯 Sniper:</b> Waits for one precise shot. One entry, one exit. No chaos. If he misses, he waits for the next day.',v:['5 000 $','5 200 $','4 950 $','1 %'],w:'I\'m waiting for the wall. If the wall holds, I go. If it cracks, I don\'t click. Tell me where my hole is.',f:[['Jano','Stop is too late, add a second one.'],['Petra','On Friday after 15:00 it jumps.'],['Šimon','Split into two entries.']]},
+{c:'s2',st:'⚠ DESTROYED • CRACKS',pin:'📌 14h AGO • DESTROYED',tm:'🕰 Moving lower',n:'2. Petra - BTC',h:'Regular client • 4 months • 18 ideas • Series, not one trade',u:'⚡ FAST SQUAD',d:'<b>⚡ Fast squad:</b> Quickly in, quickly out. Scalp, small profit, gone. Speed is its armour. It doesn\'t sit in a trade for hours.',v:['95 000 $','110 000 $','90 000 $','1 %'],w:'Bitcoin goes by steps. One step nothing, series everything. Stop is my brake.',f:[['Marek','With a fast squad the stop is too far. Shorten it.'],['Jano','On Sunday evening it flies, don\'t go fast then.'],['Šimon','Give yourself max 2 fast entries a day, not 10.']]},
+{c:'s3',st:'☁ DUST • FALLING APART',pin:'🕰 5 DAYS AGO • DUST • MEMORY',tm:'',n:'3. Jano - EUR / USD',h:'Regular client • 5 months • 22 ideas • Side construction',u:'🛡 TANKS',d:'<b>🛡 Tanks:</b> Heavy unit. Slowly pushes through the wall, holds position. Doesn\'t dodge at the first hit.',v:['1,08','1,12','1,07','0,5 %'],w:'Euro in sideways. I wait for the edge, not the middle. When it breaks through, I go with it.',f:[['Petra','Tanks are slow, but here you set too small a stop.'],['Marek','Watch out for euro on Tuesday, false breakout.'],['Šimon','Tanks + sideways = wait for confirmation.']]}];
 $('gold').innerHTML=gold.map(g=>`<article class="gw ${g.c}"><span class="stamp">${g.st}</span>${g.c=='s1'?'':CR}${g.c=='s3'?'<div class="dust"></div>':''}
 <div class="torn" style="transform:rotate(${g.c=='s1'?-.6:g.c=='s2'?1:-1.2}deg)"><span class="pin">${g.pin}</span>${g.tm?`<span class="late">${g.tm}</span>`:''}
-<h3>${g.n}</h3><p class="hist">${g.h}</p><p class="ul">JEDNOTKA: ${g.u}</p><div class="ud2">${g.d}</div>
+<h3>${g.n}</h3><p class="hist">${g.h}</p><p class="ul">UNIT: ${g.u}</p><div class="ud2">${g.d}</div>
 <div class="gn">${g.v.map((x,i)=>`<div${i==2?' class="st"':''}>${NL[i]}<b>${x}</b></div>`).join('')}</div>
-<p class="why"><b>Prečo:</b> ${g.w}</p>
-<div class="fb"><div>🕳 <b>DIERA - ${g.f[0][0]}:</b> ${g.f[0][1]}</div><div class="w">⚠ <b>VAROVANIE - ${g.f[1][0]}:</b> ${g.f[1][1]}</div><div class="r">💡 <b>ODPORÚČANIE - ${g.f[2][0]}:</b> ${g.f[2][1]}</div></div></div></article>`).join('');
+<p class="why"><b>Why:</b> ${g.w}</p>
+<div class="fb"><div>🕳 <b>HOLE - ${g.f[0][0]}:</b> ${g.f[0][1]}</div><div class="w">⚠ <b>WARNING - ${g.f[1][0]}:</b> ${g.f[1][1]}</div><div class="r">💡 <b>RECOMMENDATION - ${g.f[2][0]}:</b> ${g.f[2][1]}</div></div></div></article>`).join('');
 mk($('trace'),30,i=>{i.style.left=(3+R()*94)+'%';i.style.bottom=(4+R()*40)+'px';i.style.width=i.style.height=(2+R()*2.5)+'px';i.style.animationDelay=(R()*6)+'s'});
 mk($('cw'),10,i=>{i.style.left=(10+R()*80)+'%';i.style.animationDelay=(R()*3.2)+'s'});
 document.querySelectorAll('.dust').forEach(d=>mk(d,18,i=>{i.style.left=(4+R()*92)+'%';i.style.top=(R()*55)+'%';i.style.animationDelay=(R()*3)+'s';i.style.animationDuration=(2.4+R()*1.8)+'s'}));
@@ -289,8 +252,8 @@ function blow(){const s=$('sand');if(reduce)return;s.innerHTML='';const w=innerW
  setTimeout(()=>s.innerHTML='',2000)}
 function swap(n){cur=n;P1.hidden=n!==1;P2.hidden=n!==2;
  $('b1').classList.toggle('on',n===1);$('b2').classList.toggle('on',n===2);$('s1').classList.toggle('on',n===1);$('s2').classList.toggle('on',n===2);
- $('prev').disabled=n===1;$('next').disabled=n===2;$('liveTxt').textContent=n===1?'01 • LÚPEŽ':'02 • ZLATÁ STENA';
- document.title=(n===1?'Organizovaná Lúpež':'Zlatá stena')+' - Katalóg | TraderMaker';
+ $('prev').disabled=n===1;$('next').disabled=n===2;$('liveTxt').textContent=n===1?'01 • ROBBERY':'02 • GOLD WALL';
+ document.title=(n===1?'Organized Robbery':'Gold Wall')+' - Catalogue | TraderMaker';
  if(n===2)$('trace').classList.add('on');window.scrollTo(0,0)}
 function go(n){if(n===cur||busy)return;busy=true;document.documentElement.dataset.dir=n>cur?1:-1;
  if(n===2)blow();
@@ -308,185 +271,5 @@ let ty=0,ab=false,at=false;
 addEventListener('touchstart',e=>{ty=e.touches[0].clientY;ab=atBottom();at=atTop()},{passive:true});
 addEventListener('touchend',e=>{const dy=e.changedTouches[0].clientY-ty;if(cur===1&&ab&&dy<-90)go(2);else if(cur===2&&at&&dy>90)go(1)},{passive:true});
 </script>
-<script id="tm-walk-js">
-/* ===== TM-WALK: spoločný prechod + navigácia + SK/EN (ten istý kód v každom súbore) ===== */
-(function () {
-  'use strict';
-  if (window.TM && window.TM.ready) return;
-
-  /* ---------- NASTAVENIA (tu meň) ---------- */
-  var LANG_KEY = 'tm-lang';
-  var WALK_MS = 1100;                       // trvanie prechodu v ms
-  var PILL = [                              // spodný pill: [súbor bez .html, názov]
-    ['ostrov', 'OSTROV'], ['sud', 'SÚD'], ['zahrada', 'ZÁHRADA'], ['stanica', 'STANICA'],
-    ['majak', 'MAJÁK'], ['pivnica', 'PIVNICA'], ['pocasie', 'POČASIE'],
-    ['trhovisko', 'TRHOVISKO'], ['lupez', 'LÚPEŽ'], ['vestica', 'VEŠTICA']
-  ];
-  var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
-    brana: { back: 'index', next: 'specialna_ponuka' },
-    specialna_ponuka: { back: 'index', next: 'pocasie' },
-    ostrov: { back: 'index', next: 'zahrada' },
-    zahrada: { back: 'pivnica', next: 'sud' },
-    sud: { back: 'zahrada', next: 'stanica' },
-    stanica: { back: 'sud', next: 'majak' },
-    majak: { back: 'stanica', next: 'pivnica' },
-    pivnica: { back: 'majak', next: 'zahrada' },
-    pocasie: { back: 'specialna_ponuka', next: 'trhovisko' },
-    trhovisko: { back: 'pocasie', next: 'lupez' },
-    lupez: { back: 'trhovisko', next: 'vestica' },
-    vestica: { back: 'lupez', next: 'ostrov' }
-  };
-  /* ---------- /NASTAVENIA ---------- */
-
-  var root = document.documentElement;
-  var PAGE = root.getAttribute('data-tm-page') || '';
-  var TOP = root.getAttribute('data-tm-top') || 'over';   // over | pad | own
-  var busy = false, ov = null;
-
-  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
-
-  /* ---------- jazyk ---------- */
-  function getLang() { try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'sk'; } catch (e) { return 'sk'; } }
-  function applyLang(l) {
-    root.lang = l;
-    document.querySelectorAll('[data-sk]').forEach(function (el) {
-      var v = el.getAttribute('data-' + l);
-      if (v !== null) el.textContent = v;
-    });
-    document.querySelectorAll('[data-tmlang]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-tmlang') === l ? 'true' : 'false');
-    });
-  }
-  function setLang(l) {
-    l = l === 'en' ? 'en' : 'sk';
-    try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
-    applyLang(l);
-    document.dispatchEvent(new CustomEvent('tm-lang', { detail: l }));
-  }
-
-  /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
-  function internal(a) {
-    if (!a || !a.getAttribute) return false;
-    var h = a.getAttribute('href');
-    if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
-    if (a.hasAttribute('download') || a.target === '_blank') return false;
-    if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
-    if (!/(\.html?|\/)$/.test(a.pathname)) return false;
-    if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
-    return true;
-  }
-  function mark(scope) {
-    (scope || document).querySelectorAll('a[href]:not([data-walk])').forEach(function (a) {
-      if (internal(a)) a.setAttribute('data-walk', '');
-    });
-  }
-
-  /* ---------- prechod PRECHÁDZKA… ---------- */
-  function makeOverlay() {
-    ov = document.createElement('div');
-    ov.id = 'tm-walk';
-    ov.setAttribute('aria-hidden', 'true');
-    ov.innerHTML = '<div class="tm-w-t">PRECHÁDZKA…</div><div class="tm-w-bar"><i></i></div>';
-    document.body.appendChild(ov);
-  }
-  function walk(url) {
-    if (busy) return;
-    busy = true;
-    var r = reduced();
-    ov.classList.toggle('tm-rm', r);
-    void ov.offsetWidth;                    // zafixuje počiatočný stav lišty (0 %)
-    ov.classList.add('on');
-    setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
-  }
-  document.addEventListener('click', function (e) {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || !(a.hasAttribute('data-walk') || internal(a)) || !internal(a)) return;
-    e.preventDefault();
-    if (a.pathname === location.pathname && a.search === location.search) { window.scrollTo(0, 0); return; }
-    walk(a.href);
-  });
-  window.addEventListener('pageshow', function (e) {
-    if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
-  });
-
-  /* ---------- navigácia ---------- */
-  function buildTop() {
-    if (TOP === 'own' || document.querySelector('.tm-top')) return;
-    var h = document.createElement('header');
-    h.className = 'tm-top';
-    var toIndex = PAGE !== 'index';
-    h.innerHTML =
-      '<div class="tm-left"><div class="tm-lang" role="group" aria-label="Jazyk / Language">' +
-      '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
-      '<span class="tm-brand">TRADERMAKER</span></div>' +
-      (toIndex
-        ? '<a class="tm-home" href="index.html" data-walk data-sk="DOMOV" data-en="HOME">DOMOV</a>'
-        : '<a class="tm-home" href="ostrov.html" data-walk>OSTROV</a>');
-    document.body.insertBefore(h, document.body.firstChild);
-    h.querySelectorAll('[data-tmlang]').forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
-    });
-  }
-  function buildPill() {
-    if (document.querySelector('.tm-pill')) return;
-    var n = document.createElement('nav');
-    n.className = 'tm-pill';
-    n.setAttribute('aria-label', 'TraderMaker');
-    n.innerHTML = PILL.map(function (p) {
-      return '<a href="' + p[0] + '.html" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
-    }).join('');
-    document.body.appendChild(n);
-    var on = n.querySelector('a.on');
-    if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
-  }
-  function buildWalkNav() {
-    var f = FLOW[PAGE], slot = document.querySelector('[data-tm-walknav]');
-    if (!f || !slot) return;
-    slot.className = 'tm-walknav';
-    slot.innerHTML =
-      '<a href="' + f.back + '.html" data-walk data-sk="SPÄŤ" data-en="BACK">SPÄŤ</a>' +
-      '<a class="primary" href="' + f.next + '.html" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">POKRAČOVAŤ V PRECHÁDZKE</a>';
-  }
-
-  /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */
-  function arrive() {
-    if (!document.body.animate) return;
-    if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
-    var hero = document.querySelector('[data-tm-hero]') || document.querySelector('.stage') ||
-      document.querySelector('.hero > img') || document.querySelector('.hero') ||
-      document.querySelector('main section') || document.querySelector('.gate') || document.querySelector('.card');
-    if (hero) hero.animate([{ scale: 1.08 }, { scale: 1 }], { duration: 2400, easing: 'cubic-bezier(.22,1,.36,1)' });
-    var sel = '[data-tm-fade],.hero-text>*,.hero h1,.hero .en,.hero .line,.hero .slip,.hero .what,.content,.truth,.gate,.card,.tm-walknav';
-    var list = [].slice.call(document.querySelectorAll(sel)).filter(function (el, i, all) {
-      var r = el.getBoundingClientRect();
-      if (r.top > innerHeight * 1.2) return false;
-      return !all.some(function (o) { return o !== el && o.contains(el); });
-    }).slice(0, 10);
-    list.forEach(function (el, i) {
-      el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
-        { duration: 600, delay: i * 80, easing: 'ease-out', fill: 'backwards' });
-    });
-  }
-
-  /* ---------- štart ---------- */
-  makeOverlay();
-  buildTop();
-  buildPill();
-  buildWalkNav();
-  applyLang(getLang());
-  mark();
-  var t = 0;
-  if (window.MutationObserver) {
-    new MutationObserver(function () { clearTimeout(t); t = setTimeout(mark, 150); })
-      .observe(document.body, { childList: true, subtree: true });
-  }
-  requestAnimationFrame(arrive);
-
-  window.TM = { ready: true, walk: walk, lang: getLang, setLang: setLang };
-})();
-/* ===== /TM-WALK ===== */
-</script>
-</body>
+<script>document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.lang button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});document.documentElement.lang=b.getAttribute('data-l');});});</script></body>
 </html>

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="sk" data-tm-page="trhovisko" data-tm-top="pad">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2B1D0E">
-<title>Trhovisko – The Market Cabin – TraderMaker</title>
-<meta name="description" content="Trhovisko: drevená chata, kde sa nezdieľajú peniaze, ale to, čo si videl, myslel, urobil a naučil sa. Len informácie, nie odporúčanie.">
+<title>Marketplace (Trhovisko) – The Market Cabin – TraderMaker</title>
+<meta name="description" content="Marketplace (Trhovisko): one wooden cabin where you don't share money, but what you saw, thought, did and learned. Information only, not advice.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛖%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -111,7 +111,7 @@ footer .legal{margin-top:8px;color:#CDBE9C}
 footer a{display:inline-block;margin-top:16px;color:var(--gold);padding:8px 4px}
 
 
-/* --- LESY A HORY OŽÍVAJÚ - dizajn ostáva --- */
+/* --- FORESTS AND MOUNTAINS COME ALIVE - design stays --- */
 @keyframes birdFly{0%{left:-12%;top:8%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:112%;top:14%;opacity:0}}
 @keyframes birdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes leafFall{0%{transform:translateY(-20px) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(520px) rotate(320deg) translateX(30px);opacity:0}}
@@ -154,51 +154,20 @@ footer a{display:inline-block;margin-top:16px;color:var(--gold);padding:8px 4px}
 
 @media (max-width:520px){.when{margin-left:0;width:100%}}
 </style>
-<style id="tm-walk-css">
-/* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
-html{background:#070E1A}
-#tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
-#tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
-#tm-walk .tm-w-t{font:600 clamp(18px,4vw,26px) Georgia,serif;letter-spacing:.32em;padding-left:.32em;color:#E8E0C8}
-#tm-walk .tm-w-bar{width:min(320px,70vw);height:4px;border-radius:4px;overflow:hidden;background:rgba(232,185,35,.18)}
-#tm-walk .tm-w-bar i{display:block;height:100%;background:#E8B923;transform:scaleX(0);transform-origin:left center}
-#tm-walk.on .tm-w-bar i{transform:scaleX(1);transition:transform 1.1s linear}
-#tm-walk.tm-rm{transition:opacity .2s ease}
-#tm-walk.tm-rm .tm-w-bar{display:none}
-#tm-walk.tm-rm.on .tm-w-bar i{transition:none}
-
-.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
-.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
-.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
-.tm-lang button{min-width:44px;min-height:44px;background:none;border:0;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
-.tm-lang button[aria-pressed="true"]{background:#E8B923;color:#070E1A}
-.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
-.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
-.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
-
-.tm-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:rgba(10,14,26,.92);border:1px solid rgba(232,185,35,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.tm-pill::-webkit-scrollbar{display:none}
-.tm-pill a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.68);text-decoration:none;font:600 10px Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
-.tm-pill a:hover{color:#fff}
-.tm-pill a.on{background:#E8B923;color:#070E1A}
-
-.tm-walknav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:920px;margin:20px auto 0;padding:0 18px}
-.tm-walknav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.08em}
-.tm-walknav a.primary{background:#E8B923;border-color:#E8B923;color:#070E1A}
-.content .tm-walknav{padding:0;margin-top:20px}
-
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-html[data-tm-top="pad"] body{padding-top:62px}
-html:not([data-tm-top="own"]) .live{top:68px!important}
-html[data-tm-top="over"] .hero-text{top:88px!important}
-
-@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
-@media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
-/* ===== /TM-WALK ===== */
-</style>
+<meta property="og:title" content="Marketplace (Trhovisko) – The Market Cabin – TraderMaker">
+<meta property="og:description" content="Marketplace (Trhovisko): one wooden cabin where you don&#x27;t share money, but what you saw, thought, did and learned. Information only, not advice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tradermaker.app/en/trhovisko.html">
+<meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-57790490caf0.jpg">
 </head>
 <body>
 
+<div class="beam">
+  <a class="brand" href="/">TraderMaker</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="sk" aria-pressed="false">SK</button><span aria-hidden="true">|</span><button type="button" data-lang="en" aria-pressed="true">EN</button>
+  </div>
+</div>
 
 <header class="hero">
   <div class="forest-life" aria-hidden="true">
@@ -209,10 +178,10 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   </div>
   <div class="hero-text">
     <div class="sign">
-      <h1>TRHOVISKO</h1>
+      <h1>MARKETPLACE (Trhovisko)</h1>
       <span class="sub">The Market Cabin</span>
     </div>
-    <p class="lead" data-i18n="lead">Jedna drevená chata, kde sa nezdieľajú peniaze, ale to, čo si videl, myslel, urobil a naučil sa.</p>
+    <p class="lead" data-i18n="lead">One wooden cabin where you don't share money, but what you saw, thought, did and learned.</p>
   </div>
 
   <svg id="scene" viewBox="0 150 1200 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
@@ -291,28 +260,28 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <main class="table">
   <div class="wrap">
     <section class="composer" aria-labelledby="ctitle">
-      <h2 id="ctitle" data-i18n="ctitle">Polož na stôl svoju myšlienku</h2>
+      <h2 id="ctitle" data-i18n="ctitle">Put your idea on the table</h2>
       <form id="form" novalidate>
-        <div class="types" role="group" aria-label="Typ príspevku" id="ctypes">
-          <button type="button" class="chip" data-ctype="saw" data-i18n="saw" aria-pressed="false">Videl som</button>
-          <button type="button" class="chip" data-ctype="thought" data-i18n="thought" aria-pressed="true">Myslel som</button>
-          <button type="button" class="chip" data-ctype="did" data-i18n="did" aria-pressed="false">Urobil som</button>
-          <button type="button" class="chip" data-ctype="learned" data-i18n="learned" aria-pressed="false">Naučil som sa</button>
+        <div class="types" role="group" aria-label="Post type" id="ctypes">
+          <button type="button" class="chip" data-ctype="saw" data-i18n="saw" aria-pressed="false">I saw</button>
+          <button type="button" class="chip" data-ctype="thought" data-i18n="thought" aria-pressed="true">I thought</button>
+          <button type="button" class="chip" data-ctype="did" data-i18n="did" aria-pressed="false">I did</button>
+          <button type="button" class="chip" data-ctype="learned" data-i18n="learned" aria-pressed="false">I learned</button>
         </div>
-        <textarea id="ctext" maxlength="280" rows="3" data-i18n-ph="ph" placeholder="Čo si videl, myslel, urobil alebo sa naučil?" aria-label="Príspevok"></textarea>
+        <textarea id="ctext" maxlength="280" rows="3" data-i18n-ph="ph" placeholder="What did you see, think, do or learn?" aria-label="Post"></textarea>
         <div class="composer-foot">
-          <button type="submit" class="put" data-i18n="put">Polož na stôl</button>
+          <button type="submit" class="put" data-i18n="put">Put on the table</button>
           <p class="note" id="note" role="status" aria-live="polite"></p>
         </div>
       </form>
     </section>
 
     <div class="filters" role="group" aria-label="Filter" id="filters">
-      <button type="button" class="chip" data-filter="all" data-i18n="all" aria-pressed="true">Všetko</button>
-      <button type="button" class="chip" data-filter="saw" data-i18n="saw" aria-pressed="false">Videl som</button>
-      <button type="button" class="chip" data-filter="thought" data-i18n="thought" aria-pressed="false">Myslel som</button>
-      <button type="button" class="chip" data-filter="did" data-i18n="did" aria-pressed="false">Urobil som</button>
-      <button type="button" class="chip" data-filter="learned" data-i18n="learned" aria-pressed="false">Naučil som sa</button>
+      <button type="button" class="chip" data-filter="all" data-i18n="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="saw" data-i18n="saw" aria-pressed="false">I saw</button>
+      <button type="button" class="chip" data-filter="thought" data-i18n="thought" aria-pressed="false">I thought</button>
+      <button type="button" class="chip" data-filter="did" data-i18n="did" aria-pressed="false">I did</button>
+      <button type="button" class="chip" data-filter="learned" data-i18n="learned" aria-pressed="false">I learned</button>
     </div>
 
     <div id="feed"></div>
@@ -321,17 +290,16 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
 <section class="rules">
   <div class="plaque">
-    <p data-i18n="r1">Trhovisko je jedna drevená chata, kde si ľudia hovoria, čo videli, mysleli, urobili a naučili sa.</p>
-    <p data-i18n="r2">Nie je to miesto na predvádzanie: bez peňazí, bez áut, bez lambo, a kto flexuje, ide preč, lebo keď to tu niekto podpáli, všetci sme zhoreli.</p>
-    <p class="msg" data-i18n="r3">Príď, polož na stôl svoju myšlienku, sme v tom spolu.</p>
+    <p data-i18n="r1">Marketplace is one wooden cabin where people tell each other what they saw, thought, did and learned.</p>
+    <p data-i18n="r2">It's not a place for showing off: no money, no cars, no lambo, and whoever flexes goes away, because if someone sets fire here, we all burned.</p>
+    <p class="msg" data-i18n="r3">Come, put your idea on the table, we're in this together.</p>
   </div>
 </section>
 
-<div data-tm-walknav></div>
 <footer>
-  <p class="disc" data-i18n="disc">Len informácie, nie odporúčanie. Rozhoduješ sa sám.</p>
+  <p class="disc" data-i18n="disc">Information only, not advice. You decide.</p>
   <p class="legal">Šimon Čierťaský - TradeMaker, IČO 57 992 291, Bratislava, tradermaker.app</p>
-  <a data-walk href="index.html" data-i18n="back">Späť na TraderMaker</a>
+  <a href="/" data-i18n="back">Back to TraderMaker</a>
 </footer>
 
 <script>
@@ -391,34 +359,34 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       r2:'Nie je to miesto na predvádzanie: bez peňazí, bez áut, bez lambo, a kto flexuje, ide preč, lebo keď to tu niekto podpáli, všetci sme zhoreli.',
       r3:'Príď, polož na stôl svoju myšlienku, sme v tom spolu.',
       disc:'Len informácie, nie odporúčanie. Rozhoduješ sa sám.',back:'Späť na TraderMaker'},
-    en:{lead:'One wooden cabin where we share what we saw, thought, did and learned, not money.',
-      ctitle:'Put your thought on the table',saw:'I saw',thought:'I thought',did:'I did',learned:'I learned',
-      ph:'What did you see, think, do or learn?',put:'Put it on the table',all:'All',agree:'I agree',differ:'I see it differently',
-      empty:'Write at least one sentence.',flex:'This belongs outside the cabin. Write what you saw, thought, did or learned, without money figures and without cars.',
+    en:{lead:'One wooden cabin where you don\'t share money, but what you saw, thought, did and learned.',
+      ctitle:'Put your idea on the table',saw:'I saw',thought:'I thought',did:'I did',learned:'I learned',
+      ph:'What did you see, think, do or learn?',put:'Put on the table',all:'All',agree:'I agree',differ:'I think differently',
+      empty:'Write at least a sentence.',flex:'This belongs outside the cabin. Write what you saw, thought, did or learned, without money numbers and without cars.',
       now:'just now',you:'You',
-      r1:'Trhovisko is one wooden cabin where people tell each other what they saw, thought, did and learned.',
-      r2:'It is not a place to show off: no money, no cars, no lambo, and whoever flexes leaves, because if someone sets this place on fire, we all burn.',
-      r3:'Come in, put your thought on the table, we are in this together.',
-      disc:'Information only, not a recommendation. You decide for yourself.',back:'Back to TraderMaker'}
+      r1:'Marketplace is one wooden cabin where people tell each other what they saw, thought, did and learned.',
+      r2:'It\'s not a place for showing off: no money, no cars, no lambo, and whoever flexes goes away, because if someone sets fire here, we all burned.',
+      r3:'Come, put your idea on the table, we\'re in this together.',
+      disc:'Information only, not advice. You decide.',back:'Back to TraderMaker'}
   };
   var posts=[
     {id:1,type:'did',who:'Marek',when:{sk:'dnes',en:'today'},
-     title:{sk:'Obchod, čo som neurobil',en:'The trade I didn’t take'},
-     text:{sk:'Videl som XAU na supporte, čakal som, nedočkal som, neklikol som. A to je win.',en:'I saw XAU at support, waited, it never came, I didn’t click. And that’s a win.'},a:0,d:0,mine:null},
+     title:{sk:'Obchod, čo som neurobil',en:'The trade I didn\'t take'},
+     text:{sk:'Videl som XAU na supporte, čakal som, nedočkal som, neklikol som. A to je win.',en:'I saw XAU on support, I waited, I didn\'t get it, I didn\'t click. And that\'s a win.'},a:0,d:0,mine:null},
     {id:2,type:'did',who:'Simona',when:{sk:'dnes',en:'today'},
      title:{sk:'Pravidlo je šéf',en:'The rule is the boss'},
-     text:{sk:'Pocit mi hovoril klikni, pravidlo hovorilo čakaj. Poslúchla som pravidlo.',en:'My gut said click, my rule said wait. I followed the rule.'},a:0,d:0,mine:null},
+     text:{sk:'Pocit mi hovoril klikni, pravidlo hovorilo čakaj. Poslúchla som pravidlo.',en:'Feeling told me click, rule told me wait. I listened to the rule.'},a:0,d:0,mine:null},
     {id:3,type:'saw',who:'Tomáš',when:{sk:'dnes',en:'today'},
-     title:{sk:'Nudný deň',en:'A boring day'},
-     text:{sk:'EUR/USD sa celý deň držalo v úzkom pásme. Pozeral som a nič som nerobil. Aj nuda je informácia.',en:'EUR/USD stayed in a tight range all day. I watched and did nothing. Boredom is information too.'},a:0,d:0,mine:null},
+     title:{sk:'Nudný deň',en:'Boring day'},
+     text:{sk:'EUR/USD sa celý deň držalo v úzkom pásme. Pozeral som a nič som nerobil. Aj nuda je informácia.',en:'EUR/USD stayed in a narrow range all day. I watched and did nothing. Even boredom is information.'},a:0,d:0,mine:null},
     {id:4,type:'thought',who:'Šimon',when:{sk:'včera',en:'yesterday'},
-     title:{sk:'Séria je viac',en:'The series is more'},
-     text:{sk:'Jeden obchod nič neznamená. Séria znamená všetko.',en:'One trade means nothing. The series means everything.'},a:0,d:0,mine:null},
+     title:{sk:'Séria je viac',en:'Series is more'},
+     text:{sk:'Jeden obchod nič neznamená. Séria znamená všetko.',en:'One trade means nothing. Series means everything.'},a:0,d:0,mine:null},
     {id:5,type:'learned',who:'Petra',when:{sk:'včera',en:'yesterday'},
      title:{sk:'Čo som sa naučila',en:'What I learned'},
-     text:{sk:'Obchod, čo som neurobila, ma naučil viac ako obchod, čo som urobila.',en:'The trade I didn’t take taught me more than the trade I did.'},a:0,d:0,mine:null}
+     text:{sk:'Obchod, čo som neurobila, ma naučil viac ako obchod, čo som urobila.',en:'The trade I didn\'t take taught me more than the trade I did.'},a:0,d:0,mine:null}
   ];
-  var L=(function(){ try { return localStorage.getItem('tm-lang') === 'en' ? 'en' : 'sk'; } catch(e){ return 'sk'; } })(), filter='all', ctype='thought', nextId=100;
+  var L='en', filter='all', ctype='thought', nextId=100;
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function cnt(n){return n>0?'<i>'+n+'</i>':''}
@@ -447,7 +415,9 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     render();
   }
 
-  document.addEventListener('tm-lang',function(e){L=e.detail==='en'?'en':'sk';applyLang()});
+  document.querySelectorAll('[data-lang]').forEach(function(b){
+    b.addEventListener('click',function(){L=b.getAttribute('data-lang');applyLang()});
+  });
   document.getElementById('ctypes').addEventListener('click',function(e){
     var b=e.target.closest('[data-ctype]'); if(!b)return; ctype=b.getAttribute('data-ctype');
     this.querySelectorAll('[data-ctype]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
@@ -481,186 +451,6 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
   applyLang();
 })();
-</script>
-<script id="tm-walk-js">
-/* ===== TM-WALK: spoločný prechod + navigácia + SK/EN (ten istý kód v každom súbore) ===== */
-(function () {
-  'use strict';
-  if (window.TM && window.TM.ready) return;
-
-  /* ---------- NASTAVENIA (tu meň) ---------- */
-  var LANG_KEY = 'tm-lang';
-  var WALK_MS = 1100;                       // trvanie prechodu v ms
-  var PILL = [                              // spodný pill: [súbor bez .html, názov]
-    ['ostrov', 'OSTROV'], ['sud', 'SÚD'], ['zahrada', 'ZÁHRADA'], ['stanica', 'STANICA'],
-    ['majak', 'MAJÁK'], ['pivnica', 'PIVNICA'], ['pocasie', 'POČASIE'],
-    ['trhovisko', 'TRHOVISKO'], ['lupez', 'LÚPEŽ'], ['vestica', 'VEŠTICA']
-  ];
-  var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
-    brana: { back: 'index', next: 'specialna_ponuka' },
-    specialna_ponuka: { back: 'index', next: 'pocasie' },
-    ostrov: { back: 'index', next: 'zahrada' },
-    zahrada: { back: 'pivnica', next: 'sud' },
-    sud: { back: 'zahrada', next: 'stanica' },
-    stanica: { back: 'sud', next: 'majak' },
-    majak: { back: 'stanica', next: 'pivnica' },
-    pivnica: { back: 'majak', next: 'zahrada' },
-    pocasie: { back: 'specialna_ponuka', next: 'trhovisko' },
-    trhovisko: { back: 'pocasie', next: 'lupez' },
-    lupez: { back: 'trhovisko', next: 'vestica' },
-    vestica: { back: 'lupez', next: 'ostrov' }
-  };
-  /* ---------- /NASTAVENIA ---------- */
-
-  var root = document.documentElement;
-  var PAGE = root.getAttribute('data-tm-page') || '';
-  var TOP = root.getAttribute('data-tm-top') || 'over';   // over | pad | own
-  var busy = false, ov = null;
-
-  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
-
-  /* ---------- jazyk ---------- */
-  function getLang() { try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'sk'; } catch (e) { return 'sk'; } }
-  function applyLang(l) {
-    root.lang = l;
-    document.querySelectorAll('[data-sk]').forEach(function (el) {
-      var v = el.getAttribute('data-' + l);
-      if (v !== null) el.textContent = v;
-    });
-    document.querySelectorAll('[data-tmlang]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-tmlang') === l ? 'true' : 'false');
-    });
-  }
-  function setLang(l) {
-    l = l === 'en' ? 'en' : 'sk';
-    try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
-    applyLang(l);
-    document.dispatchEvent(new CustomEvent('tm-lang', { detail: l }));
-  }
-
-  /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
-  function internal(a) {
-    if (!a || !a.getAttribute) return false;
-    var h = a.getAttribute('href');
-    if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
-    if (a.hasAttribute('download') || a.target === '_blank') return false;
-    if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
-    if (!/(\.html?|\/)$/.test(a.pathname)) return false;
-    if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
-    return true;
-  }
-  function mark(scope) {
-    (scope || document).querySelectorAll('a[href]:not([data-walk])').forEach(function (a) {
-      if (internal(a)) a.setAttribute('data-walk', '');
-    });
-  }
-
-  /* ---------- prechod PRECHÁDZKA… ---------- */
-  function makeOverlay() {
-    ov = document.createElement('div');
-    ov.id = 'tm-walk';
-    ov.setAttribute('aria-hidden', 'true');
-    ov.innerHTML = '<div class="tm-w-t">PRECHÁDZKA…</div><div class="tm-w-bar"><i></i></div>';
-    document.body.appendChild(ov);
-  }
-  function walk(url) {
-    if (busy) return;
-    busy = true;
-    var r = reduced();
-    ov.classList.toggle('tm-rm', r);
-    void ov.offsetWidth;                    // zafixuje počiatočný stav lišty (0 %)
-    ov.classList.add('on');
-    setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
-  }
-  document.addEventListener('click', function (e) {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || !(a.hasAttribute('data-walk') || internal(a)) || !internal(a)) return;
-    e.preventDefault();
-    if (a.pathname === location.pathname && a.search === location.search) { window.scrollTo(0, 0); return; }
-    walk(a.href);
-  });
-  window.addEventListener('pageshow', function (e) {
-    if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
-  });
-
-  /* ---------- navigácia ---------- */
-  function buildTop() {
-    if (TOP === 'own' || document.querySelector('.tm-top')) return;
-    var h = document.createElement('header');
-    h.className = 'tm-top';
-    var toIndex = PAGE !== 'index';
-    h.innerHTML =
-      '<div class="tm-left"><div class="tm-lang" role="group" aria-label="Jazyk / Language">' +
-      '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
-      '<span class="tm-brand">TRADERMAKER</span></div>' +
-      (toIndex
-        ? '<a class="tm-home" href="index.html" data-walk data-sk="DOMOV" data-en="HOME">DOMOV</a>'
-        : '<a class="tm-home" href="ostrov.html" data-walk>OSTROV</a>');
-    document.body.insertBefore(h, document.body.firstChild);
-    h.querySelectorAll('[data-tmlang]').forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
-    });
-  }
-  function buildPill() {
-    if (document.querySelector('.tm-pill')) return;
-    var n = document.createElement('nav');
-    n.className = 'tm-pill';
-    n.setAttribute('aria-label', 'TraderMaker');
-    n.innerHTML = PILL.map(function (p) {
-      return '<a href="' + p[0] + '.html" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
-    }).join('');
-    document.body.appendChild(n);
-    var on = n.querySelector('a.on');
-    if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
-  }
-  function buildWalkNav() {
-    var f = FLOW[PAGE], slot = document.querySelector('[data-tm-walknav]');
-    if (!f || !slot) return;
-    slot.className = 'tm-walknav';
-    slot.innerHTML =
-      '<a href="' + f.back + '.html" data-walk data-sk="SPÄŤ" data-en="BACK">SPÄŤ</a>' +
-      '<a class="primary" href="' + f.next + '.html" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">POKRAČOVAŤ V PRECHÁDZKE</a>';
-  }
-
-  /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */
-  function arrive() {
-    if (!document.body.animate) return;
-    if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
-    var hero = document.querySelector('[data-tm-hero]') || document.querySelector('.stage') ||
-      document.querySelector('.hero > img') || document.querySelector('.hero') ||
-      document.querySelector('main section') || document.querySelector('.gate') || document.querySelector('.card');
-    if (hero) hero.animate([{ scale: 1.08 }, { scale: 1 }], { duration: 2400, easing: 'cubic-bezier(.22,1,.36,1)' });
-    var sel = '[data-tm-fade],.hero-text>*,.hero h1,.hero .en,.hero .line,.hero .slip,.hero .what,.content,.truth,.gate,.card,.tm-walknav';
-    var list = [].slice.call(document.querySelectorAll(sel)).filter(function (el, i, all) {
-      var r = el.getBoundingClientRect();
-      if (r.top > innerHeight * 1.2) return false;
-      return !all.some(function (o) { return o !== el && o.contains(el); });
-    }).slice(0, 10);
-    list.forEach(function (el, i) {
-      el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
-        { duration: 600, delay: i * 80, easing: 'ease-out', fill: 'backwards' });
-    });
-  }
-
-  /* ---------- štart ---------- */
-  makeOverlay();
-  buildTop();
-  buildPill();
-  buildWalkNav();
-  applyLang(getLang());
-  mark();
-  var t = 0;
-  if (window.MutationObserver) {
-    new MutationObserver(function () { clearTimeout(t); t = setTimeout(mark, 150); })
-      .observe(document.body, { childList: true, subtree: true });
-  }
-  requestAnimationFrame(arrive);
-
-  window.TM = { ready: true, walk: walk, lang: getLang, setLang: setLang };
-})();
-/* ===== /TM-WALK ===== */
 </script>
 </body>
 </html>

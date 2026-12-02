@@ -147,6 +147,22 @@ body.fade{transition:opacity .175s}
  .live{font-size:8px;padding:6px 9px}.torn{padding:20px 14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important}}
+
+/* --- LASERY V POZADÍ (bankový trezor) --- */
+.lasers{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(239,68,68,.11),transparent 60%)}
+.lasers i{position:absolute;height:2px;width:160vmax;left:-30vmax;background:linear-gradient(90deg,transparent,#EF4444 15%,#FF6B6B 50%,#EF4444 85%,transparent);box-shadow:0 0 8px #EF4444,0 0 22px rgba(239,68,68,.5);opacity:.45;transform-origin:0 50%}
+.lasers i:nth-child(1){top:14%;transform:rotate(-8deg);animation:lzA 9s ease-in-out infinite alternate}
+.lasers i:nth-child(2){top:34%;transform:rotate(6deg);animation:lzB 11s ease-in-out infinite alternate}
+.lasers i:nth-child(3){top:58%;transform:rotate(-4deg);animation:lzA 13s ease-in-out -4s infinite alternate}
+.lasers i:nth-child(4){top:78%;transform:rotate(10deg);animation:lzB 10s ease-in-out -2s infinite alternate}
+.lasers i:nth-child(5){top:92%;transform:rotate(-12deg);animation:lzA 12s ease-in-out -6s infinite alternate;opacity:.33}
+.lasers i:nth-child(6){top:-4%;transform:rotate(18deg);animation:lzB 15s ease-in-out -8s infinite alternate;opacity:.29}
+@keyframes lzA{from{transform:rotate(-14deg) translateY(-24px)}to{transform:rotate(4deg) translateY(30px)}}
+@keyframes lzB{from{transform:rotate(14deg) translateY(26px)}to{transform:rotate(-6deg) translateY(-28px)}}
+.lasers b{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(239,68,68,.03) 3px 4px);animation:lzFlick 5s steps(1) infinite}
+@keyframes lzFlick{0%,92%,100%{opacity:1}94%{opacity:.4}96%{opacity:1}98%{opacity:.6}}
+.pg,.tm-walknav{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.lasers i{animation:none!important}}
 </style>
 <style id="tm-walk-css">
 /* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
@@ -199,6 +215,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-57790490caf0.jpg">
 </head>
 <body>
+<div class="lasers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
 <div class="live" aria-live="polite"><i></i><span>LIVE • LOCKED</span><b id="liveTxt">01 • LÚPEŽ</b></div>
 <nav class="side" aria-label="Strany"><button id="s1" class="on"><i></i><span>01</span></button><button id="s2"><i></i><span>02</span></button></nav>
 <div id="sand" aria-hidden="true"></div>
@@ -345,7 +362,7 @@ addEventListener('touchend',e=>{const dy=e.changedTouches[0].clientY-ty;if(cur==
   /* ---------- /NASTAVENIA ---------- */
 
   var root = document.documentElement;
-  var ISL = { ostrov: 1, zahrada: 1, sud: 1, stanica: 1, majak: 1, pivnica: 1 };
+  var ISL = {};
   function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
     var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
     return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';

@@ -192,6 +192,31 @@ a:hover{color:#fff}
   html{scroll-behavior:auto}
 }
 </style>
+<style id="ves-live-css">
+/* --- ŽIVÉ KARTY: farba a štýl podľa smeru predpokladov a čerstvosti --- */
+.cards .card{--ac:#A855F7;border-color:color-mix(in srgb,var(--ac) 60%,transparent);border-left-color:var(--ac);animation:cardIn .7s ease both,moodPulse 5s ease-in-out infinite}
+.cards .card .tag{background:var(--ac);color:#0A0E1A}
+@keyframes moodPulse{0%,100%{box-shadow:0 0 26px color-mix(in srgb,var(--ac) 14%,transparent),0 8px 24px rgba(0,0,0,.45)}50%{box-shadow:0 0 38px color-mix(in srgb,var(--ac) 34%,transparent),0 8px 24px rgba(0,0,0,.45)}}
+.card[data-mood="up"]{--ac:#22C55E;background:linear-gradient(160deg,rgba(34,197,94,.13),rgba(18,14,38,.86) 45%)}
+.card[data-mood="down"]{--ac:#F43F5E;background:linear-gradient(160deg,rgba(244,63,94,.14),rgba(18,14,38,.86) 45%);border-radius:14px 3px 14px 3px}
+.card[data-mood="flat"]{--ac:#A855F7}
+.card[data-mood="stale"]{--ac:#8B8FA3;background:rgba(18,14,38,.7);border-style:dashed;border-left-style:solid;filter:saturate(.55);animation:cardIn .7s ease both}
+.card.feature{border-color:var(--ac);padding:26px 24px 22px}
+.card.feature h2{background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none;color:#fff}
+.card h2 .ar{color:var(--ac);margin-right:8px}
+.vage{font-size:12.5px;color:var(--muted);margin:-4px 0 10px}
+.vlive{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:0 0 12px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:10px;font-size:14px;background:rgba(255,255,255,.04)}
+.vlive b{font-family:var(--serif);font-size:19px;color:#fff}
+.vlive small{color:var(--muted);font-size:12px}
+.vfc{list-style:none;margin:0 0 12px;display:grid;gap:6px}
+.vfc li{font-size:14px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.04);border-left:2px solid color-mix(in srgb,var(--ac) 70%,transparent)}
+.vfc li b{color:#fff}
+.vfc li span{color:var(--muted);font-size:12.5px}
+.vfc li a{font-size:12.5px;white-space:nowrap}
+.vfc li em{color:#F0ABFC;font-size:12px;font-style:normal}
+.vmeta{margin-top:12px;font-size:12.5px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.cards .card{animation:none!important}}
+</style>
 <style id="tm-walk-css">
 /* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
 html{background:#070E1A}
@@ -298,64 +323,13 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
 <div class="stage">
   <aside class="wall" aria-hidden="true">
-    <div class="poster p1"><b data-sk="Zlato na 5 200 $?" data-en="Gold at $5,200?">Zlato na 5 200 $?</b><span data-sk="Kto veští? Bloomberg. A čo ty?" data-en="Who says so? Bloomberg. And you?">Kto veští? Bloomberg. A čo ty?</span></div>
+    <div class="poster p1"><b data-sk="Zlato na 4 800 $?" data-en="Gold at $4,800?">Zlato na 4 800 $?</b><span data-sk="Kto veští? Goldman Sachs. A čo ty?" data-en="Who says so? Goldman Sachs. And you?">Kto veští? Goldman Sachs. A čo ty?</span></div>
     <div class="poster p2"><b data-sk="Nikomu neverím." data-en="I trust no one.">Nikomu neverím.</b><span data-sk="Ani tejto stránke. Over si to." data-en="Not even this page. Check it yourself.">Ani tejto stránke. Over si to.</span></div>
   </aside>
 
   <main class="main">
-    <div class="cards">
-
-      <article class="card feature">
-        <span class="tag" data-sk="Hlavná veštba" data-en="Main prediction">Hlavná veštba</span>
-        <h2 data-sk="Zlato (XAU): 5 200 $ do konca roka" data-en="Gold (XAU): $5,200 by year-end">Zlato (XAU): 5 200 $ do konca roka</h2>
-        <dl>
-          <dt data-sk="Zdroj" data-en="Source">Zdroj</dt><dd>Bloomberg</dd>
-          <dt data-sk="Dôvod" data-en="Reason">Dôvod</dt><dd data-sk="Silný dopyt, neistota na trhoch, centrálne banky nakupujú." data-en="Strong demand, market uncertainty, central banks are buying.">Silný dopyt, neistota na trhoch, centrálne banky nakupujú.</dd>
-          <dt data-sk="Háčik" data-en="Catch">Háčik</dt><dd data-sk="Ak dopyt a nákupy bánk zoslabnú, veštba padá." data-en="If demand and bank buying fade, the prediction falls.">Ak dopyt a nákupy bánk zoslabnú, veštba padá.</dd>
-        </dl>
-      </article>
-
-      <article class="card pink">
-        <span class="tag" data-sk="Veštba" data-en="Prediction">Veštba</span>
-        <h2>EUR/USD: 1,12</h2>
-        <dl>
-          <dt data-sk="Zdroj" data-en="Source">Zdroj</dt><dd>Goldman Sachs</dd>
-          <dt data-sk="Dôvod" data-en="Reason">Dôvod</dt><dd data-sk="Silnejšie euro, smerom k 1,12." data-en="A stronger euro, heading toward 1.12.">Silnejšie euro, smerom k 1,12.</dd>
-          <dt data-sk="Háčik" data-en="Catch">Háčik</dt><dd data-sk="Bočný pohyb, ale s tlakom hore." data-en="Sideways move, but with upward pressure.">Bočný pohyb, ale s tlakom hore.</dd>
-        </dl>
-      </article>
-
-      <article class="card">
-        <span class="tag" data-sk="Veštba" data-en="Prediction">Veštba</span>
-        <h2 data-sk="Bitcoin: 110 000 $" data-en="Bitcoin: $110,000">Bitcoin: 110 000 $</h2>
-        <dl>
-          <dt data-sk="Zdroj" data-en="Source">Zdroj</dt><dd>JPMorgan</dd>
-          <dt data-sk="Dôvod" data-en="Reason">Dôvod</dt><dd data-sk="Priestor k 110 000 $, ak vydrží múr na 95 000 $." data-en="Room to $110,000, if the wall at $95,000 holds.">Priestor k 110 000 $, ak vydrží múr na 95 000 $.</dd>
-          <dt data-sk="Háčik" data-en="Catch">Háčik</dt><dd data-sk="Schodíky hore, nie rovná čiara." data-en="Stairs up, not a straight line.">Schodíky hore, nie rovná čiara.</dd>
-        </dl>
-      </article>
-
-      <article class="card pink">
-        <span class="tag" data-sk="Veštba" data-en="Prediction">Veštba</span>
-        <h2 data-sk="S&amp;P 500: nové maximá" data-en="S&amp;P 500: new highs">S&amp;P 500: nové maximá</h2>
-        <dl>
-          <dt data-sk="Zdroj" data-en="Source">Zdroj</dt><dd>Reuters</dd>
-          <dt data-sk="Dôvod" data-en="Reason">Dôvod</dt><dd data-sk="Trh očakáva nové maximá." data-en="The market expects new highs.">Trh očakáva nové maximá.</dd>
-          <dt data-sk="Háčik" data-en="Catch">Háčik</dt><dd data-sk="S prestávkami. Nie každý deň je hore." data-en="With pauses. Not every day is up.">S prestávkami. Nie každý deň je hore.</dd>
-        </dl>
-      </article>
-
-      <article class="card">
-        <span class="tag" data-sk="Veštba" data-en="Prediction">Veštba</span>
-        <h2 data-sk="Ropa: 85 $" data-en="Oil: $85">Ropa: 85 $</h2>
-        <dl>
-          <dt data-sk="Zdroj" data-en="Source">Zdroj</dt><dd>UBS</dd>
-          <dt data-sk="Dôvod" data-en="Reason">Dôvod</dt><dd data-sk="Okolo 85 $, podľa toho, čo spraví dopyt." data-en="Around $85, depending on what demand does.">Okolo 85 $, podľa toho, čo spraví dopyt.</dd>
-          <dt data-sk="Háčik" data-en="Catch">Háčik</dt><dd data-sk="Voda, nie oheň. Nečakaj skok." data-en="Water, not fire. Don't expect a jump.">Voda, nie oheň. Nečakaj skok.</dd>
-        </dl>
-      </article>
-
-    </div>
+    <p class="vage" id="vesUpd" style="text-align:center;margin:0 0 14px"></p>
+    <div class="cards" id="vesCards" aria-live="polite"></div>
 
     <section class="vnews" id="vesNews">
   <h2 data-sk="Novinky z dostupných zdrojov" data-en="News from available sources">Novinky z dostupných zdrojov</h2>
@@ -503,6 +477,109 @@ setInterval(()=>{
   }).catch(fail);
   render();
   document.addEventListener('tm-lang', render);
+})();
+</script>
+<script type="application/json" id="vesData">{"updated": "2026-12-02", "maxFreshDays": 45, "staleDays": 120, "cards": [{"id": "gold", "feature": true, "asset": {"sk": "Zlato (XAU)", "en": "Gold (XAU)"}, "headline": {"sk": "4 150 $ do konca 2026, 4 800 $ do konca 2027", "en": "$4,150 by end-2026, $4,800 by end-2027"}, "reason": {"sk": "Jastrabí Fed (Goldman v základnom scenári čaká ďalšie zvýšenie sadzieb v decembri) tlačí na pozície investorov a dopyt po call opciách klesá. Centrálne banky ale stále nakupujú, okolo 60 ton mesačne.", "en": "A hawkish Fed (Goldman's base case has another hike in December) hurts investor positioning and call-option demand fades. Central banks keep buying, around 60 tonnes a month."}, "catch": {"sk": "Goldman znížil oba ciele. Podporu čaká až keď Fed začne znižovať sadzby v druhej polovici 2027. Ak banky prestanú nakupovať, veštba padá.", "en": "Goldman cut both targets. It expects support only once the Fed starts cutting in the second half of 2027. If banks stop buying, the prediction falls."}, "forecasts": [{"who": "Goldman Sachs", "label": "4 150 $", "target": 4150, "priorLabel": "4 650 $", "prior": 4650, "horizon": {"sk": "koniec 2026", "en": "end-2026"}, "date": "2026-11-13", "url": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz"}, {"who": "Goldman Sachs", "label": "4 800 $", "target": 4800, "priorLabel": "5 400 $", "prior": 5400, "horizon": {"sk": "koniec 2027", "en": "end-2027"}, "date": "2026-11-13", "url": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz"}]}, {"id": "spx", "asset": {"sk": "S&P 500", "en": "S&P 500"}, "headline": {"sk": "8 000 až 9 000 do konca 2027", "en": "8,000 to 9,000 by end-2027"}, "reason": {"sk": "Stratégovia čakajú rast ziskov: 2027 EPS okolo 408 $ (+13 %), ťahajú ho polovodiče a hardvér okolo AI. Pokles z poslednej doby berú ako korekciu, nie kolaps. Priemerný cieľ podľa článku 8 638, zhruba 20 % nad dnešnou úrovňou.", "en": "Strategists expect earnings growth: 2027 EPS near $408 (+13%), driven by semiconductors and AI hardware. They see the recent drop as a correction, not a collapse. The article's average target is 8,638, roughly 20% above current levels."}, "catch": {"sk": "Názory sa rozchádzajú: UBS GWM je neutrálny pre riziká okolo financovania AI a Ned Davis je najopatrnejší. Mizuho nevidí pred koncom roka jasný dôvod na obnovu technologických akcií.", "en": "Views diverge: UBS GWM is neutral on AI financing risks and Ned Davis is the most cautious. Mizuho sees no clear catalyst for a tech rebound before year-end."}, "forecasts": [{"who": "Yardeni Research", "label": "9 000", "target": 9000, "horizon": {"sk": "koniec 2027", "en": "end-2027"}, "date": "2026-11-20", "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"who": "Goldman Sachs", "label": "8 700", "target": 8700, "horizon": {"sk": "koniec 2027", "en": "end-2027"}, "date": "2026-11-20", "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"who": "Morgan Stanley", "label": "8 700", "target": 8700, "priorLabel": "8 000", "prior": 8000, "horizon": {"sk": "koniec 2027", "en": "end-2027"}, "date": "2026-11-20", "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"who": "Barclays", "label": "8 700", "target": 8700, "priorLabel": "8 800", "prior": 8800, "horizon": {"sk": "koniec 2027", "en": "end-2027"}, "date": "2026-11-20", "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"who": "UBS Global Wealth Management", "label": "8 200", "target": 8200, "horizon": {"sk": "koniec 2027", "en": "end-2027"}, "date": "2026-11-20", "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"who": "Ned Davis Research", "label": "8 000", "target": 8000, "horizon": {"sk": "koniec 2027", "en": "end-2027"}, "date": "2026-11-20", "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}]}, {"id": "brent", "dir": -1, "dirWhy": {"sk": "Banky čakajú pokles ceny do konca 2027.", "en": "Banks expect the price to fall by end-2027."}, "asset": {"sk": "Ropa Brent", "en": "Brent crude"}, "headline": {"sk": "78 až 80 $ do konca 2027", "en": "$78 to $80 by end-2027"}, "reason": {"sk": "Goldman čaká návrat k prebytku ponuky (v 2027 okolo 2 mil. barelov denne). UBS predpokladá, že tlak na ponuku povolí a dnešná tesnosť trhu je skôr cyklická.", "en": "Goldman expects a return to surplus (about 2 million barrels a day in 2027). UBS assumes supply pressure eases and today's tightness is cyclical."}, "catch": {"sk": "Krátkodobo Goldman vidí riziko skoku nahor (útoky na lodnú dopravu, poškodená infraštruktúra). UBS ešte koncom októbra čakal Brent okolo 110 $ do konca 2026.", "en": "In the short run Goldman sees upside risk (shipping attacks, damaged infrastructure). UBS still expected Brent near $110 by end-2026 in late October."}, "forecasts": [{"who": "Goldman Sachs", "label": "78 $ (priemer 2027: 88 $)", "labelEn": "$78 (2027 average: $88)", "target": 78, "horizon": {"sk": "december 2027", "en": "December 2027"}, "date": "2026-11-15", "url": "https://boereport.com/2026/11/15/goldman-sees-brent-easing-to-78-a-barrel-by-end-2027-as-markets-adapt/amp/"}, {"who": "UBS", "label": "80 $", "target": 80, "horizon": {"sk": "koniec 2027", "en": "end-2027"}, "date": "2026-11-18", "url": "https://www.newsquawk.com/headlines/ubs-expects-brent-at-usd-80bbl-by-end-2027-assuming-supply-pressures-ease"}, {"who": "UBS", "label": "110 $", "target": 110, "horizon": {"sk": "koniec 2026", "en": "end-2026"}, "date": "2026-10-28", "url": "https://boereport.com/2026/10/28/ubs-raises-brent-outlook-sees-oil-at-110-bbl-by-end-2026/amp/", "note": {"sk": "overené len podľa titulku článku", "en": "verified from the article headline only"}}]}, {"id": "btc", "live": "btc", "asset": {"sk": "Bitcoin", "en": "Bitcoin"}, "headline": {"sk": "65 000 až 170 000 $ (predikcie na rok 2026)", "en": "$65,000 to $170,000 (2026 predictions)"}, "reason": {"sk": "JPMorgan a Standard Chartered čakali rast cez prítok peňazí do ETF, Fidelity naopak 2026 ako rok konsolidácie. Všetko sú predikcie z decembra 2025.", "en": "JPMorgan and Standard Chartered expected gains via ETF inflows, while Fidelity called 2026 a consolidation year. All of these are December 2025 predictions."}, "catch": {"sk": "Zastarané. Nenašiel som čerstvé predikcie od týchto bánk, tak ich nevydávam za aktuálne. Porovnaj ich s cenou naživo a rozhodni sa sám.", "en": "Out of date. I found no fresh predictions from these banks, so I do not pass them off as current. Compare them with the live price and decide yourself."}, "forecasts": [{"who": "JPMorgan", "label": "150 000 – 170 000 $", "target": 160000, "horizon": {"sk": "rok 2026", "en": "2026"}, "date": "2025-12-09", "url": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"}, {"who": "Standard Chartered", "label": "150 000 $", "target": 150000, "horizon": {"sk": "rok 2026", "en": "2026"}, "date": "2025-12-09", "url": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"}, {"who": "Citigroup", "label": "143 000 $", "target": 143000, "horizon": {"sk": "12 mesiacov", "en": "12 months"}, "date": "2025-12-09", "url": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"}, {"who": "Fidelity (J. Timmer)", "label": "65 000 – 75 000 $", "target": 70000, "horizon": {"sk": "rok 2026", "en": "2026"}, "date": "2025-12-09", "url": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"}]}, {"id": "eurusd", "live": "eurusd", "asset": {"sk": "EUR/USD", "en": "EUR/USD"}, "headline": {"sk": "1,20 až 1,25", "en": "1.20 to 1.25"}, "reason": {"sk": "MUFG čaká euro k 1,20 do 2027, keď ECB dosiahne vrchol sadzieb. ING čakalo 1,22 až 1,25 do konca 2026 pre znižovanie sadzieb Fedom a nemecké výdavky.", "en": "MUFG sees the euro at 1.20 by 2027 as the ECB nears its rate peak. ING expected 1.22 to 1.25 by end-2026 on Fed cuts and German spending."}, "catch": {"sk": "Zastarané. MUFG je z júla 2026 a ING z augusta 2025. Porovnaj s kurzom naživo.", "en": "Out of date. MUFG is from July 2026 and ING from August 2025. Compare with the live rate."}, "forecasts": [{"who": "MUFG", "label": "1,20", "labelEn": "1.20", "target": 1.2, "horizon": {"sk": "2027", "en": "2027"}, "date": "2026-07-01", "url": "https://investinglive.com/centralbank/mufg-sees-euro-rallying-to-120-against-dollar-by-2027-as-ecb-nears-rate-peak-20260701/", "note": {"sk": "overené len podľa titulku článku", "en": "verified from the article headline only"}}, {"who": "ING", "label": "1,22 – 1,25", "labelEn": "1.22 – 1.25", "target": 1.235, "horizon": {"sk": "koniec 2026", "en": "end-2026"}, "date": "2025-08-20", "url": "https://think.ing.com/articles/eur-usd-our-latest-views"}]}]}</script>
+<script>
+/* ============================================================
+   ŽIVÉ KARTY VEŠTICE. Údaje sú v bloku #vesData (alebo v súbore vestica-data.json vedľa tejto stránky,
+   ten má prednosť). Karta si farbu a štýl vyberie sama:
+   - starší zdroj ako staleDays  -> šedá, čiarkovaná (zastarané)
+   - je cena naživo              -> cieľ voči cene: > +3 % hore, < -3 % dole, inak bokom
+   - inak                        -> smer zmeny cieľa (prior -> cieľ), alebo ručné pole dir (-1, 0, 1)
+   Nič sa nevymýšľa: bez zdroja a dátumu sa prognóza nezobrazí.
+   ============================================================ */
+(function(){
+  var box=document.getElementById('vesCards');
+  if(!box) return;
+  var data=null, live={}, lang=(document.documentElement.lang==='en')?'en':'sk';
+  var T={
+    sk:{src:'Zdroj',why:'Dôvod',catch:'Háčik',up:'Veštba: hore',down:'Veštba: dole',flat:'Veštba: bokom',stale:'Zastarané, čaká na overenie',
+        from:'z',ago:'najnovší zdroj spred ',days:' dní',today:'najnovší zdroj z dneška',live:'Cena naživo',target:'priemerný cieľ',gap:'rozdiel',
+        upd:'Údaje overené ',link:'zdroj',err:'Karty sa nepodarilo načítať.',liveSrc:'cena naživo: '},
+    en:{src:'Source',why:'Reason',catch:'Catch',up:'Prediction: up',down:'Prediction: down',flat:'Prediction: sideways',stale:'Out of date, awaiting verification',
+        from:'from',ago:'newest source ',days:' days old',today:'newest source is from today',live:'Live price',target:'average target',gap:'gap',
+        upd:'Data checked ',link:'source',err:'Cards could not be loaded.',liveSrc:'live price: '}
+  };
+  function pick(v){ return (v && typeof v==='object') ? (v[lang]||v.sk||'') : (v||''); }
+  function ok(u){ return typeof u==='string' && /^https:\/\//i.test(u); }
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function fmtDate(s){ var d=new Date(s+'T12:00:00'); return isNaN(d)?s:d.toLocaleDateString(lang==='en'?'en-GB':'sk-SK',{day:'numeric',month:'numeric',year:'numeric'}); }
+  function ageDays(c){
+    var m=0; c.forecasts.forEach(function(f){ var t=Date.parse(f.date+'T12:00:00'); if(t>m) m=t; });
+    return m?Math.max(0,Math.round((Date.now()-m)/864e5)):9999;
+  }
+  function signal(c){
+    var L=live[c.live];
+    var ts=c.forecasts.filter(function(f){return typeof f.target==='number';}).map(function(f){return f.target;});
+    if(L && ts.length){
+      var avg=ts.reduce(function(a,b){return a+b;},0)/ts.length, gap=avg/L.price-1;
+      return {s:gap>.03?1:gap<-.03?-1:0, gap:gap, avg:avg};
+    }
+    var net=0,n=0; c.forecasts.forEach(function(f){ if(typeof f.prior==='number'&&typeof f.target==='number'&&f.prior){ net+=(f.target-f.prior)/f.prior; n++; } });
+    if(n) return {s:net>.01?1:net<-.01?-1:0};
+    return {s:(c.dir===1||c.dir===-1)?c.dir:0};
+  }
+  function fmtPrice(c,p){
+    if(c.live==='eurusd') return p.toFixed(4).replace('.',lang==='en'?'.':',');
+    return Math.round(p).toLocaleString(lang==='en'?'en-US':'sk-SK').replace(/ /g,' ')+' $';
+  }
+  function fmtAvg(c,v){ return c.live==='eurusd'?v.toFixed(3).replace('.',lang==='en'?'.':','):Math.round(v).toLocaleString(lang==='en'?'en-US':'sk-SK').replace(/ /g,' ')+' $'; }
+  function card(c){
+    var t=T[lang], age=ageDays(c), sg=signal(c);
+    var mood=age>(data.staleDays||120)?'stale':(sg.s>0?'up':sg.s<0?'down':'flat');
+    var a=el('article','card'+(c.feature?' feature':'')); a.setAttribute('data-mood',mood);
+    a.appendChild(el('span','tag',t[mood]));
+    var h=el('h2'); h.appendChild(el('span','ar',mood==='up'?'▲':mood==='down'?'▼':mood==='stale'?'◌':'▬'));
+    h.appendChild(document.createTextNode(pick(c.asset)+': '+pick(c.headline))); a.appendChild(h);
+    a.appendChild(el('p','vage',age===0?t.today:(t.ago+(lang==='sk'?'':'')+age+t.days).replace('newest source ','newest source ')));
+    var L=live[c.live];
+    if(L){
+      var lv=el('div','vlive'); lv.appendChild(el('span','',t.live+':')); lv.appendChild(el('b','',fmtPrice(c,L.price)));
+      if(sg.avg) lv.appendChild(el('small','',t.target+' '+fmtAvg(c,sg.avg)+' · '+t.gap+' '+(sg.gap>0?'+':'')+(sg.gap*100).toFixed(1).replace('.',lang==='en'?'.':',')+' %'));
+      lv.appendChild(el('small','',t.liveSrc+L.src)); a.appendChild(lv);
+    }
+    var ul=el('ul','vfc');
+    c.forecasts.forEach(function(f){
+      if(!ok(f.url)||!f.date) return;
+      var li=el('li'); li.appendChild(el('b','',f.who)); 
+      li.appendChild(document.createTextNode(' '+((lang==='en'&&f.labelEn)?f.labelEn:f.label)+' '));
+      var sp=el('span','',pick(f.horizon)+' · '+fmtDate(f.date)+' '); li.appendChild(sp);
+      if(f.priorLabel){ li.appendChild(el('em','',t.from+' '+f.priorLabel+' ')); }
+      var an=el('a','',t.link); an.href=f.url; an.target='_blank'; an.rel='noopener noreferrer'; li.appendChild(an);
+      if(f.note){ li.appendChild(el('span','',' · '+pick(f.note))); }
+      ul.appendChild(li);
+    });
+    a.appendChild(ul);
+    var dl=el('dl');
+    dl.appendChild(el('dt','',t.why)); dl.appendChild(el('dd','',pick(c.reason)));
+    dl.appendChild(el('dt','',t.catch)); dl.appendChild(el('dd','',pick(c.catch)));
+    a.appendChild(dl);
+    return a;
+  }
+  function render(){
+    lang=(document.documentElement.lang==='en')?'en':'sk';
+    box.innerHTML='';
+    if(!data||!Array.isArray(data.cards)){ box.appendChild(el('p','vage',T[lang].err)); return; }
+    data.cards.forEach(function(c){ if(c&&Array.isArray(c.forecasts)&&c.forecasts.length) box.appendChild(card(c)); });
+    var up=document.getElementById('vesUpd'); if(up&&data.updated) up.textContent=T[lang].upd+fmtDate(data.updated);
+  }
+  function jget(u){ return fetch(u,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }); }
+  function loadLive(){
+    var jobs=[];
+    jobs.push(jget('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd').then(function(j){
+      var p=j&&j.bitcoin&&j.bitcoin.usd; if(typeof p==='number'&&isFinite(p)) live.btc={price:p,src:'CoinGecko'};
+    }).catch(function(){}));
+    jobs.push(jget('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD').then(function(j){
+      var p=j&&j.rates&&j.rates.USD; if(typeof p==='number'&&isFinite(p)) live.eurusd={price:p,src:'Frankfurter (ECB)'};
+    }).catch(function(){}));
+    return Promise.all(jobs);
+  }
+  try{ data=JSON.parse(document.getElementById('vesData').textContent); }catch(e){}
+  render();
+  jget('vestica-data.json').then(function(j){ if(j&&Array.isArray(j.cards)) data=j; }).catch(function(){})
+    .then(render).then(loadLive).then(render);
+  document.addEventListener('tm-lang',render);
 })();
 </script>
 <script id="tm-walk-js">

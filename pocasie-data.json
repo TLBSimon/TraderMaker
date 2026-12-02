@@ -1,0 +1,49 @@
+{
+ "navod": "Uprav udalosti nižšie a ulož. Stránka sa prekreslí sama. datum je RRRR-MM-DD: včera = zákop (max 2), dnes = voda (max 3), zajtra = sen (max 2), spolu max 5. stav je BÚRKA, DÁŽĎ, OBLAK, SLNKO alebo KĽUD. Voliteľne nazov_en, stalo_en, znamena_en pre angličtinu. Toto sú UKÁŽKY, nahraď ich skutočnými udalosťami.",
+ "udalosti": [
+  {
+   "nazov": "US CPI, inflácia (ukážka)",
+   "nazov_en": "US CPI, inflation (sample)",
+   "cas": "14:30",
+   "datum": "2026-12-01",
+   "stav": "OBLAK",
+   "stalo": "Ukážka: inflácia vyšla vyššia, ako sa čakalo. Trh sa zľakol a potom sa ukľudnil.",
+   "stalo_en": "Sample: inflation came in higher than expected. The market flinched, then settled.",
+   "znamena": "Prvá reakcia nie je verdikt. Nehoň včerajšok.",
+   "znamena_en": "The first reaction is not the verdict. Don't chase yesterday."
+  },
+  {
+   "nazov": "ECB, úroky (ukážka)",
+   "nazov_en": "ECB, interest rates (sample)",
+   "cas": "14:15",
+   "datum": "2026-12-02",
+   "stav": "BÚRKA",
+   "stalo": "Ukážka: ECB oznamuje rozhodnutie o úrokoch. Voda tečie, čakáme, či bude pokojná alebo kalná.",
+   "stalo_en": "Sample: the ECB announces its rate decision. The water flows, we wait to see if it stays calm or turns murky.",
+   "znamena": "Po 14:15 môže byť trh divoký. Neobchoduj 30 minút po vyhlásení.",
+   "znamena_en": "After 14:15 the market can get wild. Don't trade for 30 minutes after the announcement."
+  },
+  {
+   "nazov": "US, žiadosti o dávky (ukážka)",
+   "nazov_en": "US jobless claims (sample)",
+   "cas": "14:30",
+   "datum": "2026-12-02",
+   "stav": "DÁŽĎ",
+   "stalo": "Ukážka: vyjde počet ľudí, čo požiadali o dávky. Malá vec, ale voda sa z nej vie zakaliť.",
+   "stalo_en": "Sample: the number of people filing for benefits is released. A small thing, but it can cloud the water.",
+   "znamena": "Pozeraj trend za posledné týždne, nie jedno číslo.",
+   "znamena_en": "Look at the trend of recent weeks, not one number."
+  },
+  {
+   "nazov": "NFP, zamestnanosť v USA (ukážka)",
+   "nazov_en": "NFP, US employment (sample)",
+   "cas": "14:30",
+   "datum": "2026-12-03",
+   "stav": "OBLAK",
+   "stalo": "Ukážka: zajtra vyjdú Non-Farm Payrolls.",
+   "stalo_en": "Sample: Non-Farm Payrolls are released tomorrow.",
+   "znamena": "Priprav sa. Plán si urob vopred, nie počas čísla.",
+   "znamena_en": "Get ready. Make the plan beforehand, not during the number."
+  }
+ ]
+}

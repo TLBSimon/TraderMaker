@@ -145,6 +145,39 @@ body.no-rain .rain,body.no-rain .drips{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 </style>
+<style id="poc-css">
+/* --- STAVY, VNÚTORNÉ POČASIE, ODPORÚČANIE --- */
+.st{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--sans);letter-spacing:.06em;padding:3px 11px;border-radius:999px;background:var(--sc,#94A3B8);color:#0A0E1A;white-space:nowrap}
+[data-st="BÚRKA"]{--sc:#F43F5E}[data-st="DÁŽĎ"]{--sc:#38BDF8}[data-st="OBLAK"]{--sc:#94A3B8}[data-st="SLNKO"]{--sc:#E8B923}[data-st="KĽUD"]{--sc:#34D399}
+.band .card[data-st]{border-left:4px solid var(--sc)}
+.card .time{font-size:13px;font-weight:600;opacity:.8}
+.card .mean b,.card .what b{color:var(--sc);filter:brightness(.8)}
+.mud .card .mean b{color:var(--sc);filter:none}
+.band .empty{margin-top:22px;padding:16px 18px;border:1px dashed rgba(255,255,255,.3);border-radius:14px;font-size:15px;opacity:.85}
+.pocnote{max-width:720px;margin:0 auto 24px;padding:12px 16px;border:1px dashed rgba(232,185,35,.55);border-radius:12px;background:rgba(10,14,26,.8);color:#EDE8DC;font-size:14px;text-align:center}
+.pocnote.warn{border-color:#F43F5E}
+.hlava{padding:60px 0 20px;background:var(--bg)}
+.hlava .box{max-width:720px;margin:0 auto;padding:24px 20px;border:2px solid var(--hc,#B3BAD0);border-radius:20px;background:rgba(255,255,255,.04);transition:border-color .3s}
+.hlava h2{font-family:var(--serif);font-size:clamp(26px,6vw,36px);color:var(--gold)}
+.hlava .sub{margin-top:6px;color:#b9bdcb;font-size:16px}
+.hbtns{display:grid;gap:10px;margin-top:18px;grid-template-columns:repeat(3,1fr)}
+.hbtns button{min-height:64px;padding:10px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:var(--ink);font:700 14px var(--sans);cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.hbtns button small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:3px}
+.hbtns button:hover{transform:translateY(-2px)}
+.hbtns button[aria-pressed="true"]{background:var(--bc);border-color:var(--bc);color:#0A0E1A}
+.hbtns button[data-h="stan"]{--bc:#38BDF8}.hbtns button[data-h="vlak"]{--bc:#F59E0B}.hbtns button[data-h="kluď"]{--bc:#34D399}
+.hnow{margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.25);border-left:4px solid var(--hc,#B3BAD0);font-size:16px}
+.chk{margin-top:18px;display:grid;gap:8px}
+.chk h3{font:700 13px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.chk label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.04);cursor:pointer;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.reco{margin-top:20px;padding:18px 18px 16px;border-radius:16px;border:2px solid var(--rc,#B3BAD0);background:color-mix(in srgb,var(--rc,#B3BAD0) 14%,#0A0E1A)}
+.reco .k{font:700 12px var(--sans);letter-spacing:.14em;color:var(--rc,#B3BAD0)}
+.reco .s{margin-top:8px;font-family:var(--serif);font-size:clamp(19px,4.6vw,24px);line-height:1.4;color:#fff}
+.reco .o{margin-top:10px;font-size:13.5px;color:#b9bdcb}
+.reco .d{margin-top:10px;font-size:13px;font-weight:600;color:var(--ink)}
+@media(max-width:560px){.hbtns{grid-template-columns:1fr}.hbtns button{min-height:56px}}
+</style>
 <style id="tm-walk-css">
 /* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
 html{background:#070E1A}
@@ -224,6 +257,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 </section>
 
 <main>
+  <div id="pocNote"></div>
   <section class="band mud" aria-labelledby="h-mud">
     <div class="wrap">
       <h2 id="h-mud">
@@ -262,6 +296,21 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     </div>
   </section>
 
+  <section class="hlava" aria-labelledby="h-hlava">
+    <div class="box" id="hlBox">
+      <h2 id="h-hlava" data-i="hlH"></h2>
+      <p class="sub" data-i="hlP"></p>
+      <div class="hbtns" role="group" aria-label="Vnútorné počasie">
+        <button type="button" data-h="stan"></button>
+        <button type="button" data-h="vlak"></button>
+        <button type="button" data-h="kluď"></button>
+      </div>
+      <p class="hnow" id="hlNow" aria-live="polite"></p>
+      <div class="chk" id="chk"><h3 data-i="chkH"></h3></div>
+      <div class="reco" id="reco" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="rules">
     <h2 data-i="rulesH"></h2>
     <p data-i="rulesP"></p>
@@ -277,116 +326,203 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
 <script>
 /* ============================================================
-   DATA: 5 udalostí. Pri licencii si firma prepíše tento blok
-   (svoje udalosti, svoje trhy, svoj čas). Nič iné netreba meniť.
-   band: mud = včera, water = dnes, dream = zajtra
+   POČASIE: udalosti sú v súbore pocasie-data.json vedľa tejto stránky (ten má prednosť),
+   ukážka je v #pocFallback. Upravíš json a stránka sa prekreslí sama (aj bez refreshu do 5 minút).
+   datum: včera = zákop (max 2), dnes = voda (max 3), zajtra = sen (max 2), spolu max 5.
+   Počasie NIKDY nepredpovedá cenu. Žiadny streak, žiadny tlak.
    ============================================================ */
-var EVENTS = [
-  { band:"mud", market:"USD", time:"14:30 CET",
-    title:{sk:"US CPI, inflácia", en:"US CPI, inflation"},
-    text:{sk:"Inflácia vyšla vyššia, ako trh čakal. Trh sa najprv zľakol, potom sa upokojil.",
-          en:"Inflation came in higher than the market expected. It flinched first, then settled."},
-    label:{sk:"Lekcia", en:"Lesson"},
-    note:{sk:"prvá reakcia nie je verdikt.", en:"the first reaction is not the verdict."},
-    src:"BLS" },
+(function(){
+  var LS_HEAD='tm-pocasie-hlava', LS_CHK='tm-pocasie-checklist';
+  var ST={'BÚRKA':{i:'⛈',lv:4,g:'burka'},'DÁŽĎ':{i:'🌧',lv:3,g:'dazd'},'OBLAK':{i:'☁',lv:2,g:'oblak'},'SLNKO':{i:'☀',lv:1,g:'jasno'},'KĽUD':{i:'🍃',lv:0,g:'jasno'}};
+  var CAP={mud:2,water:3,dream:2,total:5};
+  var T={
+    sk:{title:"Počasie",sub:"Weather Confession",
+      line:"Počasie nepredpovedá cenu. Povie ti, aký je dnes deň na obchodovanie, ako keď sa pozrieš z okna.",
+      mudH:"Včera, zákop",mudP:"Čo sa stalo včera a čo zostalo v zákopoch.",
+      waterH:"Dnes, voda",waterP:"Čo tečie dnes. Bude voda pokojná, alebo kalná?",
+      dreamH:"Zajtra, sen",dreamP:"Čo príde zajtra. Nie predpoveď ceny, len: priprav sa.",
+      rulesH:"Nie predpoveď. Spoveď.",
+      rulesP:"Počasie sa prizná. Nepovie, kam pôjde zlato alebo euro. Povie, aký je dnes deň, a ty sa rozhodneš, či ideš von.",
+      disc:"Len informácie, nie odporúčanie. Rozhoduješ sa sám.",back:"Späť na TraderMaker",
+      slip:{struck:"PRED",hand:"S",rest:"POVEĎ",aria:"Predpoveď, prečiarknuté a opravené na spoveď"},
+      mean:"Pre teba",what:"Čo sa deje",pageTitle:"Počasie | Spoveď počasia | TraderMaker",locale:"sk-SK",
+      empty:"Pokojne. Na tento deň tu nie je nič zapísané.",
+      sample:"Json s udalosťami sa nenašiel, ukazujem 3 ukážkové udalosti. Daj pocasie-data.json vedľa tejto stránky.",
+      old:"Údaje sú staré, na včera, dnes ani zajtra tu nič nie je. Aktualizuj dátumy v pocasie-data.json.",
+      hlH:"Vnútorné počasie",hlP:"Ako je na tom tvoja hlava? Klikni si sám, môžeš to zmeniť kedykoľvek.",
+      chkH:"CHECKLIST NA DNES",
+      h:{stan:["⛺ SOM V STANE","Som mimo, nechcem obchodovať, len pozorujem."],vlak:["🚆 SOM VO VLAKU","Som v obchode, vlak ide, nevyskakujem."],"kluď":["🌿 SOM V KĽUDE","Som v kľude, mám plán, idem podľa neho."]},
+      hnone:"Zatiaľ si nič nevybral. Nič sa nestane, môžeš len pozerať.",
+      chk:["Mám plán: vstup, stop, exit.","Viem, koľko dnes riskujem.","Viem, kedy dnes končím."],
+      recoK:"ODPORÚČANIE NA DNES",outer:"Vonkajšie počasie dnes: ",noEv:"bez udalostí dnes",
+      none:"Vyber, ako je na tom tvoja hlava, a počasie ti dá jednu vetu.",
+      R:{burka:{vlak:["red","Dnes neobchoduj. Búrka vonku a vlak v hlave je najhoršia kombinácia."],stan:["blue","Dnes len pozoruj. Búrka vonku, ty si v stane a tam je ti dobre."],"kluď":["amber","Búrka vonku. Aj v kľude platí: radšej menej alebo nič, nemusíš nič dokazovať."]},
+         dazd:{vlak:["amber","Dážď vonku a vlak ide. Nevyskakuj a nepridávaj, nechaj ho dôjsť."],stan:["blue","Dnes len pozoruj. Nemusíš nič dobiehať."],"kluď":["blue","Dážď vonku, kľud v hlave. Ak máš plán, drž sa ho, ale nič nenaháňaj."]},
+         oblak:{vlak:["amber","Oblačno a vlak ide. Drž sa plánu a nepridávaj."],stan:["blue","Oblačno. Pozoruj a nič nenaháňaj."],"kluď":["green","Oblačno a kľud v hlave. Môžeš ísť podľa plánu, s rezervou."]},
+         jasno:{vlak:["amber","Vonku je jasno a vlak ide. Nevyskakuj, dokonči ho podľa plánu."],stan:["blue","Vonku je jasno, ale ty si v stane. To je v poriadku, môžeš len pozorovať."],"kluď":["green","Vonku je jasno a v hlave kľud. Dokonči checklist a až potom choď podľa plánu."]}},
+      go:"Dnes môžeš ísť podľa plánu. Keď to cinkne, nie je diskusia.",
+      ndisc:"Len informácie, nie odporúčanie. Rozhoduješ sa sám."},
+    en:{title:"Počasie",sub:"Weather Confession",
+      line:"The weather doesn't predict price. It tells you what kind of day it is for trading, like looking out of the window.",
+      mudH:"Yesterday, the trench",mudP:"What happened yesterday and what stayed in the trenches.",
+      waterH:"Today, the water",waterP:"What flows today. Will the water stay calm, or turn murky?",
+      dreamH:"Tomorrow, the dream",dreamP:"What comes tomorrow. Not a price forecast, just: get ready.",
+      rulesH:"Not a forecast. A confession.",
+      rulesP:"The weather confesses. It won't tell you where gold or the euro is going. It tells you what kind of day it is, and you decide whether to go outside.",
+      disc:"Information only, not advice. You decide.",back:"Back to TraderMaker",
+      slip:{struck:"FORECAST",hand:"CONFESSION",rest:"",aria:"Forecast, crossed out and corrected to confession"},
+      mean:"For you",what:"What is happening",pageTitle:"Počasie | Weather Confession | TraderMaker",locale:"en-GB",
+      empty:"All calm. Nothing is written down for this day.",
+      sample:"The events json was not found, showing 3 sample events. Put pocasie-data.json next to this page.",
+      old:"The data is old, there is nothing for yesterday, today or tomorrow. Update the dates in pocasie-data.json.",
+      hlH:"Inner weather",hlP:"How is your head? Click it yourself, you can change it any time.",
+      chkH:"TODAY'S CHECKLIST",
+      h:{stan:["⛺ I'M IN THE TENT","I'm out, I don't want to trade, I'm only watching."],vlak:["🚆 I'M ON THE TRAIN","I'm in a trade, the train is moving, I'm not jumping off."],"kluď":["🌿 I'M CALM","I'm calm, I have a plan, I follow it."]},
+      hnone:"You haven't picked anything yet. Nothing happens, you can just look.",
+      chk:["I have a plan: entry, stop, exit.","I know how much I risk today.","I know when I stop today."],
+      recoK:"TODAY'S RECOMMENDATION",outer:"Outer weather today: ",noEv:"no events today",
+      none:"Pick how your head is, and the weather gives you one sentence.",
+      R:{burka:{vlak:["red","Don't trade today. A storm outside and a train in your head is the worst combination."],stan:["blue","Just watch today. Storm outside, you're in the tent and that's a good place to be."],"kluď":["amber","Storm outside. Even when calm: better less, or nothing. You have nothing to prove."]},
+         dazd:{vlak:["amber","Rain outside and the train is moving. Don't jump off and don't add, let it arrive."],stan:["blue","Just watch today. You don't have to chase anything."],"kluď":["blue","Rain outside, calm in your head. If you have a plan, keep to it, but chase nothing."]},
+         oblak:{vlak:["amber","Cloudy and the train is moving. Keep to the plan and don't add."],stan:["blue","Cloudy. Watch and chase nothing."],"kluď":["green","Cloudy and calm in your head. You can follow the plan, with a margin."]},
+         jasno:{vlak:["amber","Clear outside and the train is moving. Don't jump off, finish it by the plan."],stan:["blue","Clear outside, but you're in the tent. That's fine, you can just watch."],"kluď":["green","Clear outside and calm in your head. Finish the checklist and only then follow the plan."]}},
+      go:"Today you can follow the plan. When it rings, there is no discussion.",
+      ndisc:"Information only, not a recommendation. You decide for yourself."}
+  };
+  var COL={red:'#F43F5E',amber:'#F59E0B',blue:'#38BDF8',green:'#34D399',gold:'#E8B923',grey:'#B3BAD0'};
+  var lang=(function(){try{return localStorage.getItem('tm-lang')==='en'?'en':'sk';}catch(e){return 'sk';}})();
+  var events=[], mode='loading';   // mode: loading | json | sample
+  var head=null, chk={d:'',c:[false,false,false]};
 
-  { band:"water", market:"EUR", time:"14:15 CET",
-    title:{sk:"ECB, rozhodnutie o úrokoch", en:"ECB, interest rate decision"},
-    text:{sk:"ECB rozhoduje o úrokoch. Čakáme, či voda zostane pokojná, alebo sa zakalí.",
-          en:"The ECB decides on rates. We wait to see whether the water stays calm or turns murky."},
-    label:{sk:"Sleduj", en:"Watch"},
-    note:{sk:"tón vyhlásenia, nielen číslo.", en:"the tone of the statement, not only the number."},
-    src:"ECB" },
+  function $(id){return document.getElementById(id);}
+  function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
+  function iso(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;}
+  function today(){return iso(new Date());}
+  function shift(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d);}
+  function rd(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+  function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 
-  { band:"water", market:"USD", time:"14:30 CET",
-    title:{sk:"US, žiadosti o dávky", en:"US jobless claims"},
-    text:{sk:"Koľko ľudí požiadalo o dávky. Malá vec, ale voda sa z nej vie zakaliť.",
-          en:"How many people filed for benefits. A small thing, but it can cloud the water."},
-    label:{sk:"Sleduj", en:"Watch"},
-    note:{sk:"trend za posledné týždne, nie jedno číslo.", en:"the trend over recent weeks, not one number."},
-    src:"US DOL" },
+  /* ---- ukážka, keď json chýba ---- */
+  function sample(){
+    return [
+      {nazov:"US CPI, inflácia (ukážka)",nazov_en:"US CPI, inflation (sample)",cas:"14:30",datum:shift(-1),stav:"OBLAK",stalo:"Ukážka: inflácia vyšla vyššia, ako sa čakalo. Trh sa zľakol a potom sa ukľudnil.",stalo_en:"Sample: inflation came in higher than expected. The market flinched, then settled.",znamena:"Prvá reakcia nie je verdikt. Nehoň včerajšok.",znamena_en:"The first reaction is not the verdict. Don't chase yesterday."},
+      {nazov:"ECB, úroky (ukážka)",nazov_en:"ECB, interest rates (sample)",cas:"14:15",datum:shift(0),stav:"BÚRKA",stalo:"Ukážka: ECB oznamuje rozhodnutie o úrokoch. Voda tečie, čakáme, či bude pokojná alebo kalná.",stalo_en:"Sample: the ECB announces its rate decision. The water flows, we wait to see if it stays calm or turns murky.",znamena:"Po 14:15 môže byť trh divoký. Neobchoduj 30 minút po vyhlásení.",znamena_en:"After 14:15 the market can get wild. Don't trade for 30 minutes after the announcement."},
+      {nazov:"NFP, zamestnanosť v USA (ukážka)",nazov_en:"NFP, US employment (sample)",cas:"14:30",datum:shift(1),stav:"OBLAK",stalo:"Ukážka: zajtra vyjdú Non-Farm Payrolls.",stalo_en:"Sample: Non-Farm Payrolls are released tomorrow.",znamena:"Priprav sa. Plán si urob vopred, nie počas čísla.",znamena_en:"Get ready. Make the plan beforehand, not during the number."}
+    ];
+  }
+  function clean(list){
+    var out=[];
+    (Array.isArray(list)?list:[]).forEach(function(e){
+      if(!e||typeof e.nazov!=='string'||!e.nazov.trim()) return;
+      if(typeof e.stav!=='string'||!ST[e.stav.toUpperCase()]) return;
+      if(typeof e.datum!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.datum)) return;
+      var s=function(v){return typeof v==='string'?v:'';};
+      out.push({nazov:e.nazov,nazov_en:s(e.nazov_en),cas:s(e.cas),datum:e.datum,stav:e.stav.toUpperCase(),stalo:s(e.stalo),stalo_en:s(e.stalo_en),znamena:s(e.znamena),znamena_en:s(e.znamena_en)});
+    });
+    return out;
+  }
+  function tx(e,k){return (lang==='en'&&e[k+'_en'])?e[k+'_en']:e[k];}
 
-  { band:"dream", market:"USD", time:"14:30 CET",
-    title:{sk:"NFP, zamestnanosť v USA", en:"NFP, US employment"},
-    text:{sk:"Non-Farm Payrolls. Sen, ktorý sa môže splniť aj nesplniť.",
-          en:"Non-Farm Payrolls. A dream that may or may not come true."},
-    label:{sk:"Pravidlo", en:"Rule"},
-    note:{sk:"plán si urob vopred, nie počas čísla.", en:"make the plan beforehand, not during the number."},
-    src:"BLS" },
+  /* ---- výber max 2 / 3 / 2, spolu max 5 ---- */
+  function pickEvents(){
+    var by=function(d){return events.filter(function(e){return e.datum===d;}).sort(function(a,b){return (a.cas||'').localeCompare(b.cas||'');});};
+    var w=by(today()).slice(0,CAP.water), m=by(shift(-1)).slice(0,CAP.mud), d=by(shift(1)).slice(0,CAP.dream);
+    var room=CAP.total-w.length, mm=[], dd=[], i=0;
+    while(room>0&&(mm.length<m.length||dd.length<d.length)){
+      if(i%2===0){ if(dd.length<d.length){dd.push(d[dd.length]);room--;} }
+      else { if(mm.length<m.length){mm.push(m[mm.length]);room--;} }
+      i++;
+    }
+    return {mud:mm,water:w,dream:dd};
+  }
+  function evCard(e){
+    var t=T[lang], c=el('article','card'); c.setAttribute('data-st',e.stav);
+    var hd=el('div','head'); hd.appendChild(el('h3','',tx(e,'nazov')));
+    var meta=el('span','');
+    if(e.cas){meta.appendChild(el('span','time',e.cas+' '));}
+    var b=el('span','st',ST[e.stav].i+' '+e.stav); meta.appendChild(b); hd.appendChild(meta); c.appendChild(hd);
+    if(tx(e,'stalo')){var p=el('p','what'); p.appendChild(el('b','',t.what+': ')); p.appendChild(document.createTextNode(tx(e,'stalo'))); c.appendChild(p);}
+    if(tx(e,'znamena')){var q=el('p','mean'); q.appendChild(el('b','',t.mean+': ')); q.appendChild(document.createTextNode(tx(e,'znamena'))); c.appendChild(q);}
+    return c;
+  }
 
-  { band:"dream", market:"USD", time:{sk:"popoludní", en:"afternoon"},
-    title:{sk:"Fed, prejav", en:"Fed, speech"},
-    text:{sk:"Fed bude rozprávať. Sen, ktorý vie vodu rozvlniť.",
-          en:"The Fed will speak. A dream that can ripple the water."},
-    label:{sk:"Pravidlo", en:"Rule"},
-    note:{sk:"slová nie sú signál, drž sa svojho plánu.", en:"words are not a signal, keep to your plan."},
-    src:"Federal Reserve" }
-];
+  /* ---- vonkajšie počasie dnes = najhoršia udalosť dneška ---- */
+  function outer(sel){
+    var w=sel.water; if(!w.length) return {g:'jasno',name:'',st:null};
+    var worst=w[0]; w.forEach(function(e){if(ST[e.stav].lv>ST[worst.stav].lv) worst=e;});
+    return {g:ST[worst.stav].g,name:tx(worst,'nazov'),st:worst.stav};
+  }
+  function chkDone(){return chk.c.every(Boolean);}
+  function renderHead(sel){
+    var t=T[lang], o=outer(sel), hk=head;
+    var btns=document.querySelectorAll('.hbtns button');
+    [].forEach.call(btns,function(b){var k=b.getAttribute('data-h'); b.innerHTML=''; b.appendChild(document.createTextNode(t.h[k][0])); b.appendChild(el('small','',t.h[k][1])); b.setAttribute('aria-pressed',hk===k?'true':'false');});
+    var hc={stan:COL.blue,vlak:COL.amber,"kluď":COL.green};
+    var box=$('hlBox'); box.style.setProperty('--hc',hk?hc[hk]:COL.grey);
+    $('hlNow').textContent=hk?t.h[hk][1]:t.hnone;
+    var cw=$('chk'); [].slice.call(cw.querySelectorAll('label')).forEach(function(n){n.remove();});
+    t.chk.forEach(function(txt,i){var l=el('label'); var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!chk.c[i];
+      cb.addEventListener('change',function(){chk.c[i]=cb.checked; chk.d=today(); wr(LS_CHK,chk); renderReco(sel);}); l.appendChild(cb); l.appendChild(document.createTextNode(txt)); cw.appendChild(l);});
+    renderReco(sel);
+  }
+  function renderReco(sel){
+    var t=T[lang], o=outer(sel), r=$('reco'); r.innerHTML='';
+    var tone='grey', sentence=t.none;
+    if(head){
+      var row=t.R[o.g][head]; tone=row[0]; sentence=row[1];
+      if(o.g==='jasno'&&head==='kluď'&&chkDone()){tone='gold'; sentence=t.go;}
+    }
+    r.style.setProperty('--rc',COL[tone]);
+    r.appendChild(el('div','k',t.recoK));
+    r.appendChild(el('p','s',sentence));
+    r.appendChild(el('p','o',t.outer+(o.st?ST[o.st].i+' '+o.st+' ('+o.name+')':t.noEv)));
+    r.appendChild(el('p','d',t.ndisc));
+  }
 
-var T = {
-  sk:{ title:"Počasie", sub:"Weather Confession",
-    line:"Päť udalostí, ktoré stoja za to, rozložených na včera, dnes a zajtra.",
-    mudH:"Včera, zákop", mudP:"Čo sa stalo, čo sa zakopalo a z čoho sa poučiť. Minulosť už neovplyvníš, lekciu si z nej zobrať môžeš.",
-    waterH:"Dnes, voda", waterP:"Čo teraz tečie a čo je naživo. Sleduj pokojne, nenaháňaj.",
-    dreamH:"Zajtra, sen", dreamP:"Čo príde a na čo sa pripraviť. Sen, nie FOMO, a s pravidlom.",
-    rulesH:"Nie predpoveď. Spoveď.",
-    rulesP:"Toto nie je kalendár na naháňanie čísel ani signál na obchod. Je to päť udalostí, ktoré stoja za pozornosť, bez šumu naokolo. Esenciu koncentrujeme, neriedime.",
-    disc:"Len informácie, nie odporúčanie. Rozhoduješ sa sám.", back:"Späť na TraderMaker",
-    slip:{struck:"PRED", hand:"S", rest:"POVEĎ", aria:"Predpoveď, prečiarknuté a opravené na spoveď"},
-    src:"Zdroj", locale:"sk-SK", pageTitle:"Počasie | Spoveď počasia | TraderMaker" },
-  en:{ title:"Počasie", sub:"Weather Confession",
-    line:"Five events worth your attention, spread across yesterday, today and tomorrow.",
-    mudH:"Yesterday, the trench", mudP:"What happened, what got buried, and what to learn from it. You can’t change the past, but you can keep the lesson.",
-    waterH:"Today, the water", waterP:"What flows right now, what is live. Watch calmly, don’t chase.",
-    dreamH:"Tomorrow, the dream", dreamP:"What comes next and how to prepare. A dream, not FOMO, with a rule.",
-    rulesH:"Not a forecast. A confession.",
-    rulesP:"This is not a calendar for chasing numbers, and not a signal to trade. It is five events worth your attention, without the noise around them. We concentrate the essence, we don’t dilute it.",
-    disc:"Information only, not advice. You decide.", back:"Back to TraderMaker",
-    slip:{struck:"FORECAST", hand:"CONFESSION", rest:"", aria:"Forecast, crossed out and corrected to confession"},
-    src:"Source", locale:"en-GB", pageTitle:"Počasie | Weather Confession | TraderMaker" }
-};
+  function render(){
+    var t=T[lang]; document.documentElement.lang=lang; document.title=t.pageTitle;
+    document.querySelectorAll('[data-i]').forEach(function(e){var v=t[e.getAttribute('data-i')]; if(typeof v==='string') e.textContent=v;});
+    var s=t.slip;
+    $('slip').innerHTML='<span class="sr"></span><span aria-hidden="true"><span class="fix"><s></s><i></i></span></span>';
+    $('slip').querySelector('.sr').textContent=s.aria; $('slip').querySelector('s').textContent=s.struck; $('slip').querySelector('i').textContent=s.hand;
+    $('slip').querySelector('[aria-hidden]').appendChild(document.createTextNode(s.rest));
+    document.querySelectorAll('[data-d]').forEach(function(e){
+      var d=new Date(); d.setDate(d.getDate()+parseInt(e.getAttribute('data-d'),10));
+      e.textContent=new Intl.DateTimeFormat(t.locale,{weekday:'long',day:'numeric',month:'numeric'}).format(d);
+    });
+    var sel=pickEvents();
+    ['mud','water','dream'].forEach(function(b){
+      var box=$('ev-'+b); box.innerHTML='';
+      if(!sel[b].length){ box.appendChild(el('p','empty',t.empty)); }
+      sel[b].forEach(function(e){box.appendChild(evCard(e));});
+    });
+    var note=$('pocNote'); note.innerHTML='';
+    if(mode==='sample'){ note.appendChild(el('p','pocnote',t.sample)); }
+    else if(mode==='json'&&!sel.mud.length&&!sel.water.length&&!sel.dream.length){ note.appendChild(el('p','pocnote warn',t.old)); }
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===lang?'true':'false');});
+    renderHead(sel);
+  }
 
-var lang = (function(){ try { return localStorage.getItem('tm-lang') === 'en' ? 'en' : 'sk'; } catch(e){ return 'sk'; } })();
-
-function pick(v){ return (typeof v === "string") ? v : v[lang]; }
-function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-
-function render(){
-  var t = T[lang];
-  document.documentElement.lang = lang;
-  document.title = t.pageTitle;
-
-  document.querySelectorAll("[data-i]").forEach(function(el){ el.textContent = t[el.getAttribute("data-i")]; });
-
-  var s = t.slip;
-  document.getElementById("slip").innerHTML =
-    '<span class="sr">' + esc(s.aria) + '</span>' +
-    '<span aria-hidden="true"><span class="fix"><s>' + esc(s.struck) + '</s><i>' + esc(s.hand) + '</i></span>' + esc(s.rest) + '</span>';
-
-  document.querySelectorAll("[data-d]").forEach(function(el){
-    var d = new Date(); d.setDate(d.getDate() + parseInt(el.getAttribute("data-d"), 10));
-    el.textContent = new Intl.DateTimeFormat(t.locale, {weekday:"long", day:"numeric", month:"numeric"}).format(d);
+  /* ---- vnútorné počasie ---- */
+  var saved=rd(LS_HEAD); if(saved&&(saved==='stan'||saved==='vlak'||saved==='kluď')) head=saved;
+  var sc=rd(LS_CHK); if(sc&&sc.d===today()&&Array.isArray(sc.c)&&sc.c.length===3) chk={d:sc.d,c:sc.c.map(Boolean)};
+  document.querySelector('.hbtns').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-h]'); if(!b) return;
+    var k=b.getAttribute('data-h'); head=(head===k)?null:k; wr(LS_HEAD,head); render();
   });
 
-  ["mud","water","dream"].forEach(function(b){
-    document.getElementById("ev-" + b).innerHTML = EVENTS.filter(function(e){ return e.band === b; }).map(function(e){
-      return '<article class="card">' +
-        '<div class="head"><h3>' + esc(pick(e.title)) + '</h3>' +
-        '<span class="chip"><span>' + esc(pick(e.time)) + '</span><span>' + esc(e.market) + '</span></span></div>' +
-        '<p>' + esc(pick(e.text)) + '</p>' +
-        '<p class="note"><b>' + esc(pick(e.label)) + ':</b> ' + esc(pick(e.note)) + '</p>' +
-        '<p class="src">' + esc(t.src) + ': ' + esc(e.src) + '</p>' +
-        '</article>';
-    }).join("");
-  });
-
-  document.querySelectorAll(".lang button").forEach(function(b){
-    b.setAttribute("aria-pressed", b.getAttribute("data-l") === lang ? "true" : "false");
-  });
-}
-
-document.addEventListener("tm-lang", function(e){ lang = e.detail === "en" ? "en" : "sk"; render(); });
-render();
+  /* ---- načítanie json ---- */
+  function load(){
+    return fetch('pocasie-data.json',{cache:'no-store'}).then(function(r){if(!r.ok) throw new Error('http'); return r.json();})
+      .then(function(j){var list=clean(j&&j.udalosti); if(!j||!Array.isArray(j.udalosti)) throw new Error('shape'); events=list; mode='json';})
+      .catch(function(){ if(mode!=='json'){events=sample(); mode='sample';} });
+  }
+  document.addEventListener('tm-lang',function(e){lang=e.detail==='en'?'en':'sk'; render();});
+  events=sample(); mode='loading'; render();
+  load().then(render);
+  setInterval(function(){load().then(render);},300000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden) load().then(render);});
+})();
 </script>
 
 <script>

@@ -1,0 +1,50 @@
+{
+ "navod": "Ukážkové príspevky pre prázdne Trhovisko. Zobrazia sa len vtedy, keď je localStorage (tm-trhovisko-posts) prázdny. dni_dozadu: 0 = dnes, 1 = včera. hodina: HH:MM. nalada: stan, vlak alebo klud (alebo prázdne). r: číslo (+ zobral, - pridal) alebo null. Polia s príponou _en sú voliteľný anglický preklad.",
+ "prispevky": [
+  {
+   "meno": "Marek",
+   "dni_dozadu": 1,
+   "hodina": "18:20",
+   "nalada": "stan",
+   "videl": "XAU stálo na supporte, cena sa k mojej úrovni nedostala.",
+   "videl_en": "XAU sat on support, price never reached my level.",
+   "myslel": "Chcel som kliknúť skôr, ako to prišlo.",
+   "myslel_en": "I wanted to click before it got there.",
+   "urobil": "Čakal som a neklikol som. A to je win.",
+   "urobil_en": "I waited and didn't click. And that's a win.",
+   "naucil": "",
+   "naucil_en": "",
+   "r": null
+  },
+  {
+   "meno": "Simona",
+   "dni_dozadu": 1,
+   "hodina": "19:05",
+   "nalada": "vlak",
+   "videl": "",
+   "videl_en": "",
+   "myslel": "Pocit mi hovoril klikni, pravidlo hovorilo čakaj.",
+   "myslel_en": "My gut said click, my rule said wait.",
+   "urobil": "Poslúchla som pravidlo a vlak došiel do stanice.",
+   "urobil_en": "I followed the rule and the train reached the station.",
+   "naucil": "Pravidlo je šéf.",
+   "naucil_en": "The rule is the boss.",
+   "r": 1.5
+  },
+  {
+   "meno": "Petra",
+   "dni_dozadu": 1,
+   "hodina": "20:30",
+   "nalada": "klud",
+   "videl": "Dva obchody, oba podľa plánu.",
+   "videl_en": "Two trades, both by plan.",
+   "myslel": "Ten prvý nemusel byť.",
+   "myslel_en": "The first one didn't have to be.",
+   "urobil": "Druhý som dokončila v kľude.",
+   "urobil_en": "I finished the second one calmly.",
+   "naucil": "Obchod, čo som neurobila, ma naučil viac ako ten, čo som urobila.",
+   "naucil_en": "The trade I didn't take taught me more than the one I did.",
+   "r": -1
+  }
+ ]
+}

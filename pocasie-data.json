@@ -1,49 +1,38 @@
 {
- "navod": "Uprav udalosti nižšie a ulož. Stránka sa prekreslí sama. datum je RRRR-MM-DD: včera = zákop (max 2), dnes = voda (max 3), zajtra = sen (max 2), spolu max 5. stav je BÚRKA, DÁŽĎ, OBLAK, SLNKO alebo KĽUD. Voliteľne nazov_en, stalo_en, znamena_en pre angličtinu. Toto sú UKÁŽKY, nahraď ich skutočnými udalosťami.",
+ "navod": "Uprav udalosti nižšie a ulož. Stránka sa prekreslí sama. datum je RRRR-MM-DD: včera = zákop (max 2), dnes = voda (max 3), zajtra = sen (max 2), spolu max 5. stav je BÚRKA, DÁŽĎ, OBLAK, SLNKO alebo KĽUD. Voliteľne nazov_en, stalo_en, znamena_en pre angličtinu.",
  "udalosti": [
   {
-   "nazov": "US CPI, inflácia (ukážka)",
-   "nazov_en": "US CPI, inflation (sample)",
-   "cas": "14:30",
-   "datum": "2026-12-01",
+   "nazov": "Sobota, trh oddychuje",
+   "nazov_en": "Saturday, market rests",
+   "cas": "—",
+   "datum": "2026-12-05",
+   "stav": "KĽUD",
+   "stalo": "Sobota. Burza cez víkend spí. Voda v zákopoch je pokojná, lebo nikto do nej nehádže kamene.",
+   "stalo_en": "Saturday. The market sleeps over the weekend. The water in the trenches is calm, because nobody throws stones into it.",
+   "znamena": "Zákop je na oddych a na zápis do Denníčka, nie na dobiehanie týždňa.",
+   "znamena_en": "The trench is for rest and writing in the Journal, not for chasing the week."
+  },
+  {
+   "nazov": "Nedeľa, voda stojí",
+   "nazov_en": "Sunday, water stands still",
+   "cas": "—",
+   "datum": "2026-12-06",
+   "stav": "KĽUD",
+   "stalo": "Nedeľa. Trh je zatvorený. Voda dnes netečie, len stojí a čistí sa.",
+   "stalo_en": "Sunday. The market is closed. Today the water does not flow, it just stands and clears.",
+   "znamena": "Dnes neobchoduj. Urob si plán na pondelok, kým je hlava pokojná.",
+   "znamena_en": "Do not trade today. Make your plan for Monday while your head is calm."
+  },
+  {
+   "nazov": "Pondelok, nehoň prvú sviečku",
+   "nazov_en": "Monday, do not chase the first candle",
+   "cas": "09:00",
+   "datum": "2026-12-07",
    "stav": "OBLAK",
-   "stalo": "Ukážka: inflácia vyšla vyššia, ako sa čakalo. Trh sa zľakol a potom sa ukľudnil.",
-   "stalo_en": "Sample: inflation came in higher than expected. The market flinched, then settled.",
-   "znamena": "Prvá reakcia nie je verdikt. Nehoň včerajšok.",
-   "znamena_en": "The first reaction is not the verdict. Don't chase yesterday."
-  },
-  {
-   "nazov": "ECB, úroky (ukážka)",
-   "nazov_en": "ECB, interest rates (sample)",
-   "cas": "14:15",
-   "datum": "2026-12-02",
-   "stav": "BÚRKA",
-   "stalo": "Ukážka: ECB oznamuje rozhodnutie o úrokoch. Voda tečie, čakáme, či bude pokojná alebo kalná.",
-   "stalo_en": "Sample: the ECB announces its rate decision. The water flows, we wait to see if it stays calm or turns murky.",
-   "znamena": "Po 14:15 môže byť trh divoký. Neobchoduj 30 minút po vyhlásení.",
-   "znamena_en": "After 14:15 the market can get wild. Don't trade for 30 minutes after the announcement."
-  },
-  {
-   "nazov": "US, žiadosti o dávky (ukážka)",
-   "nazov_en": "US jobless claims (sample)",
-   "cas": "14:30",
-   "datum": "2026-12-02",
-   "stav": "DÁŽĎ",
-   "stalo": "Ukážka: vyjde počet ľudí, čo požiadali o dávky. Malá vec, ale voda sa z nej vie zakaliť.",
-   "stalo_en": "Sample: the number of people filing for benefits is released. A small thing, but it can cloud the water.",
-   "znamena": "Pozeraj trend za posledné týždne, nie jedno číslo.",
-   "znamena_en": "Look at the trend of recent weeks, not one number."
-  },
-  {
-   "nazov": "NFP, zamestnanosť v USA (ukážka)",
-   "nazov_en": "NFP, US employment (sample)",
-   "cas": "14:30",
-   "datum": "2026-12-03",
-   "stav": "OBLAK",
-   "stalo": "Ukážka: zajtra vyjdú Non-Farm Payrolls.",
-   "stalo_en": "Sample: Non-Farm Payrolls are released tomorrow.",
-   "znamena": "Priprav sa. Plán si urob vopred, nie počas čísla.",
-   "znamena_en": "Get ready. Make the plan beforehand, not during the number."
+   "stalo": "Pondelok ráno. Prvé sviečky bývajú nervózne, lebo víkendové správy sa ešte len vstrebávajú.",
+   "stalo_en": "Monday morning. The first candles are nervous, because weekend news is still being absorbed.",
+   "znamena": "Počkaj na svoj plán. Prvá sviečka nie je signál.",
+   "znamena_en": "Wait for your plan. The first candle is not a signal."
   }
  ]
 }

@@ -649,7 +649,7 @@ btn.addEventListener('click',()=>{
   /* ---------- /NASTAVENIA ---------- */
 
   var root = document.documentElement;
-  var ISL = { ostrov: 1, zahrada: 1, sud: 1, stanica: 1, majak: 1, pivnica: 1 };
+  var ISL = {};
   function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
     var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
     return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';

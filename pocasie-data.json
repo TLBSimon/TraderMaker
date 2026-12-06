@@ -1,38 +1,60 @@
 {
- "navod": "Uprav udalosti nižšie a ulož. Stránka sa prekreslí sama. datum je RRRR-MM-DD: včera = zákop (max 2), dnes = voda (max 3), zajtra = sen (max 2), spolu max 5. stav je BÚRKA, DÁŽĎ, OBLAK, SLNKO alebo KĽUD. Voliteľne nazov_en, stalo_en, znamena_en pre angličtinu.",
- "udalosti": [
-  {
-   "nazov": "Sobota, trh oddychuje",
-   "nazov_en": "Saturday, market rests",
-   "cas": "—",
-   "datum": "2026-12-05",
-   "stav": "KĽUD",
-   "stalo": "Sobota. Burza cez víkend spí. Voda v zákopoch je pokojná, lebo nikto do nej nehádže kamene.",
-   "stalo_en": "Saturday. The market sleeps over the weekend. The water in the trenches is calm, because nobody throws stones into it.",
-   "znamena": "Zákop je na oddych a na zápis do Denníčka, nie na dobiehanie týždňa.",
-   "znamena_en": "The trench is for rest and writing in the Journal, not for chasing the week."
-  },
-  {
-   "nazov": "Nedeľa, voda stojí",
-   "nazov_en": "Sunday, water stands still",
-   "cas": "—",
-   "datum": "2026-12-06",
-   "stav": "KĽUD",
-   "stalo": "Nedeľa. Trh je zatvorený. Voda dnes netečie, len stojí a čistí sa.",
-   "stalo_en": "Sunday. The market is closed. Today the water does not flow, it just stands and clears.",
-   "znamena": "Dnes neobchoduj. Urob si plán na pondelok, kým je hlava pokojná.",
-   "znamena_en": "Do not trade today. Make your plan for Monday while your head is calm."
-  },
-  {
-   "nazov": "Pondelok, nehoň prvú sviečku",
-   "nazov_en": "Monday, do not chase the first candle",
-   "cas": "09:00",
-   "datum": "2026-12-07",
-   "stav": "OBLAK",
-   "stalo": "Pondelok ráno. Prvé sviečky bývajú nervózne, lebo víkendové správy sa ešte len vstrebávajú.",
-   "stalo_en": "Monday morning. The first candles are nervous, because weekend news is still being absorbed.",
-   "znamena": "Počkaj na svoj plán. Prvá sviečka nie je signál.",
-   "znamena_en": "Wait for your plan. The first candle is not a signal."
-  }
- ]
+  "navod": "Uprav udalosti nižšie a ulož. Stránka sa prekreslí sama. datum je RRRR-MM-DD: včera = zákop (max 2), dnes = voda (max 3), zajtra = sen (max 2), spolu max 5. stav je BÚRKA, KLUD alebo PRUD.",
+  "udalosti": [
+    {
+      "nazov": "Nedeľa, voda stojí",
+      "nazov_en": "Sunday, water stands still",
+      "cas": "-",
+      "datum": "2026-12-06",
+      "stav": "KLUD",
+      "stalo": "Nedeľa. Trh je zatvorený. Voda dnes netečie, len stojí a čistí sa.",
+      "stalo_en": "Sunday. The market is closed. Today the water does not flow, it just stands and clears.",
+      "znamena": "Dnes neobchoduj. Urob si plán na pondelok, kým je hlava pokojná.",
+      "znamena_en": "Do not trade today. Make your plan for Monday while your head is calm."
+    },
+    {
+      "nazov": "Pondelok, týždeň FOMC začína",
+      "nazov_en": "Monday, FOMC week starts",
+      "cas": "14:30",
+      "datum": "2026-12-07",
+      "stav": "KLUD",
+      "stalo": "Pondelok. Trh sa rozbieha pomaly, všetci čakajú na FOMC. Zatiaľ len voda, žiadna búrka.",
+      "stalo_en": "Monday. The market starts slowly, everyone waits for FOMC. So far just water, no storm.",
+      "znamena": "Nehon sa. Počkaj na reálne správy, nehádaj.",
+      "znamena_en": "Do not chase. Wait for real news, do not guess."
+    },
+    {
+      "nazov": "FOMC — začína zasadnutie Fedu",
+      "nazov_en": "FOMC — Fed meeting starts",
+      "cas": "16:00",
+      "datum": "2026-12-08",
+      "stav": "BÚRKA",
+      "stalo": "Fed začína dvojdňové zasadnutie. Rozhodnutie príde zajtra.",
+      "stalo_en": "The Fed starts its two-day meeting. The decision comes tomorrow.",
+      "znamena": "Zajtra bude búrka. Dnes len sleduj, neotváraj nové pozície naslepo.",
+      "znamena_en": "Tomorrow will be a storm. Today just watch, do not open new positions blindly."
+    },
+    {
+      "nazov": "FOMC — rozhodnutie o sadzbách",
+      "nazov_en": "FOMC — rate decision",
+      "cas": "20:00",
+      "datum": "2026-12-09",
+      "stav": "BÚRKA",
+      "stalo": "Fed oznamuje rozhodnutie o sadzbách a tlačová konferencia. Volatilita bude vysoká.",
+      "stalo_en": "The Fed announces its rate decision and press conference. Volatility will be high.",
+      "znamena": "Neobchoduj prvú reakciu. Počkaj, kým sa voda upokojí.",
+      "znamena_en": "Do not trade the first reaction. Wait until the water calms."
+    },
+    {
+      "nazov": "CPI — inflácia v USA",
+      "nazov_en": "CPI — US inflation",
+      "cas": "14:30",
+      "datum": "2026-12-11",
+      "stav": "BÚRKA",
+      "stalo": "Novembrová inflácia v USA. Rozhoduje o tom, či Fed môže sadzby znižovať rýchlejšie.",
+      "stalo_en": "November US inflation. It shapes whether the Fed can cut rates faster.",
+      "znamena": "Inflácia hýbe trhom. Bez plánu do nej nechoď.",
+      "znamena_en": "Inflation moves the market. Do not go in without a plan."
+    }
+  ]
 }

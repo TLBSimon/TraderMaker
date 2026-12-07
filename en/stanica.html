@@ -24,7 +24,7 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 .pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(10,14,26,.9);border:1px solid rgba(232,185,35,.3);backdrop-filter:blur(14px);white-space:nowrap} .pill a{color:rgba(255,255,255,.6);padding:10px 12px;border-radius:999px;font:600 10px Arial,sans-serif;letter-spacing:.08em;text-decoration:none} .pill a.on{color:#070E1A;background:#E8B923}
 @media(max-width:640px){.hero,.hero img{height:76vh}.pill a{padding:10px 8px;font-size:9px}.hero-text{top:72px}}
 </style><style id="tm-ostrov-stanica-css">
-/* --- Živá Stanica: celá scéna sa mení (krok 3) --- */
+/* --- Living Station: the whole scene changes (step 3) --- */
 .stnscene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stnscene.ready{transition:filter .8s ease}
 .stn-tr{opacity:0}
@@ -46,7 +46,7 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 @media(prefers-reduced-motion:reduce){.stnscene.ready,.stnscene.ready .stn-tr,.stnscene.ready #stnWarm{transition:none}#stnCmove.drift{animation:none}}
 </style>
 <style id="tm-walk-css">
-/* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
+/* ===== TM-WALK: shared transition + navigation (same in all files) ===== */
 html{background:#070E1A}
 #tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
 #tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
@@ -121,22 +121,22 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <g id="stnBoard"></g>
 </svg><div class="hero-text"><p class="k">STATION • PAGODA • 1 • GROUND FLOOR</p><h1>Station (Stanica)</h1><p>When you're already on the train. On the ground floor of the pagoda. The train goes. Don't jump off a moving train. You messed this up — and you'll finish it too. In calm.</p></div></section>
 <div class="content"><span class="label">STATION • GROUND FLOOR OF PAGODA • 島</span><h2>Station — ground floor of pagoda</h2><p>When you're already on the train. On the ground floor of the pagoda. The train goes. Don't jump off a moving train. You messed this up — and you'll finish it too. In calm.</p><p class="stn-say" id="stnSay"></p><div class="stn-board" id="stnBoardHtml"></div>
-<div class="quote">“You're already on the train. Entry was a decision. Now finish it.”</div><div class="rules"><div><b>You're already on the train.</b><span>Entry was a decision. Now finish it. It's not time for a new trade.</span></div><div><b>Don't jump off.</b><span>Every intervention into a moving train is a new trade without a plan.</span></div><div><b>Wait for the station.</b><span>Exit is the station, not panic. You get off there.</span></div></div><div class="gwrite"><button type="button" class="gbtn" id="stnAdd" data-sk="I wrote the truth, even when it was a loss" data-en="I wrote the truth, even when it was a loss">I wrote the truth, even when it was a loss</button><p class="gnote" data-sk="It's not a streak. It's the truth. When you don't write, nothing happens. The train just waits." data-en="It is not a streak. It is the truth. When you do not write, nothing happens. The train just waits.">It is not a streak. It is the truth. When you do not write, nothing happens. The train just waits.</p><p class="sr" id="stnLive" aria-live="polite"></p></div>
+<div class="quote">“You're already on the train. Entry was a decision. Now finish it.”</div><div class="rules"><div><b>You're already on the train.</b><span>Entry was a decision. Now finish it. It's not time for a new trade.</span></div><div><b>Don't jump off.</b><span>Every intervention into a moving train is a new trade without a plan.</span></div><div><b>Wait for the station.</b><span>Exit is the station, not panic. You get off there.</span></div></div><div class="gwrite"><button type="button" class="gbtn" id="stnAdd" data-sk="Napísal som pravdu, aj keď to bola strata" data-en="I wrote the truth, even when it was a loss">I wrote the truth, even when it was a loss</button><p class="gnote" data-sk="Nie je to streak. Je to pravda. Keď nenapíšeš, nič sa nestane. Vlak len čaká." data-en="It is not a streak. It is the truth. When you do not write, nothing happens. The train just waits.">It is not a streak. It is the truth. When you do not write, nothing happens. The train just waits.</p><p class="sr" id="stnLive" aria-live="polite"></p></div>
 <div data-tm-walknav></div></div>
 <div class="mantra">“Dark, not gloomy. A bit dark, not sombre. Less lit. You come back here with joy.”</div>
 <div class="foot">TraderMaker • Island • Station — infinity, without limit<br>Information only, not a recommendation. You decide.</div>
 <script>
 /* ============================================================
-   ŽIVÁ STANICA: celá scéna sa mení podľa počtu pravdivých denníčkov.
-   Jeden pravdivý denníček = jeden vlak, čo došiel podľa plánu.
-   Ten istý kľúč a ten istý počet ako Záhrada a Súd (localStorage tm-ostrov-zahrada).
-   Bez streaku, bez trestu, bez tlaku. Keď nenapíšeš, nič sa nestane, vlak len čaká.
-   Prahy meň TU:
+   LIVING STATION: the whole scene changes with the number of truthful diary entries.
+   One truthful diary entry = one train that arrived on plan.
+   The same key and the same count as Garden and Court (localStorage tm-ostrov-zahrada).
+   No streak, no punishment, no pressure. If you do not write, nothing happens, the train just waits.
+   Change thresholds HERE:
    ============================================================ */
 (function(){
-  var SHARED_KEY = 'tm-ostrov-zahrada';      // {v:1, leaves:N, log:[časy zápisov]}
+  var SHARED_KEY = 'tm-ostrov-zahrada';      // {v:1, leaves:N, log:[write times]}
   var FIRST_FROM = 1, MORE_FROM = 11, ALIVE_FROM = 31;
-  var MAX_ROWS = 7;                          // koľko riadkov ukáže cestovný poriadok
+  var MAX_ROWS = 7;                          // how many rows the timetable shows
   var NS = 'http://www.w3.org/2000/svg';
   var scene = document.getElementById('stnScene'), board = document.getElementById('stnBoard'),
       boardHtml = document.getElementById('stnBoardHtml'), say = document.getElementById('stnSay'),
@@ -145,11 +145,11 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       A = document.getElementById('stnA'), B = document.getElementById('stnB'), C = document.getElementById('stnC');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var T = {
-    sk: {s0:'Station waits. No train has arrived on plan yet. That\'s fine.',
-         s1:'First train arrived. Whether you jumped off, or you arrived, you\'re here.',
-         s2:'You already know how to wait for the station. Not every train is yours, but the ones you finished stay here.',
-         s3:'This is your station. Trains you finished on plan stay here. You don\'t have to jump.',
-         head:'TIMETABLE', sub:'FINISHED TRAINS', none:'No train yet.', more:' more', changed:'Station changed.'},
+    sk: {s0:'Stanica čaká. Zatiaľ tu nie je žiadny vlak, čo došiel podľa plánu. To je v poriadku.',
+         s1:'Prvý vlak došiel. Nech si vyskočil, alebo si došiel, si tu.',
+         s2:'Už si vieš počkať na stanicu. Nie každý vlak je tvoj, ale tie, čo si dokončil, tu ostávajú.',
+         s3:'Toto je tvoja stanica. Vlaky, čo si dokončil podľa plánu, tu ostávajú. Nemusíš skákať.',
+         head:'CESTOVNÝ PORIADOK', sub:'DOKONČENÉ VLAKY', none:'Zatiaľ žiadny vlak.', more:' ďalších', changed:'Stanica sa zmenila.'},
     en: {s0:'The station is waiting. No train has arrived on plan yet. That is fine.',
          s1:'The first train has arrived. Whether you jumped off or arrived, you are here.',
          s2:'You can wait for the station now. Not every train is yours, but the ones you finished stay here.',
@@ -169,7 +169,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   function clamp(x){ return Math.max(0, Math.min(1, x)); }
   function two(x){ return (x < 10 ? '0' : '') + x; }
   function hhmm(ts){ var t = new Date(ts); return isNaN(t) ? '--:--' : two(t.getHours()) + ':' + two(t.getMinutes()); }
-  function rows(d){                           // posledné dokončené vlaky, najnovší hore
+  function rows(d){                           // last finished trains, newest on top
     var n = d.leaves, out = [], from = Math.max(0, n - MAX_ROWS);
     for(var i = n - 1; i >= from; i--){
       var j = i - (n - d.log.length);
@@ -202,7 +202,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       });
       if(r.extra) board.appendChild(el('text', {x:146, y:708, fill:'#5a4a30', 'font-size':15, 'font-style':'italic', 'font-family':'Georgia,serif'}, '+ ' + r.extra + t.more));
     }
-    // rovnaký poriadok pre mobil (HTML)
+    // same timetable for mobile (HTML)
     var h = '<h3>' + t.head + ' • ' + t.sub + '</h3>';
     if(!n) h += '<em>' + t.none + '</em>';
     else {
@@ -241,20 +241,20 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 })();
 </script>
 <script id="tm-walk-js">
-/* ===== TM-WALK: spoločný prechod + navigácia + SK/EN (ten istý kód v každom súbore) ===== */
+/* ===== TM-WALK: shared transition + navigation + SK/EN (same code in every file) ===== */
 (function () {
   'use strict';
   if (window.TM && window.TM.ready) return;
 
-  /* ---------- NASTAVENIA (tu meň) ---------- */
+  /* ---------- SETTINGS (change here) ---------- */
   var LANG_KEY = 'tm-lang';
-  var WALK_MS = 1100;                       // trvanie prechodu v ms
-  var PILL = [                              // spodný pill: [súbor bez .html, názov]
+  var WALK_MS = 1100;                       // transition duration in ms
+  var PILL = [                              // bottom pill: [file without .html, name]
     ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
     ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
     ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
   ];
-  var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
+  var FLOW = {                              // BACK / CONTINUE THE WALK for every page
     brana: { back: 'index', next: 'specialna_ponuka' },
     specialna_ponuka: { back: 'index', next: 'pocasie' },
     ostrov: { back: 'index', next: 'zahrada' },
@@ -268,11 +268,11 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     lupez: { back: 'trhovisko', next: 'vestica' },
     vestica: { back: 'lupez', next: 'ostrov' }
   };
-  /* ---------- /NASTAVENIA ---------- */
+  /* ---------- /SETTINGS ---------- */
 
   var root = document.documentElement;
   var ISL = {};
-  function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
+  function U(n) {   /* correct relative path between root and ostrov/ */
     var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
     return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
   }
@@ -282,7 +282,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
-  /* ---------- jazyk ---------- */
+  /* ---------- language ---------- */
   function getLang() { try { return localStorage.getItem(LANG_KEY) === 'sk' ? 'sk' : 'en'; } catch (e) { return 'en'; } }
   function applyLang(l) {
     root.lang = l;
@@ -301,14 +301,14 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     document.dispatchEvent(new CustomEvent('tm-lang', { detail: l }));
   }
 
-  /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
+  /* ---------- is it a link to another TraderMaker page? ---------- */
   function internal(a) {
     if (!a || !a.getAttribute) return false;
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
+    if (/\/en\//.test(a.pathname)) return false;                     // leave the English version of the site without transition
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;
@@ -319,7 +319,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     });
   }
 
-  /* ---------- prechod PRECHÁDZKA… ---------- */
+  /* ---------- WALK… transition ---------- */
   function makeOverlay() {
     ov = document.createElement('div');
     ov.id = 'tm-walk';
@@ -332,7 +332,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     busy = true;
     var r = reduced();
     ov.classList.toggle('tm-rm', r);
-    void ov.offsetWidth;                    // zafixuje počiatočný stav lišty (0 %)
+    void ov.offsetWidth;                    // locks the bar's initial state (0%)
     ov.classList.add('on');
     setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
   }
@@ -348,7 +348,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
   });
 
-  /* ---------- navigácia ---------- */
+  /* ---------- navigation ---------- */
   function buildTop() {
     if (TOP === 'own' || document.querySelector('.tm-top')) return;
     var h = document.createElement('header');
@@ -359,8 +359,8 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
       '<span class="tm-brand">TRADERMAKER</span></div>' +
       (toIndex
-        ? '<a class="tm-home" href="' + U('index') + '" data-walk data-sk="HOME" data-en="HOME">HOME</a>'
-        : '<a class="tm-home" href="' + U('ostrov') + '" data-walk>OSTROV</a>');
+        ? '<a class="tm-home" href="' + U('index') + '" data-walk data-sk="DOMOV" data-en="HOME">HOME</a>'
+        : '<a class="tm-home" href="' + U('ostrov') + '" data-walk>ISLAND</a>');
     document.body.insertBefore(h, document.body.firstChild);
     h.querySelectorAll('[data-tmlang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
@@ -383,11 +383,11 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (!f || !slot) return;
     slot.className = 'tm-walknav';
     slot.innerHTML =
-      '<a href="' + U(f.back) + '" data-walk data-sk="BACK" data-en="BACK">BACK</a>' +
-      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="CONTINUE THE WALK" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
+      '<a href="' + U(f.back) + '" data-walk data-sk="SPÄŤ" data-en="BACK">BACK</a>' +
+      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
   }
 
-  /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */
+  /* ---------- arrival on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */
   function arrive() {
     if (!document.body.animate) return;
     if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
@@ -407,7 +407,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     });
   }
 
-  /* ---------- štart ---------- */
+  /* ---------- start ---------- */
   makeOverlay();
   buildTop();
   buildPill();

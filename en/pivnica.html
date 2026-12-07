@@ -42,7 +42,7 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 @media(max-width:640px){.hero,.hero img{height:76vh}.pill a{padding:10px 8px;font-size:9px}.hero-text{top:72px}}
 </style>
 <style id="tm-pivnica-vault-css">
-/* --- Pivnica: trezor uzavretých lekcií + opravený layout hero textu --- */
+/* --- Cellar: vault of closed lessons + fixed hero text layout --- */
 .pvn-petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
 .pvn-petals i{position:absolute;top:-24px;width:10px;height:14px;background:#F4A6C0;border-radius:80% 0 80% 0;opacity:0;animation:pvnFall 20s linear infinite}
 @keyframes pvnFall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.75}50%{transform:translate(var(--sw),46vh) rotate(160deg)}100%{transform:translate(calc(var(--sw) * -1),96vh) rotate(340deg);opacity:0}}
@@ -82,7 +82,7 @@ dialog::backdrop{background:rgba(3,7,14,.8)}
 @media(prefers-reduced-motion:reduce){.pvn-petals i{animation:none;opacity:0}.vbox.sealing,.vbox.sealing .seal{animation:none}.vbox{transition:none}}
 </style>
 <style id="tm-ostrov-pivnica-css">
-/* --- Živá Pivnica: celá scéna sa mení (krok 5) --- */
+/* --- Living Cellar: the whole scene changes (step 5) --- */
 .pvnscene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pvnscene.ready{transition:filter .8s ease}
 @keyframes pvnFlick{0%{opacity:.7}10%{opacity:1}22%{opacity:.78}39%{opacity:.95}52%{opacity:.72}70%{opacity:1}85%{opacity:.8}100%{opacity:.7}}
@@ -98,7 +98,7 @@ dialog::backdrop{background:rgba(3,7,14,.8)}
 @media(prefers-reduced-motion:reduce){.pvnscene.ready{transition:none}#pvnFlick.trembles,.pvn-m{animation:none}}
 </style>
 <style id="tm-walk-css">
-/* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
+/* ===== TM-WALK: shared transition + navigation (same in all files) ===== */
 html{background:#070E1A}
 #tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
 #tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
@@ -161,43 +161,43 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <circle id="pvnDim" cx="530" cy="268" r="90" fill="url(#pvD)" opacity="0"/>
 <g id="pvnFlick"><g id="pvnLamp" style="mix-blend-mode:screen" opacity="0"><circle cx="0" cy="0" r="330" fill="url(#pvG)"/></g></g>
 <rect id="pvnWarm" width="1920" height="1280" fill="#FFAA5A" style="mix-blend-mode:screen" opacity="0"/>
-</svg><div class="pvn-petals" aria-hidden="true"><i style="left:6%;animation-delay:-0s;animation-duration:17s;--sw:30px"></i><i style="left:17%;animation-delay:-6s;animation-duration:21s;--sw:-26px"></i><i style="left:29%;animation-delay:-11s;animation-duration:19s;--sw:22px"></i><i style="left:41%;animation-delay:-3s;animation-duration:23s;--sw:-34px"></i><i style="left:53%;animation-delay:-14s;animation-duration:18s;--sw:28px"></i><i style="left:64%;animation-delay:-8s;animation-duration:22s;--sw:-24px"></i><i style="left:76%;animation-delay:-2s;animation-duration:20s;--sw:32px"></i><i style="left:88%;animation-delay:-12s;animation-duration:24s;--sw:-28px"></i><i style="left:95%;animation-delay:-5s;animation-duration:19s;--sw:20px"></i></div><div class="hero-text"><p class="k">CELLAR • PAGODA • -1 • UNDER THE PAGODA</p><h1>The Cellar (Pivnica)</h1><p>Now that you are down here. Under the pagoda, in the earth. Boxes of old losses. It happened to everyone. This trade is not the old one.</p></div></section>
-<div class="content"><span class="label">CELLAR • UNDER THE PAGODA • 島</span><h2>The Cellar — under the pagoda</h2><p>Now that you are down here. Under the pagoda, in the earth. Boxes of old losses. It happened to everyone. This trade is not the old one.</p><p class="pvn-say" id="pvnSay"></p>
-<div class="quote">“It happened to everyone. This trade is not the old one. Go back up.”</div><div class="rules"><div><b>It happened to everyone.</b><span>Everyone once clicked here and then watched it fall.</span></div><div><b>This trade is not the old one.</b><span>Do not drag an old loss into a new trade.</span></div><div><b>Go back up.</b><span>From the cellar you go up. Into calm. To the lighthouse.</span></div></div><section class="vault" id="vault" aria-labelledby="vaultTitle">
-<span class="label">VAULT OF CLOSED LESSONS</span>
-<h3 id="vaultTitle">Boxes of old losses</h3>
-<p class="vault-intro">Put an old loss here. Write what happened and, in one sentence, what you took from it. The box is sealed: only the label and the date remain. You can always read the content, never change it.</p>
-<button type="button" class="gbtn" id="vaultNew">Put away a new loss</button>
+</svg><div class="pvn-petals" aria-hidden="true"><i style="left:6%;animation-delay:-0s;animation-duration:17s;--sw:30px"></i><i style="left:17%;animation-delay:-6s;animation-duration:21s;--sw:-26px"></i><i style="left:29%;animation-delay:-11s;animation-duration:19s;--sw:22px"></i><i style="left:41%;animation-delay:-3s;animation-duration:23s;--sw:-34px"></i><i style="left:53%;animation-delay:-14s;animation-duration:18s;--sw:28px"></i><i style="left:64%;animation-delay:-8s;animation-duration:22s;--sw:-24px"></i><i style="left:76%;animation-delay:-2s;animation-duration:20s;--sw:32px"></i><i style="left:88%;animation-delay:-12s;animation-duration:24s;--sw:-28px"></i><i style="left:95%;animation-delay:-5s;animation-duration:19s;--sw:20px"></i></div><div class="hero-text"><p class="k" data-sk="PIVNICA • PAGODA • -1 • POD PAGODOU" data-en="CELLAR • PAGODA • -1 • UNDER THE PAGODA">CELLAR • PAGODA • -1 • UNDER THE PAGODA</p><h1 data-sk="Pivnica" data-en="The Cellar (Pivnica)">The Cellar (Pivnica)</h1><p data-sk="Keď už si dole. Pod pagodou, v zemi. Škatule so starými stratami. Každému sa to stalo. Tento obchod nie je ten starý." data-en="Now that you are down here. Under the pagoda, in the earth. Boxes of old losses. It happened to everyone. This trade is not the old one.">Now that you are down here. Under the pagoda, in the earth. Boxes of old losses. It happened to everyone. This trade is not the old one.</p></div></section>
+<div class="content"><span class="label" data-sk="PIVNICA • POD PAGODOU • 島" data-en="CELLAR • UNDER THE PAGODA • 島">CELLAR • UNDER THE PAGODA • 島</span><h2 data-sk="Pivnica — pod pagodou" data-en="The Cellar — under the pagoda">The Cellar — under the pagoda</h2><p data-sk="Keď už si dole. Pod pagodou, v zemi. Škatule so starými stratami. Každému sa to stalo. Tento obchod nie je ten starý." data-en="Now that you are down here. Under the pagoda, in the earth. Boxes of old losses. It happened to everyone. This trade is not the old one.">Now that you are down here. Under the pagoda, in the earth. Boxes of old losses. It happened to everyone. This trade is not the old one.</p><p class="pvn-say" id="pvnSay"></p>
+<div class="quote" data-sk="„Každému sa to stalo. Tento obchod nie je ten starý. Vyjdi hore.“" data-en="“It happened to everyone. This trade is not the old one. Go back up.”">“It happened to everyone. This trade is not the old one. Go back up.”</div><div class="rules"><div><b data-sk="Každému sa to stalo." data-en="It happened to everyone.">It happened to everyone.</b><span data-sk="Každý tu raz klikol a potom pozeral, ako to padá." data-en="Everyone once clicked here and then watched it fall.">Everyone once clicked here and then watched it fall.</span></div><div><b data-sk="Tento obchod nie je ten starý." data-en="This trade is not the old one.">This trade is not the old one.</b><span data-sk="Neťahaj starú stratu do nového obchodu." data-en="Do not drag an old loss into a new trade.">Do not drag an old loss into a new trade.</span></div><div><b data-sk="Vyjdi hore." data-en="Go back up.">Go back up.</b><span data-sk="Z pivnice sa ide hore. Do kľudu. Do majáku." data-en="From the cellar you go up. Into calm. To the lighthouse.">From the cellar you go up. Into calm. To the lighthouse.</span></div></div><section class="vault" id="vault" aria-labelledby="vaultTitle">
+<span class="label" data-sk="TREZOR UZAVRETÝCH LEKCIÍ" data-en="VAULT OF CLOSED LESSONS">VAULT OF CLOSED LESSONS</span>
+<h3 id="vaultTitle" data-sk="Škatule so starými stratami" data-en="Boxes of old losses">Boxes of old losses</h3>
+<p class="vault-intro" data-sk="Sem odlož starú stratu. Napíš, čo sa stalo, a jednou vetou, čo si z toho zobral. Škatuľa sa zapečatí: ostane len štítok a dátum. Obsah môžeš kedykoľvek len prečítať." data-en="Put an old loss here. Write what happened and, in one sentence, what you took from it. The box is sealed: only the label and the date remain. You can always read the content, never change it.">Put an old loss here. Write what happened and, in one sentence, what you took from it. The box is sealed: only the label and the date remain. You can always read the content, never change it.</p>
+<button type="button" class="gbtn" id="vaultNew" data-sk="Odložiť novú stratu" data-en="Put away a new loss">Put away a new loss</button>
 <div class="vault-list" id="vaultList"></div>
 <p class="sr" id="vaultLive" aria-live="polite"></p>
 <dialog id="vaultForm" aria-labelledby="vfTitle"><form method="dialog" id="vaultFormEl" novalidate><div class="dlg">
-<h4 id="vfTitle">New box</h4>
-<label for="vfDate">Date</label><input type="date" id="vfDate" required>
-<label for="vfInst">Instrument</label><input type="text" id="vfInst" maxlength="40" autocomplete="off" data-ph-sk="e.g. EURUSD, XAU, a stock…" data-ph-en="e.g. EURUSD, XAU, a stock…">
-<label for="vfMistake">What was the mistake / emotion</label><textarea id="vfMistake" rows="4" maxlength="600" required></textarea>
-<label for="vfLesson">One-sentence lesson</label><input type="text" id="vfLesson" maxlength="200" autocomplete="off" required>
-<p class="vf-warn">Once sealed, the content is locked. You can only read it. No punishment, no pressure.</p>
+<h4 id="vfTitle" data-sk="Nová škatuľa" data-en="New box">New box</h4>
+<label for="vfDate" data-sk="Dátum" data-en="Date">Date</label><input type="date" id="vfDate" required>
+<label for="vfInst" data-sk="Inštrument" data-en="Instrument">Instrument</label><input type="text" id="vfInst" maxlength="40" autocomplete="off" data-ph-sk="napr. EURUSD, XAU, akcia…" data-ph-en="e.g. EURUSD, XAU, a stock…">
+<label for="vfMistake" data-sk="Čo bola chyba / emócia" data-en="What was the mistake / emotion">What was the mistake / emotion</label><textarea id="vfMistake" rows="4" maxlength="600" required></textarea>
+<label for="vfLesson" data-sk="Jednovetná lekcia" data-en="One-sentence lesson">One-sentence lesson</label><input type="text" id="vfLesson" maxlength="200" autocomplete="off" required>
+<p class="vf-warn" data-sk="Po zapečatení sa obsah zamkne. Môžeš ho len čítať. Žiadny trest, žiadny tlak." data-en="Once sealed, the content is locked. You can only read it. No punishment, no pressure.">Once sealed, the content is locked. You can only read it. No punishment, no pressure.</p>
 <p class="vf-err" id="vfErr" role="alert"></p>
-<div class="dlg-btns"><button type="button" class="gbtn ghost" id="vfCancel">Cancel</button><button type="submit" class="gbtn" id="vfSeal">Seal the box</button></div>
+<div class="dlg-btns"><button type="button" class="gbtn ghost" id="vfCancel" data-sk="Zrušiť" data-en="Cancel">Cancel</button><button type="submit" class="gbtn" id="vfSeal" data-sk="Zapečatiť škatuľu" data-en="Seal the box">Seal the box</button></div>
 </div></form></dialog>
 <dialog id="vaultView" aria-labelledby="vvTitle"><div class="dlg" id="vvBody"></div></dialog>
 </section>
-<div class="gwrite"><button type="button" class="gbtn" id="pvnAdd" data-sk="I wrote the truth, even when it was a loss" data-en="I wrote the truth, even when it was a loss">I wrote the truth, even when it was a loss</button><p class="gnote" data-sk="It's not a streak. It's the truth. When you don't write, nothing happens. Dust just stays." data-en="It is not a streak. It is the truth. When you do not write, nothing happens. The dust just stays.">It is not a streak. It is the truth. When you do not write, nothing happens. The dust just stays.</p><p class="sr" id="pvnLive" aria-live="polite"></p></div>
+<div class="gwrite"><button type="button" class="gbtn" id="pvnAdd" data-sk="Napísal som pravdu, aj keď to bola strata" data-en="I wrote the truth, even when it was a loss">I wrote the truth, even when it was a loss</button><p class="gnote" data-sk="Nie je to streak. Je to pravda. Keď nenapíšeš, nič sa nestane. Prach len ostane." data-en="It is not a streak. It is the truth. When you do not write, nothing happens. The dust just stays.">It is not a streak. It is the truth. When you do not write, nothing happens. The dust just stays.</p><p class="sr" id="pvnLive" aria-live="polite"></p></div>
 <div data-tm-walknav></div></div>
-<div class="mantra">A loss you understood and closed in a box can no longer haunt you in the next trade.</div>
-<div class="foot"><span>TraderMaker • Island • Cellar — infinity, without limits</span><br><span>Information only, not advice. The decision is yours.</span></div>
+<div class="mantra" data-sk="Strata, ktorú si pochopil a zavrel do škatule, ťa už nemôže prenasledovať v ďalšom obchode." data-en="A loss you understood and closed in a box can no longer haunt you in the next trade.">A loss you understood and closed in a box can no longer haunt you in the next trade.</div>
+<div class="foot"><span data-sk="TraderMaker • Ostrov • Pivnica — infinity, bez ohraničenia" data-en="TraderMaker • Island • Cellar — infinity, without limits">TraderMaker • Island • Cellar — infinity, without limits</span><br><span data-sk="Len informácie, nie odporúčanie. Rozhoduješ sa sám." data-en="Information only, not advice. The decision is yours.">Information only, not advice. The decision is yours.</span></div>
 <script>
 /* ============================================================
-   ŽIVÁ PIVNICA: celá scéna sa mení podľa počtu pravdivých denníčkov.
-   Jeden pravdivý denníček = o kúsok menej prachu, o kúsok viac poriadku.
-   Straty sa nemažú, stávajú sa z nich lekcie.
-   Ten istý kľúč a ten istý počet ako Záhrada, Súd, Stanica a Maják (localStorage tm-ostrov-zahrada).
-   Bez streaku, bez trestu, bez tlaku. Keď nenapíšeš, nič sa nestane, prach len ostane.
-   Prahy a hodnoty meň TU (funkcia target):
+   LIVING CELLAR: the whole scene changes with the number of truthful diary entries.
+   One truthful diary entry = a little less dust, a little more order.
+   Losses are not erased, they become lessons.
+   The same key and the same count as Garden, Court, Station and Lighthouse (localStorage tm-ostrov-zahrada).
+   No streak, no punishment, no pressure. If you do not write, nothing happens, the dust just stays.
+   Change thresholds and values HERE (function target):
    ============================================================ */
 (function(){
-  var SHARED_KEY = 'tm-ostrov-zahrada';      // {v:1, leaves:N, log:[časy zápisov]}
-  var LAMP = [530, 268];                     // poloha lampy (súradnice scény)
+  var SHARED_KEY = 'tm-ostrov-zahrada';      // {v:1, leaves:N, log:[write times]}
+  var LAMP = [530, 268];                     // lamp position (scene coordinates)
   var $ = function(id){ return document.getElementById(id); };
   var scene = $('pvnScene'), flick = $('pvnFlick'), lamp = $('pvnLamp'), dim = $('pvnDim'), dust = $('pvnDust'),
       mess = $('pvnMess'), webs = $('pvnWebs'), tA = $('pvnTagsA'), tB = $('pvnTagsB'), steps = $('pvnSteps'),
@@ -205,11 +205,11 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       say = $('pvnSay'), btn = $('pvnAdd'), live = $('pvnLive');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var T = {
-    sk: {s0:'Basement waits. Old losses lie here, but you haven\'t looked at them yet. That\'s fine.',
-         s1:'First box is open. A loss you admitted is no longer a ghost, but a lesson.',
-         s2:'You\'re no longer afraid to go down. You know every box is one lesson, not one shame.',
-         s3:'This is your basement. Losses stay here, but no longer as dust, but as order. You know what you did, and you know what you\'ll do differently.',
-         changed:'Basement changed.'},
+    sk: {s0:'Pivnica čaká. Staré straty tu ležia, ale ešte si sa na ne nepozrel. To je v poriadku.',
+         s1:'Prvá krabica je otvorená. Strata, čo si si priznal, už nie je strašidlo, ale lekcia.',
+         s2:'Už sa nebojíš ísť dole. Vieš, že každá krabica je jedna lekcia, nie jedna hanba.',
+         s3:'Toto je tvoja pivnica. Straty tu ostávajú, ale už nie ako prach, ale ako poriadok. Vieš, čo si spravil, a vieš, čo spravíš inak.',
+         changed:'Pivnica sa zmenila.'},
     en: {s0:'The cellar waits. The old losses lie here, but you have not looked at them yet. That is fine.',
          s1:'The first box is open. A loss you admitted is no longer a ghost, but a lesson.',
          s2:'You are no longer afraid to go down. You know every box is one lesson, not one shame.',
@@ -251,7 +251,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     scene.style.filter = 'brightness(' + p.bright.toFixed(3) + ')';
     cur = p;
   }
-  function animateTo(t){                       // jemný fade 0,8 s, nie skok
+  function animateTo(t){                       // gentle 0.8 s fade, no jump
     cancelAnimationFrame(raf);
     if(reduce || !cur){ apply(t); return; }
     var from = cur, t0 = null;
@@ -267,7 +267,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   function draw(n, instant){
     var t = target(n);
     if(instant) apply(t); else animateTo(t);
-    flick.setAttribute('class', n === 0 && !reduce ? 'trembles' : '');     // slabé svetlo sa mierne chvie len pri 0 právdach
+    flick.setAttribute('class', n === 0 && !reduce ? 'trembles' : '');     // weak light trembles slightly only at 0 truths
     say.textContent = T[L()][stateOf(n)];
   }
   var d = read();
@@ -288,21 +288,21 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 </script>
 <script>
 /* ============================================================
-   TREZOR UZAVRETÝCH LEKCIÍ (Pivnica)
-   Škatule sa ukladajú do localStorage kľúča VAULT_KEY.
-   Každá zapečatená škatuľa zároveň pripočíta 1 k zdieľanému počtu Ostrova (SHARED_KEY = tm-ostrov-zahrada).
-   Zapečatená škatuľa sa nedá upraviť, len prečítať. Žiadny trest, žiadny tlak.
+   VAULT OF CLOSED LESSONS (Cellar)
+   Boxes are stored in the localStorage key VAULT_KEY.
+   Each sealed box also adds 1 to the shared Island count (SHARED_KEY = tm-ostrov-zahrada).
+   A sealed box cannot be edited, only read. No punishment, no pressure.
    ============================================================ */
 (function(){
   var VAULT_KEY = 'tm-pivnica-straty';       // {v:1, boxes:[{id, ts, date, instrument, mistake, lesson}]}
-  var SHARED_KEY = 'tm-ostrov-zahrada';      // {v:1, leaves:N, log:[časy zápisov]}
+  var SHARED_KEY = 'tm-ostrov-zahrada';      // {v:1, leaves:N, log:[write times]}
   var $ = function(id){ return document.getElementById(id); };
   var list = $('vaultList'), live = $('vaultLive'), form = $('vaultForm'), formEl = $('vaultFormEl'), view = $('vaultView'), body = $('vvBody'),
       fDate = $('vfDate'), fInst = $('vfInst'), fMis = $('vfMistake'), fLes = $('vfLesson'), err = $('vfErr');
   var T = {
-    sk: {empty:'No box yet. When you\'re ready, put one old loss here.', sealed:'SEALED', box:'Box', view:'Sealed box',
-         locked:'This box is sealed. You can open it only for reading, nothing in it can be changed.', open:'Open to read', close:'Close',
-         d:'Date', i:'Instrument', m:'Mistake / emotion', l:'Lesson', errMis:'Write at least a few words about what happened.', errLes:'Write the lesson in one sentence.', done:'Box is sealed.', ph:'e.g. EURUSD, XAU, a stock…'},
+    sk: {empty:'Zatiaľ žiadna škatuľa. Keď budeš pripravený, odlož sem jednu starú stratu.', sealed:'ZAPEČATENÉ', box:'Škatuľa', view:'Zapečatená škatuľa',
+         locked:'Táto škatuľa je zapečatená. Môžeš ju otvoriť len na čítanie, nič sa v nej nedá zmeniť.', open:'Otvoriť na čítanie', close:'Zavrieť',
+         d:'Dátum', i:'Inštrument', m:'Chyba / emócia', l:'Lekcia', errMis:'Napíš aspoň pár slov o tom, čo sa stalo.', errLes:'Napíš lekciu jednou vetou.', done:'Škatuľa je zapečatená.', ph:'napr. EURUSD, XAU, akcia…'},
     en: {empty:'No box yet. When you are ready, put one old loss here.', sealed:'SEALED', box:'Box', view:'Sealed box',
          locked:'This box is sealed. You can open it for reading only, nothing in it can be changed.', open:'Open to read', close:'Close',
          d:'Date', i:'Instrument', m:'Mistake / emotion', l:'Lesson', errMis:'Write at least a few words about what happened.', errLes:'Write the lesson in one sentence.', done:'The box is sealed.', ph:'e.g. EURUSD, XAU, a stock…'}
@@ -343,7 +343,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     lastId = null;
     fInst.placeholder = t.ph;
   }
-  function openView(id){                       // zapečatená škatuľa: najprv štítok, obsah len na čítanie
+  function openView(id){                       // sealed box: label first, content read-only
     var t = T[L()], b = readV().boxes.filter(function(x){ return x.id === id; })[0];
     if(!b) return;
     body.textContent = '';
@@ -377,13 +377,13 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if(!les){ err.textContent = t.errLes; fLes.focus(); return; }
     var v = readV(), id = 'b' + Date.now() + Math.floor(Math.random() * 1000);
     v.boxes.push({id:id, ts:Date.now(), date:fDate.value || today(), instrument:fInst.value.trim().slice(0, 40), mistake:mis.slice(0, 600), lesson:les.slice(0, 200)});
-    if(!writeV(v)){ err.textContent = L() === 'en' ? 'Could not save in this browser.' : 'It could not be saved in this browser.'; return; }
-    var s = readS(); s.leaves++; s.log.push(Date.now()); if(s.log.length > 200) s.log = s.log.slice(-200); writeS(s);   // +1 k zdieľanému počtu Ostrova
+    if(!writeV(v)){ err.textContent = L() === 'en' ? 'Could not save in this browser.' : 'V tomto prehliadači sa to nedá uložiť.'; return; }
+    var s = readS(); s.leaves++; s.log.push(Date.now()); if(s.log.length > 200) s.log = s.log.slice(-200); writeS(s);   // +1 to the shared Island count
     lastId = id; form.close(); render();
     live.textContent = t.done;
-    document.dispatchEvent(new CustomEvent('tm-count'));                  // Pivnica sa hneď prekreslí
+    document.dispatchEvent(new CustomEvent('tm-count'));                  // Cellar redraws immediately
   });
-  [form, view].forEach(function(dlg){          // klik na pozadie zavrie okno
+  [form, view].forEach(function(dlg){          // click on the backdrop closes the dialog
     dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
   });
   document.addEventListener('tm-lang', function(){ render(); if(view.open) view.close(); });
@@ -392,20 +392,20 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 })();
 </script>
 <script id="tm-walk-js">
-/* ===== TM-WALK: spoločný prechod + navigácia + SK/EN (ten istý kód v každom súbore) ===== */
+/* ===== TM-WALK: shared transition + navigation + SK/EN (same code in every file) ===== */
 (function () {
   'use strict';
   if (window.TM && window.TM.ready) return;
 
-  /* ---------- NASTAVENIA (tu meň) ---------- */
+  /* ---------- SETTINGS (change here) ---------- */
   var LANG_KEY = 'tm-lang';
-  var WALK_MS = 1100;                       // trvanie prechodu v ms
-  var PILL = [                              // spodný pill: [súbor bez .html, názov]
+  var WALK_MS = 1100;                       // transition duration in ms
+  var PILL = [                              // bottom pill: [file without .html, name]
     ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
     ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
     ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
   ];
-  var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
+  var FLOW = {                              // BACK / CONTINUE THE WALK for every page
     brana: { back: 'index', next: 'specialna_ponuka' },
     specialna_ponuka: { back: 'index', next: 'pocasie' },
     ostrov: { back: 'index', next: 'zahrada' },
@@ -419,7 +419,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     lupez: { back: 'trhovisko', next: 'vestica' },
     vestica: { back: 'lupez', next: 'ostrov' }
   };
-  /* ---------- /NASTAVENIA ---------- */
+  /* ---------- /SETTINGS ---------- */
 
   var root = document.documentElement;
   var PAGE = root.getAttribute('data-tm-page') || '';
@@ -428,7 +428,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
-  /* ---------- jazyk ---------- */
+  /* ---------- language ---------- */
   function getLang() { try { return localStorage.getItem(LANG_KEY) === 'sk' ? 'sk' : 'en'; } catch (e) { return 'en'; } }
   function applyLang(l) {
     root.lang = l;
@@ -447,14 +447,14 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     document.dispatchEvent(new CustomEvent('tm-lang', { detail: l }));
   }
 
-  /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
+  /* ---------- is it a link to another TraderMaker page? ---------- */
   function internal(a) {
     if (!a || !a.getAttribute) return false;
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
+    if (/\/en\//.test(a.pathname)) return false;                     // leave the English version of the site without transition
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;
@@ -465,7 +465,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     });
   }
 
-  /* ---------- prechod PRECHÁDZKA… ---------- */
+  /* ---------- WALK… transition ---------- */
   function makeOverlay() {
     ov = document.createElement('div');
     ov.id = 'tm-walk';
@@ -478,7 +478,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     busy = true;
     var r = reduced();
     ov.classList.toggle('tm-rm', r);
-    void ov.offsetWidth;                    // zafixuje počiatočný stav lišty (0 %)
+    void ov.offsetWidth;                    // locks the bar's initial state (0%)
     ov.classList.add('on');
     setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
   }
@@ -494,7 +494,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
   });
 
-  /* ---------- navigácia ---------- */
+  /* ---------- navigation ---------- */
   function buildTop() {
     if (TOP === 'own' || document.querySelector('.tm-top')) return;
     var h = document.createElement('header');
@@ -505,8 +505,8 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
       '<span class="tm-brand">TRADERMAKER</span></div>' +
       (toIndex
-        ? '<a class="tm-home" href="index.html" data-walk data-sk="HOME" data-en="HOME">HOME</a>'
-        : '<a class="tm-home" href="ostrov.html" data-walk>OSTROV</a>');
+        ? '<a class="tm-home" href="index.html" data-walk data-sk="DOMOV" data-en="HOME">HOME</a>'
+        : '<a class="tm-home" href="ostrov.html" data-walk>ISLAND</a>');
     document.body.insertBefore(h, document.body.firstChild);
     h.querySelectorAll('[data-tmlang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
@@ -529,11 +529,11 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (!f || !slot) return;
     slot.className = 'tm-walknav';
     slot.innerHTML =
-      '<a href="' + f.back + '.html" data-walk data-sk="BACK" data-en="BACK">BACK</a>' +
-      '<a class="primary" href="' + f.next + '.html" data-walk data-sk="CONTINUE THE WALK" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
+      '<a href="' + f.back + '.html" data-walk data-sk="SPÄŤ" data-en="BACK">BACK</a>' +
+      '<a class="primary" href="' + f.next + '.html" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
   }
 
-  /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */
+  /* ---------- arrival on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */
   function arrive() {
     if (!document.body.animate) return;
     if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
@@ -553,7 +553,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     });
   }
 
-  /* ---------- štart ---------- */
+  /* ---------- start ---------- */
   makeOverlay();
   buildTop();
   buildPill();

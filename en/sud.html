@@ -7,7 +7,7 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 .live{position:absolute;top:56px;right:18px;z-index:40;display:flex;gap:8px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(7,14,26,.6);border:1px solid rgba(232,185,35,.35);backdrop-filter:blur(10px);font:9px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:rgba(255,255,255,.9)}
 .live i{width:7px;height:7px;border-radius:50%;background:#E8B923;box-shadow:0 0 10px #E8B923} .live b{color:#E8B923}
 
-/* ===== SÚD = CELÁ STRÁNKA JE SCÉNA ===== */
+/* ===== COURT = THE WHOLE PAGE IS THE SCENE ===== */
 .hero{width:100vw;position:relative;left:50%;transform:translateX(-50%);margin:0;padding:0;line-height:0;overflow:hidden;background:#070E1A;height:min(88vh,820px)}
 .stage{display:block;width:100vw;height:min(88vh,820px);filter:brightness(.6) saturate(.82);transition:filter .8s ease}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,14,26,.52) 0%,transparent 26%,transparent 60%,rgba(7,14,26,.92) 100%);pointer-events:none}
@@ -16,7 +16,7 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 .hero-text h1{font-size:clamp(44px,7vw,72px);font-weight:400;text-shadow:0 4px 24px rgba(0,0,0,.9);margin-top:8px}
 .hero-text p{color:#fff;font-style:italic;font-size:15px;margin-top:10px;text-shadow:0 2px 12px rgba(0,0,0,.9);max-width:480px;line-height:1.6}
 
-/* pohyblivé časti váh (SVG vrstvy) */
+/* moving parts of the scales (SVG layers) */
 .pv{transition:transform .8s ease}
 .sw-b{transform-origin:964px 660px;animation:swb 9s ease-in-out infinite}
 .sw-l{transform-origin:808px 710px;animation:swl 6.5s ease-in-out infinite}
@@ -25,12 +25,12 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 @keyframes swl{0%,100%{transform:rotate(calc(var(--sw,.4deg) * -1))}50%{transform:rotate(var(--sw,.4deg))}}
 .glow{transition:opacity .8s ease}
 
-/* kamenné schody */
+/* stone steps */
 .steps{position:relative;margin-top:-1px;line-height:0;filter:brightness(.45);transition:filter .8s ease;background:#070E1A}
 .steps svg{display:block;width:100%;height:auto}
 .steps::before{content:"";position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(180deg,#070E1A,transparent);z-index:2;pointer-events:none}
 
-/* dole: text, tlačidlo */
+/* below: text, button */
 .below{max-width:640px;margin:0 auto;padding:26px 22px 0;text-align:center;position:relative;z-index:5}
 .state{font-style:italic;font-size:16px;line-height:1.7;color:#E8E0C8;transition:opacity .4s ease;min-height:3.4em}
 .state.fade{opacity:0}
@@ -45,7 +45,7 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 @media(max-width:640px){.hero,.stage{height:76vh}.hero-text{top:72px}}
 @media(prefers-reduced-motion:reduce){.pv,.stage,.steps,.glow{transition-duration:.2s}.sw-b,.sw-l,.sw-r{animation:none}}
 </style><style id="tm-walk-css">
-/* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
+/* ===== TM-WALK: shared transition + navigation (same in all files) ===== */
 html{background:#070E1A}
 #tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
 #tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
@@ -103,7 +103,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <circle class="glow" id="glB" cx="1465" cy="384" r="190" fill="url(#gl)" opacity="0"/>
 <circle class="glow" id="glC" cx="1843" cy="394" r="190" fill="url(#gl)" opacity="0"/>
 </svg>
-<div class="hero-text"><p class="k">COURT • OUTSIDE • PAVILION</p><h1>Court (Súd)</h1><p>The judge is your plan. Not your excuse.</p></div>
+<div class="hero-text"><p class="k" data-sk="SÚD • VONKU • PAVILÓN" data-en="COURT • OUTSIDE • PAVILION">COURT • OUTSIDE • PAVILION</p><h1 data-sk="Súd" data-en="Court (Súd)">Court (Súd)</h1><p data-sk="Sudca je tvoj plán. Nie tvoja výhovorka." data-en="The judge is your plan. Not your excuse.">The judge is your plan. Not your excuse.</p></div>
 </section>
 
 <div class="steps" id="steps" aria-hidden="true">
@@ -131,21 +131,21 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
 <div class="below" data-tm-fade>
 <p class="state" id="state" aria-live="polite"></p>
-<p class="verdict">Don't condemn yourself. This was your mistake. You screwed this up. And that's good.</p>
-<button type="button" class="truth" id="truth" data-sk="I wrote the truth, even when it was a loss" data-en="I wrote the truth, even though it was a loss">I wrote the truth, even though it was a loss</button>
-<p class="small" data-sk="It's not a streak. It's the truth. When you don't write, nothing happens." data-en="It's not a streak. It's the truth. If you don't write, nothing happens.">It's not a streak. It's the truth. If you don't write, nothing happens.</p>
+<p class="verdict" data-sk="Neodsudzuj sa. Toto bola tvoja chyba. Toto si dojebal. A to je dobre." data-en="Don't condemn yourself. This was your mistake. You screwed this up. And that's good.">Don't condemn yourself. This was your mistake. You screwed this up. And that's good.</p>
+<button type="button" class="truth" id="truth" data-sk="Napísal som pravdu, aj keď to bola strata" data-en="I wrote the truth, even though it was a loss">I wrote the truth, even though it was a loss</button>
+<p class="small" data-sk="Nie je to streak. Je to pravda. Keď nenapíšeš, nič sa nestane." data-en="It's not a streak. It's the truth. If you don't write, nothing happens.">It's not a streak. It's the truth. If you don't write, nothing happens.</p>
 <div data-tm-walknav></div>
 </div>
-<div class="foot"><span>TraderMaker • Island • Court — infinity, without limits</span><br><span>Information only, not a recommendation. You decide for yourself.</span></div>
+<div class="foot"><span data-sk="TraderMaker • Ostrov • Súd — infinity, bez ohraničenia" data-en="TraderMaker • Island • Court — infinity, without limits">TraderMaker • Island • Court — infinity, without limits</span><br><span data-sk="Len informácie, nie odporúčanie. Rozhoduješ sa sám." data-en="Information only, not a recommendation. You decide for yourself.">Information only, not a recommendation. You decide for yourself.</span></div>
 
 <script id="sud-js">
-/* ===== SÚD: celý Súd sa mení podľa pravdivých denníčkov (jedna pravda so Záhradou) ===== */
+/* ===== COURT: the whole Court changes with truthful diary entries (one truth shared with the Garden) ===== */
 (function () {
   'use strict';
-  var KEY = 'tm-ostrov-zahrada';              // rovnaký kľúč ako Záhrada
+  var KEY = 'tm-ostrov-zahrada';              // same key as the Garden
   var COUNT_FIELDS = ['listy','leaves','count','pocet','n','total','dennicky','pravdy','truths','entries','items'];
 
-  /* ---- čítanie / zápis počtu (ten istý počet ako Záhrada: 23 listov = 23 krokov) ---- */
+  /* ---- reading / writing the count (same count as the Garden: 23 leaves = 23 steps) ---- */
   function countOf(v) {
     if (v == null) return 0;
     if (typeof v === 'number') return isFinite(v) && v > 0 ? Math.floor(v) : 0;
@@ -163,7 +163,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     catch (e) { return null; }
   }
   function readN() { return countOf(load()); }
-  function bump(v) {                            // pridá 1 pravdu v tvare, v akom ju ukladá Záhrada
+  function bump(v) {                            // adds 1 truth in the form the Garden stores it
     var entry = { t: new Date().toISOString(), pravda: true, z: 'sud' };
     if (v == null) return 1;
     if (typeof v === 'number') return v + 1;
@@ -182,20 +182,20 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     try { localStorage.setItem(KEY, JSON.stringify(bump(load()))); } catch (e) {}
   }
 
-  /* ---- ako vyzerá Súd pre počet n ---- */
+  /* ---- what the Court looks like for count n ---- */
   function lerp(a, b, t) { return a + (b - a) * t; }
-  function tilt(n) {                           // stupne naklonenia (0 = presne v strede)
+  function tilt(n) {                           // tilt degrees (0 = exactly in the middle)
     if (n >= 31) return 0;
     if (n <= 10) return lerp(10, 7.5, n / 10);
     if (n <= 30) return lerp(7.5, 1.5, (n - 10) / 20);
     return lerp(1.5, 0, n - 30);
   }
-  function bright(n) {                         // pavilón: 0 tmavý, 1–10 len +5 %, 11–30 jasný a kľudný
+  function bright(n) {                         // pavilion: 0 dark, 1–10 just +5%, 11–30 bright and calm
     if (n >= 31) return .96;
     if (n <= 10) return .60 + .003 * n;
     return .63 + (n - 10) * (.25 / 20);
   }
-  function stepsB(n) {                         // kamenné schody
+  function stepsB(n) {                         // stone steps
     if (n >= 31) return 1;
     if (n <= 10) return .45 + .005 * n;
     return .50 + (n - 10) * (.36 / 20);
@@ -203,10 +203,10 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   function glow(n) { return n >= 31 ? .9 : n <= 10 ? .012 * n : lerp(.12, .6, (n - 10) / 20); }
 
   var TXT = {
-    0:  ['Scales are heavy on one side. That\'s how you judge yourself. Silence is heavy.', 'The scales hang heavy on one side. This is how you judge yourself alone. The silence is heavy.'],
-    1:  ['Scales slowly level out. Every truth is a bit closer to the centre.', 'The scales slowly level out. Every truth is a little closer to the centre.'],
-    11: ['Scales are almost level. Pavilion is calm, not heavy. You feel the judge is your plan, not your excuse.', 'The scales are almost level. The pavilion is calm, not heavy. You feel the judge is your plan, not your excuse.'],
-    31: ['Judge is your plan. Not feeling, not panic. You wrote the verdict before entry.', 'The judge is your plan. Not a feeling, not panic. You wrote the verdict before you entered.']
+    0:  ['Váhy sú ťažké na jednej strane. Tak sa súdiš sám so sebou. Ticho je ťažké.', 'The scales hang heavy on one side. This is how you judge yourself alone. The silence is heavy.'],
+    1:  ['Váhy sa pomaly vyrovnávajú. Každá pravda je o kúsok bližšie k stredu.', 'The scales slowly level out. Every truth is a little closer to the centre.'],
+    11: ['Váhy sú skoro vyrovnané. Pavilón je kľudný, nie ťažký. Cítiš, že sudca je tvoj plán, nie tvoja výhovorka.', 'The scales are almost level. The pavilion is calm, not heavy. You feel the judge is your plan, not your excuse.'],
+    31: ['Sudca je tvoj plán. Nie pocit, nie panika. Verdikt si napísal pred vstupom.', 'The judge is your plan. Not a feeling, not panic. You wrote the verdict before you entered.']
   };
   function textKey(n) { return n >= 31 ? 31 : n >= 11 ? 11 : n >= 1 ? 1 : 0; }
   function lang() { try { return localStorage.getItem('tm-lang') === 'sk' ? 'sk' : 'en'; } catch (e) { return 'en'; } }
@@ -214,13 +214,13 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), steps = $('steps'), st = $('state');
   var HUB = [964, 660], PL = [808, 710], PR = [1113, 710];
-  function swing(p, deg) {                     // posun úchytu misky, keď sa rameno otočí o deg okolo osi
+  function swing(p, deg) {                     // pan mount shift when the beam rotates by deg around the axis
     var a = deg * Math.PI / 180, dx = p[0] - HUB[0], dy = p[1] - HUB[1];
     return [dx * Math.cos(a) - dy * Math.sin(a) - dx, dx * Math.sin(a) + dy * Math.cos(a) - dy];
   }
   var lastKey = -1;
   function render(n) {
-    var deg = -tilt(n);                        // ľavá strana (ťažká) dole
+    var deg = -tilt(n);                        // left side (heavy) down
     $('gBeam').style.transform = 'rotate(' + deg.toFixed(3) + 'deg)';
     var l = swing(PL, deg), r = swing(PR, deg);
     $('gL').style.transform = 'translate(' + l[0].toFixed(2) + 'px,' + l[1].toFixed(2) + 'px)';
@@ -249,20 +249,20 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 })();
 </script>
 <script id="tm-walk-js">
-/* ===== TM-WALK: spoločný prechod + navigácia + SK/EN (ten istý kód v každom súbore) ===== */
+/* ===== TM-WALK: shared transition + navigation + SK/EN (same code in every file) ===== */
 (function () {
   'use strict';
   if (window.TM && window.TM.ready) return;
 
-  /* ---------- NASTAVENIA (tu meň) ---------- */
+  /* ---------- SETTINGS (change here) ---------- */
   var LANG_KEY = 'tm-lang';
-  var WALK_MS = 1100;                       // trvanie prechodu v ms
-  var PILL = [                              // spodný pill: [súbor bez .html, názov]
+  var WALK_MS = 1100;                       // transition duration in ms
+  var PILL = [                              // bottom pill: [file without .html, name]
     ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
     ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
     ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
   ];
-  var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
+  var FLOW = {                              // BACK / CONTINUE THE WALK for every page
     brana: { back: 'index', next: 'specialna_ponuka' },
     specialna_ponuka: { back: 'index', next: 'pocasie' },
     ostrov: { back: 'index', next: 'zahrada' },
@@ -276,7 +276,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     lupez: { back: 'trhovisko', next: 'vestica' },
     vestica: { back: 'lupez', next: 'ostrov' }
   };
-  /* ---------- /NASTAVENIA ---------- */
+  /* ---------- /SETTINGS ---------- */
 
   var root = document.documentElement;
   var PAGE = root.getAttribute('data-tm-page') || '';
@@ -285,7 +285,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
-  /* ---------- jazyk ---------- */
+  /* ---------- language ---------- */
   function getLang() { try { return localStorage.getItem(LANG_KEY) === 'sk' ? 'sk' : 'en'; } catch (e) { return 'en'; } }
   function applyLang(l) {
     root.lang = l;
@@ -304,14 +304,14 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     document.dispatchEvent(new CustomEvent('tm-lang', { detail: l }));
   }
 
-  /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
+  /* ---------- is it a link to another TraderMaker page? ---------- */
   function internal(a) {
     if (!a || !a.getAttribute) return false;
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
+    if (/\/en\//.test(a.pathname)) return false;                     // leave the English version of the site without transition
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;
@@ -322,7 +322,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     });
   }
 
-  /* ---------- prechod PRECHÁDZKA… ---------- */
+  /* ---------- WALK… transition ---------- */
   function makeOverlay() {
     ov = document.createElement('div');
     ov.id = 'tm-walk';
@@ -335,7 +335,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     busy = true;
     var r = reduced();
     ov.classList.toggle('tm-rm', r);
-    void ov.offsetWidth;                    // zafixuje počiatočný stav lišty (0 %)
+    void ov.offsetWidth;                    // locks the bar's initial state (0%)
     ov.classList.add('on');
     setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
   }
@@ -351,7 +351,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
   });
 
-  /* ---------- navigácia ---------- */
+  /* ---------- navigation ---------- */
   function buildTop() {
     if (TOP === 'own' || document.querySelector('.tm-top')) return;
     var h = document.createElement('header');
@@ -362,8 +362,8 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
       '<span class="tm-brand">TRADERMAKER</span></div>' +
       (toIndex
-        ? '<a class="tm-home" href="index.html" data-walk data-sk="HOME" data-en="HOME">HOME</a>'
-        : '<a class="tm-home" href="ostrov.html" data-walk>OSTROV</a>');
+        ? '<a class="tm-home" href="index.html" data-walk data-sk="DOMOV" data-en="HOME">HOME</a>'
+        : '<a class="tm-home" href="ostrov.html" data-walk>ISLAND</a>');
     document.body.insertBefore(h, document.body.firstChild);
     h.querySelectorAll('[data-tmlang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
@@ -386,11 +386,11 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (!f || !slot) return;
     slot.className = 'tm-walknav';
     slot.innerHTML =
-      '<a href="' + f.back + '.html" data-walk data-sk="BACK" data-en="BACK">BACK</a>' +
-      '<a class="primary" href="' + f.next + '.html" data-walk data-sk="CONTINUE THE WALK" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
+      '<a href="' + f.back + '.html" data-walk data-sk="SPÄŤ" data-en="BACK">BACK</a>' +
+      '<a class="primary" href="' + f.next + '.html" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
   }
 
-  /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */
+  /* ---------- arrival on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */
   function arrive() {
     if (!document.body.animate) return;
     if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
@@ -410,7 +410,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     });
   }
 
-  /* ---------- štart ---------- */
+  /* ---------- start ---------- */
   makeOverlay();
   buildTop();
   buildPill();

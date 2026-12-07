@@ -251,6 +251,35 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   window.TM = { ready: true, walk: walk };
 })();
 /* ===== /TM-WALK ===== */
-</script>
-</body>
-</html>
+</script><script>
+(function(){
+  var names={kvet:'🌸 Kvet',plot:'🪵 Plot',strom:'🌳 Strom',lampa:'💡 Lampa'};
+  var pointsEl=document.getElementById('tm-points');
+  var itemsEl=document.getElementById('tm-items');
+  var noteEl=document.getElementById('tm-note');
+  if(!pointsEl||!window.TMGAME){ if(pointsEl) pointsEl.textContent='Obchod nie je dostupný.'; return; }
+  function render(){
+    var s=TMGAME.get(); if(!s) return;
+    var isDemo=TMGAME.mode()!=='account';
+    pointsEl.textContent='Máš '+s.points+' bodov';
+    noteEl.textContent=isDemo?'Ukážka. Body sa neukladajú.':'Body sa ukladajú do tvojej záhrady.';
+    itemsEl.innerHTML='';
+    TMGAME.ORDER.forEach(function(t){
+      var price=TMGAME.PRICE[t];
+      var have=s.inventory[t]||0;
+      var can=s.points>=price;
+      var d=document.createElement('div');
+      d.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px;margin-top:10px';
+      d.innerHTML='<span><b>'+names[t]+'</b><br><span style="font-size:12px;color:#9CA3AF">'+price+' bodov • Máš: '+have+'</span></span>';
+      var b=document.createElement('button');
+      b.textContent=can?'Kúpiť':'Chýbajú ti '+(price-s.points)+' bodov';
+      b.style.cssText='background:'+(can?'#E8B923':'rgba(255,255,255,.1)')+';color:'+(can?'#070E1A':'#9CA3AF')+';border:0;padding:10px 14px;border-radius:999px;font:700 12px Arial,sans-serif;cursor:'+(can?'pointer':'default');
+      if(can) b.onclick=function(){ TMGAME.buy(t).then(function(r){ if(!r.ok&&r.missing) alert('Chýbajú ti '+r.missing+' bodov, zverejni obchod'); }); };
+      d.appendChild(b);
+      itemsEl.appendChild(d);
+    });
+  }
+  TMGAME.onChange(render);
+  TMGAME.load().then(render).catch(function(){ pointsEl.textContent='Body sa nepodarilo načítať.'; });
+})();
+</script></body></html>

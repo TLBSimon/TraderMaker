@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-tm-page="404" data-tm-top="pad">
+<html lang="sk" data-tm-page="404" data-tm-top="own">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,8 +21,27 @@ a.primary:hover{filter:brightness(1.1)}
 a.ghost:hover{border-color:#E8B923;color:#E8B923}
 .small{margin-top:22px;font:12px Arial,sans-serif;color:#8A93A3}
 </style>
+<style id="tm-top-css">
+/* ===== TM-TOP: jednotný horný bar SK/EN (rovnaký vo všetkých súboroch) ===== */
+.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
+.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
+.tm-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;text-decoration:none}
+.tm-lang a[aria-current="true"]{background:#E8B923;color:#070E1A}
+.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
+.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
+.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
+@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
+/* ===== /TM-TOP ===== */
+</style>
+<style id="tm-top-offset">
+/* odsadenie pre pevný bar (zachováva pôvodné rozloženie stránky) */
+body{padding-top:62px}
+.live{top:68px!important}
+</style>
 </head>
 <body>
+<header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Jazyk"><a href="/404.html" hreflang="sk" lang="sk" aria-current="true">SK</a><a href="/en/404.html" hreflang="en" lang="en">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/">DOMOV</a></header>
 <p class="k">TRADERMAKER • 404</p>
 <h1>404</h1>
 <h2>Zablúdil si z trate.</h2>

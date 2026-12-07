@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-tm-page="sud" data-tm-top="over"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Súd | Ostrov | TraderMaker</title>
+<html lang="sk" data-tm-page="sud" data-tm-top="own"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Súd | Ostrov | TraderMaker</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box} html,body{background:#070E1A;color:#E8E0C8;font-family:Georgia,serif;overflow-x:hidden}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:absolute;top:0;left:0;right:0;z-index:40}
@@ -57,15 +57,6 @@ html{background:#070E1A}
 #tm-walk.tm-rm .tm-w-bar{display:none}
 #tm-walk.tm-rm.on .tm-w-bar i{transition:none}
 
-.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
-.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
-.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
-.tm-lang button{min-width:44px;min-height:44px;background:none;border:0;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
-.tm-lang button[aria-pressed="true"]{background:#E8B923;color:#070E1A}
-.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
-.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
-.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
-
 .tm-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:rgba(10,14,26,.92);border:1px solid rgba(232,185,35,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .tm-pill::-webkit-scrollbar{display:none}
 .tm-pill a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.68);text-decoration:none;font:600 10px Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
@@ -81,12 +72,29 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 html[data-tm-top="pad"] body{padding-top:62px}
 html:not([data-tm-top="own"]) .live{top:68px!important}
 html[data-tm-top="over"] .hero-text{top:88px!important}
-
-@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
 /* ===== /TM-WALK ===== */
 </style>
+<style id="tm-top-css">
+/* ===== TM-TOP: jednotný horný bar SK/EN (rovnaký vo všetkých súboroch) ===== */
+.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
+.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
+.tm-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;text-decoration:none}
+.tm-lang a[aria-current="true"]{background:#E8B923;color:#070E1A}
+.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
+.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
+.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
+@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
+/* ===== /TM-TOP ===== */
+</style>
+<style id="tm-top-offset">
+/* odsadenie pre pevný bar (zachováva pôvodné rozloženie stránky) */
+.live{top:68px!important}
+.hero-text{top:88px!important}
+</style>
 </head><body class="no-anim">
+<header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Jazyk"><a href="/ostrov/sud.html" hreflang="sk" lang="sk" aria-current="true">SK</a><a href="/en/ostrov/sud.html" hreflang="en" lang="en">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/">DOMOV</a></header>
 <header><div class="live"><i></i><span>LIVE • LOCKED</span><b>OSTROV • SÚD</b></div></header>
 <section class="hero" aria-label="Súd">
 <svg class="stage" id="stage" viewBox="0 0 1920 1280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Súd — váhy v pavilóne pri mori">
@@ -209,7 +217,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     31: ['Sudca je tvoj plán. Nie pocit, nie panika. Verdikt si napísal pred vstupom.', 'The judge is your plan. Not a feeling, not panic. You wrote the verdict before you entered.']
   };
   function textKey(n) { return n >= 31 ? 31 : n >= 11 ? 11 : n >= 1 ? 1 : 0; }
-  function lang() { try { return localStorage.getItem('tm-lang') === 'en' ? 'en' : 'sk'; } catch (e) { return 'sk'; } }
+  function lang() { return document.documentElement.lang === 'en' ? 'en' : 'sk'; }
 
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), steps = $('steps'), st = $('state');
@@ -244,18 +252,16 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
   $('truth').addEventListener('click', function () { save(); render(readN()); });
   window.addEventListener('storage', function (e) { if (e.key === KEY) render(readN()); });
-  document.addEventListener('tm-lang', function () { lastKey = -1; render(readN()); });
   window.addEventListener('pageshow', function () { render(readN()); });
 })();
 </script>
 <script id="tm-walk-js">
-/* ===== TM-WALK: spoločný prechod + navigácia + SK/EN (ten istý kód v každom súbore) ===== */
+/* ===== TM-WALK: spoločný prechod + navigácia (ten istý kód v každom súbore; jazyk = obyčajné linky, žiadne JS prepínanie) ===== */
 (function () {
   'use strict';
   if (window.TM && window.TM.ready) return;
 
   /* ---------- NASTAVENIA (tu meň) ---------- */
-  var LANG_KEY = 'tm-lang';
   var WALK_MS = 1100;                       // trvanie prechodu v ms
   var PILL = [                              // spodný pill: [súbor bez .html, názov]
     ['ostrov', 'OSTROV'], ['sud', 'SÚD'], ['zahrada', 'ZÁHRADA'], ['stanica', 'STANICA'],
@@ -280,33 +286,15 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
   var root = document.documentElement;
   var PAGE = root.getAttribute('data-tm-page') || '';
-  var TOP = root.getAttribute('data-tm-top') || 'over';   // over | pad | own
   var busy = false, ov = null;
 
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
-  /* ---------- jazyk ---------- */
-  function getLang() { try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'sk'; } catch (e) { return 'sk'; } }
-  function applyLang(l) {
-    root.lang = l;
-    document.querySelectorAll('[data-sk]').forEach(function (el) {
-      var v = el.getAttribute('data-' + l);
-      if (v !== null) el.textContent = v;
-    });
-    document.querySelectorAll('[data-tmlang]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-tmlang') === l ? 'true' : 'false');
-    });
-  }
-  function setLang(l) {
-    l = l === 'en' ? 'en' : 'sk';
-    try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
-    applyLang(l);
-    document.dispatchEvent(new CustomEvent('tm-lang', { detail: l }));
-  }
 
   /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
   function internal(a) {
     if (!a || !a.getAttribute) return false;
+    if (a.closest && a.closest('.tm-lang')) return false;            // prepínač jazyka: nikdy walk
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
@@ -341,6 +329,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   }
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('.tm-lang')) return;   // prepínač jazyka = obyčajná linka, nikdy bez prechodu
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || !(a.hasAttribute('data-walk') || internal(a)) || !internal(a)) return;
     e.preventDefault();
@@ -352,23 +341,6 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   });
 
   /* ---------- navigácia ---------- */
-  function buildTop() {
-    if (TOP === 'own' || document.querySelector('.tm-top')) return;
-    var h = document.createElement('header');
-    h.className = 'tm-top';
-    var toIndex = PAGE !== 'index';
-    h.innerHTML =
-      '<div class="tm-left"><div class="tm-lang" role="group" aria-label="Jazyk / Language">' +
-      '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
-      '<span class="tm-brand">TRADERMAKER</span></div>' +
-      (toIndex
-        ? '<a class="tm-home" href="index.html" data-walk data-sk="DOMOV" data-en="HOME">DOMOV</a>'
-        : '<a class="tm-home" href="ostrov.html" data-walk>OSTROV</a>');
-    document.body.insertBefore(h, document.body.firstChild);
-    h.querySelectorAll('[data-tmlang]').forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
-    });
-  }
   function buildPill() {
     if (document.querySelector('.tm-pill')) return;
     var n = document.createElement('nav');
@@ -412,10 +384,8 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
   /* ---------- štart ---------- */
   makeOverlay();
-  buildTop();
   buildPill();
   buildWalkNav();
-  applyLang(getLang());
   mark();
   var t = 0;
   if (window.MutationObserver) {
@@ -424,7 +394,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   }
   requestAnimationFrame(arrive);
 
-  window.TM = { ready: true, walk: walk, lang: getLang, setLang: setLang };
+  window.TM = { ready: true, walk: walk };
 })();
 /* ===== /TM-WALK ===== */
 </script>

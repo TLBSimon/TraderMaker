@@ -66,8 +66,31 @@
         return rows.length ? rows[0] : insert();
       });
     },
+    // Načíta VŠETKY záznamy kolekcie po stránkach po 1000 (PostgREST vráti naraz max 1000).
     list: function (collection) {
-      return request("GET", "?collection=eq." + enc(collection) + "&order=created_at.asc");
+      var PAGE = 1000, MAX_PAGES = 50, all = [];
+      function next(page) {
+        return request(
+          "GET",
+          "?collection=eq." + enc(collection) + "&order=created_at.asc,id.asc&limit=" + PAGE + "&offset=" + page * PAGE
+        ).then(function (rows) {
+          rows = rows || [];
+          all = all.concat(rows);
+          if (rows.length < PAGE || page + 1 >= MAX_PAGES) return all;
+          return next(page + 1);
+        });
+      }
+      return next(0);
+    },
+    // Nájde záznamy podľa jedného poľa vo value, napr. TMDB.find("users", "email", "meno@email.sk").
+    find: function (collection, field, value) {
+      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(String(field))) {
+        return Promise.reject(new Error("Neplatné pole: " + field));
+      }
+      return request(
+        "GET",
+        "?collection=eq." + enc(collection) + "&" + enc("value->>" + field) + "=eq." + enc(String(value)) + "&order=created_at.asc,id.asc&limit=50"
+      );
     },
     replace: function (id, value) {
       return request("PATCH", "?id=eq." + enc(id), { value: value }, "return=representation").then(function (rows) {

@@ -32,7 +32,7 @@
       "stav": "KĽUD",
       "stav_en": "CALM",
       "stalo": "HDP +0,4 % q/q, rovnako ako predtým. Žiadne prekvapenie. Zdroj: Investing.com kalendár.",
-      "stalo_en": "GDP +0.4% q/q, same as before. No surprise. Source: 【entity-Investing.com¦canonical_name=Investing.com】 calendar.",
+      "stalo_en": "GDP +0.4% q/q, same as before. No surprise. Source: Investing.com calendar.",
       "znamena": "Voda je pokojná. Kľud v hlave, môžeš ísť podľa plánu.",
       "znamena_en": "The water is calm. Calm in your head, you can follow the plan."
     },
@@ -44,7 +44,7 @@
       "stav": "OBLAK",
       "stav_en": "CLOUD",
       "stalo": "Očakáva sa +14 mld. USD, predtým +27,84 mld. USD. Číslo vyjde po zatvorení Európy. Zdroj: Investing.com kalendár.",
-      "stalo_en": "Expected +$14B, previously +$27.84B. Released after Europe closes. Source: 【entity-Investing.com¦canonical_name=Investing.com】 calendar.",
+      "stalo_en": "Expected +$14B, previously +$27.84B. Released after Europe closes. Source: Investing.com calendar.",
       "znamena": "Oblak večer. Neobchoduj na základe čísla, ktoré príde v noci.",
       "znamena_en": "Cloud in the evening. Do not trade on a number that arrives at night."
     },
@@ -55,8 +55,8 @@
       "nazov_en": "FOMC – Fed meeting starts",
       "stav": "BÚRKA",
       "stav_en": "STORM",
-      "stalo": "Fed zasadá 8.–9.12., rozhodnutie 9.12. Trh čaká +25 bps na 4,00–4,25 %. V ten istý deň aj RBA, čaká sa bez zmeny 4,85 %. Zdroj: 【entity-Investing.com¦canonical_name=Investing.com】 kalendár, 【entity-Reuters¦canonical_name=Reuters】 / Fed kalendár.",
-      "stalo_en": "The Fed meets Dec 8–9, decision Dec 9. The market expects +25 bps to 4.00–4.25%. Same day also RBA, expected unchanged at 4.85%. Source: 【entity-Investing.com¦canonical_name=Investing.com】 calendar, 【entity-Reuters¦canonical_name=Reuters】 / Fed calendar.",
+      "stalo": "Fed zasadá 8.–9.12., rozhodnutie 9.12. Trh čaká +25 bps na 4,00–4,25 %. V ten istý deň aj RBA, čaká sa bez zmeny 4,85 %. Zdroj: Investing.com kalendár, Reuters / Fed kalendár.",
+      "stalo_en": "The Fed meets Dec 8–9, decision Dec 9. The market expects +25 bps to 4.00–4.25%. Same day also RBA, expected unchanged at 4.85%. Source: Investing.com calendar, Reuters / Fed calendar.",
       "znamena": "Zajtra bude búrka. Plán si urob dnes, zajtra po rozhodnutí 30 minút neobchoduj.",
       "znamena_en": "Tomorrow will be a storm. Make the plan today, do not trade for 30 minutes after the decision tomorrow."
     }

@@ -1,0 +1,59 @@
+{
+  "udalosti": [
+    {
+      "datum": "2026-12-06",
+      "cas": "23:50",
+      "nazov": "Japonsko – devízové rezervy",
+      "nazov_en": "Japan – Foreign Exchange Reserves",
+      "stav": "KĽUD",
+      "stalo": "Rezervy 1 179,1 mld. USD, predtým 1 178,4 mld. USD. Nedeľa, trh takmer spal. Zdroj: Investing.com ekonomický kalendár.",
+      "stalo_en": "Reserves $1,179.1B, previously $1,178.4B. Sunday, the market was almost asleep. Source: Investing.com economic calendar.",
+      "znamena": "Nič sa nedeje. Zákop je pokojný, nehľadaj tam signál.",
+      "znamena_en": "Nothing is happening. The trench is calm, do not look for a signal there."
+    },
+    {
+      "datum": "2026-12-07",
+      "cas": "08:00",
+      "nazov": "Nemecko – podnikové objednávky",
+      "nazov_en": "Germany – Factory Orders",
+      "stav": "DÁŽĎ",
+      "stalo": "Objednávky +0,9 % m/m, predtým +4,4 % m/m. Rast spomalil. Zdroj: Investing.com / ForexFactory kalendár.",
+      "stalo_en": "Orders +0.9% m/m, previously +4.4% m/m. Growth slowed. Source: Investing.com / ForexFactory calendar.",
+      "znamena": "Dážď, nie búrka. Európa brzdí, nepanikár, drž sa plánu.",
+      "znamena_en": "Rain, not a storm. Europe is slowing, do not panic, keep to the plan."
+    },
+    {
+      "datum": "2026-12-07",
+      "cas": "11:00",
+      "nazov": "Eurozóna – HDP, revízia",
+      "nazov_en": "Eurozone – GDP, revised",
+      "stav": "KĽUD",
+      "stalo": "HDP +0,4 % q/q, rovnako ako predtým. Žiadne prekvapenie. Zdroj: Investing.com kalendár.",
+      "stalo_en": "GDP +0.4% q/q, same as before. No surprise. Source: Investing.com calendar.",
+      "znamena": "Voda je pokojná. Kľud v hlave, môžeš ísť podľa plánu.",
+      "znamena_en": "The water is calm. Calm in your head, you can follow the plan."
+    },
+    {
+      "datum": "2026-12-07",
+      "cas": "21:00",
+      "nazov": "USA – spotrebiteľský úver",
+      "nazov_en": "USA – Consumer Credit",
+      "stav": "OBLAK",
+      "stalo": "Očakáva sa +14 mld. USD, predtým +27,84 mld. USD. Číslo vyjde po zatvorení Európy. Zdroj: Investing.com kalendár.",
+      "stalo_en": "Expected +$14B, previously +$27.84B. Released after Europe closes. Source: Investing.com calendar.",
+      "znamena": "Oblak večer. Neobchoduj na základe čísla, ktoré príde v noci.",
+      "znamena_en": "Cloud in the evening. Do not trade on a number that arrives at night."
+    },
+    {
+      "datum": "2026-12-08",
+      "cas": "09:00",
+      "nazov": "FOMC – Fed začína zasadnutie",
+      "nazov_en": "FOMC – Fed meeting starts",
+      "stav": "BÚRKA",
+      "stalo": "Fed zasadá 8.–9.12., rozhodnutie 9.12. Trh čaká +25 bps na 4,00–4,25 %. V ten istý deň aj RBA, čaká sa bez zmeny 4,85 %. Zdroj: Investing.com kalendár, Reuters / Fed kalendár.",
+      "stalo_en": "The Fed meets Dec 8–9, decision Dec 9. The market expects +25 bps to 4.00–4.25%. Same day also RBA, expected unchanged at 4.85%. Source: Investing.com calendar, Reuters / Fed calendar.",
+      "znamena": "Zajtra bude búrka. Plán si urob dnes, zajtra po rozhodnutí 30 minút neobchoduj.",
+      "znamena_en": "Tomorrow will be a storm. Make the plan today, do not trade for 30 minutes after the decision tomorrow."
+    }
+  ]
+}

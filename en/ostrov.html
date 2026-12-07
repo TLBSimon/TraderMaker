@@ -28,7 +28,7 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 .pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(10,14,26,.9);border:1px solid rgba(232,185,35,.3);backdrop-filter:blur(14px);white-space:nowrap} .pill a{color:rgba(255,255,255,.6);padding:10px 12px;border-radius:999px;font:600 10px Arial,sans-serif;letter-spacing:.08em;text-decoration:none} .pill a.on{color:#070E1A;background:#E8B923}
 @media(max-width:640px){.spec-grid{grid-template-columns:1fr 1fr}.hero{height:76vh}.h-sud{left:16%;top:76%}.h-stanica{left:66%;top:62%}.h-majak{left:68%;top:32%}.h-zahrada{left:82%;top:86%}.h-pivnica{left:66%;top:74%}.card{flex-direction:column}.card a{margin-left:0}.pill a{padding:10px 8px;font-size:9px}.hero-text{top:72px;left:12px}.room{padding:70px 12px 14px}.room-inner{padding:16px}}
 </style><style id="tm-walk-css">
-/* ===== TM-WALK: shared transition + navigation (same in all files) ===== */
+/* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
 html{background:#070E1A}
 #tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
 #tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
@@ -69,40 +69,47 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 @media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
 /* ===== /TM-WALK ===== */
 </style>
-<meta name="description" content="Island: pagoda, garden, lighthouse, station, cellar and court. Calm place you come back to with joy. We teach. We do not convince.">
-<meta property="og:title" content="Island | TraderMaker">
-<meta property="og:description" content="Island: pagoda, garden, lighthouse, station, cellar and court. Calm place you come back to with joy. We teach. We do not convince.">
+<meta name="description" content="Island: pagoda, garden, lighthouse, station, basement and court. A calm place you come back to with joy. We teach. We don't convince.">
+<meta property="og:title" content="Island (Ostrov) | TraderMaker">
+<meta property="og:description" content="Island: pagoda, garden, lighthouse, station, basement and court. A calm place you come back to with joy. We teach. We don't convince.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.tradermaker.app/ostrov/ostrov.html">
+<meta property="og:url" content="https://www.tradermaker.app/en/ostrov.html">
 <meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-8b1371962987.jpg">
 </head><body>
 <div class="live"><i></i><span>LIVE • LOCKED</span><b>ISLAND • PAGODA</b></div>
 <section class="hero" id="hero">
-<div class="stage"><img decoding="async" id="ostrovImg" src="../assets/img/tm-8b1371962987.webp" alt="Island - pagoda vpravo, more a lodka vlavo"></div>
-<div class="hero-text"><p class="k">ISLAND • PAGODA • FANTASY • DARK, NOT GLOOMY</p><h1>Island</h1><p>Dark, not gloomy. A bit dark, not sombre. Less lit. Calm. You come back here with joy.</p><div class="jp">島 • 灯台 • 庭園</div></div>
+<div class="stage"><img decoding="async" id="ostrovImg" src="../assets/img/tm-8b1371962987.webp" alt="Island - pagoda on the right, sea and small boat on the left"></div>
+<div class="hero-text"><p class="k">ISLAND • PAGODA • FANTASY • DARK, NOT GLOOMY</p><h1>Island (Ostrov)</h1><p>Dark, not gloomy. A bit dark, not sombre. Less lit. Calm. You come back here with joy.</p><div class="jp">島 • 灯台 • 庭園</div></div>
 <button class="hotspot h-sud" data-target="sud"><span class="dot"></span>COURT • OUTSIDE<small>0 • PAVILION • JUDGE = PLAN</small></button>
-<button class="hotspot h-stanica" data-target="stanica"><span class="dot"></span>STATION • 1<small>GROUND FLOOR OF PAGODA • YOU ARE ALREADY ON THE TRAIN</small></button>
+<button class="hotspot h-stanica" data-target="stanica"><span class="dot"></span>STATION • 1<small>GROUND FLOOR OF PAGODA • YOU'RE ALREADY ON THE TRAIN</small></button>
 <button class="hotspot h-majak" data-target="majak"><span class="dot"></span>LIGHTHOUSE • UP<small>THAT SHADOW UP THERE IS YOU</small></button>
 <button class="hotspot h-zahrada" data-target="zahrada"><span class="dot"></span>GARDEN<small>GREEN + BARE • ONLY 2 PINK</small></button>
 <button class="hotspot h-pivnica" data-target="pivnica"><span class="dot"></span>BASEMENT • -1<small>UNDER PAGODA • MEMORY</small></button>
 <div class="hint">CLICK ON A FLOOR → SMOOTH TRANSITION INTO THE ROOM</div>
-<div class="room" id="room"><div class="room-inner"><span class="r-label" id="roomLabel">ISLAND • 島</span><h2 id="roomTitle">Island</h2><p id="roomText"></p><ul id="roomList"></ul><div class="room-actions"><button class="btn-back" id="btnBack">← Zoom out to whole Island</button><a class="btn-enter" id="btnEnter" href="#">Enter the room →</a></div></div></div>
+<div class="room" id="room"><div class="room-inner"><span class="r-label" id="roomLabel">ISLAND • 島</span><h2 id="roomTitle">Island (Ostrov)</h2><p id="roomText"></p><ul id="roomList"></ul><div class="room-actions"><button class="btn-back" id="btnBack">← Zoom out to whole Island</button><a class="btn-enter" id="btnEnter" href="#">Enter the room →</a></div></div></div>
 </section>
-<div class="truth"><span class="label">ISLAND • 島 • CALM • HOME</span><h2>Here you come back with joy. <span>Here is calm.</span></h2><p>Island is not flex. It is not a villa where in the morning you have a coffee in the lighthouse. Island is a pagoda you look at through the gate. It is bigger than you. On the right stands the pagoda. On the left is the sea and a small boat far away. And up there shines the only light. And in it your shadow.</p><div class="quote">“This was your mistake. You messed this up. And that is good. Because you have something to bounce off. It happened to everyone. And up in the pagoda shines the only light far and wide. And in it stands your shadow. But today there is no storm here. Today there is calm here.”</div><p style="margin-top:14px"><b>Dark vs. gloomy:</b> Gloomy is storm, rain, darkness pushing you down. Dark is evening, silence, calm sea, moon, stars, dim light. A bit gloomy can be. Main thing is it is not sombre. You come back here with joy, not from fear.</p><div class="spec-grid"><div><b>PAGODA</b><span>3 floors • Roofs up</span></div><div><b>COURT OUTSIDE</b><span>0 • Pavilion • Calm</span></div><div><b>GARDEN</b><span>Whole island • Green + bare</span></div><div><b>SEA</b><span>FOREX • Calm</span></div><div><b>SMALL BOAT</b><span>INDEX • In the distance</span></div></div></div>
+<div class="truth"><span class="label">ISLAND • 島 • CALM • HOME</span><h2>Here you come back with joy. <span>Here is calm.</span></h2><p>Island is not flex. It's not a villa where in the morning you have a coffee in the lighthouse. Island is a pagoda you look at through the gate. It's bigger than you. On the right stands the pagoda. On the left is the sea and a small boat far away. And above shines the only light. And in it your shadow.</p><div class="quote">“This was your mistake. You messed this up. And that's good. Because you have something to bounce off. It happened to everyone. And up in the pagoda shines the only light far and wide. And in it stands your shadow. But today there is no storm here. Today there is calm here.”</div><p style="margin-top:14px"><b>Dark vs. gloomy:</b> Gloomy is storm, rain, darkness pushing you down. Dark is evening, silence, calm sea, moon, stars, dim light. A bit gloomy can be. Mainly let it not be sombre. You come back here with joy, not from fear.</p><div class="spec-grid"><div><b>PAGODA</b><span>3 floors • Roofs up</span></div><div><b>COURT OUTSIDE</b><span>0 • Pavilion • Calm</span></div><div><b>GARDEN</b><span>Whole island • Green + bare</span></div><div><b>SEA</b><span>FOREX • Calm</span></div><div><b>SMALL BOAT</b><span>INDEX • In the distance</span></div></div></div>
 <div data-tm-walknav></div>
 <div class="chips" id="chips"><button data-target="zahrada" class="on">GARDEN<small>Whole island • Green + bare</small></button><button data-target="sud">COURT • OUTSIDE<small>0 • Pavilion</small></button><button data-target="stanica">STATION • 1<small>Ground floor of pagoda</small></button><button data-target="majak">LIGHTHOUSE • UP<small>That shadow up there is you</small></button><button data-target="pivnica">BASEMENT • -1<small>Under pagoda</small></button></div>
 <div class="cards">
-<div class="card on" data-card="zahrada"><span class="num">ISLAND • 庭園</span><div><h3>Garden <span>WHOLE ISLAND AROUND PAGODA</span></h3><p><b>When you already planted.</b> Green pines, bare trees without leaves, only two pink trees — one on the left, one on the right of the lighthouse. Each tree one style. Let it grow.</p></div><a data-walk href="zahrada.html">Enter →</a></div>
-<div class="card" data-card="sud"><span class="num">OUTSIDE • 0</span><div><h3>Court <span>OUTSIDE • PAVILION IN GARDEN</span></h3><p><b>When you are already judging yourself while a trade runs.</b> Court is not in the pagoda. It is outside, in the pavilion, in calm. Judge is your plan.</p></div><a data-walk href="sud.html">Enter →</a></div>
-<div class="card" data-card="stanica"><span class="num">PAGODA • 1</span><div><h3>Station <span>GROUND FLOOR OF PAGODA</span></h3><p><b>When you are already on the train.</b> On the ground floor of the pagoda. The train goes. Do not jump off a moving train.</p></div><a data-walk href="stanica.html">Enter →</a></div>
-<div class="card" data-card="majak"><span class="num">PAGODA • UP</span><div><h3>Lighthouse <span>AT THE TOP OF PAGODA • ONLY LIGHT</span></h3><p><b>When you are already calm and looking from above.</b> That shadow up there is you. You are not a poor thing. You are the one who shines.</p></div><a data-walk href="majak.html">Enter →</a></div>
-<div class="card" data-card="pivnica"><span class="num">PAGODA • -1</span><div><h3>Cellar <span>UNDER PAGODA</span></h3><p><b>When you are already down.</b> Under the pagoda, in the earth. It happened to everyone. This trade is not the old one.</p></div><a data-walk href="pivnica.html">Enter →</a></div>
+<div class="card on" data-card="zahrada"><span class="num">ISLAND • 庭園</span><div><h3>Garden <span>WHOLE ISLAND AROUND PAGODA</span></h3><p><b>When you've already planted.</b> Green pines, bare trees without leaves, only two pink trees — one on the left, one on the right of the lighthouse. Each tree one style. Let it grow.</p></div><a data-walk href="zahrada.html">Enter →</a></div>
+<div class="card" data-card="sud"><span class="num">OUTSIDE • 0</span><div><h3>Court <span>OUTSIDE • PAVILION IN GARDEN</span></h3><p><b>When you're already judging yourself while a trade runs.</b> Court is not in the pagoda. It's outside, in the pavilion, in calm. Judge is your plan.</p></div><a data-walk href="sud.html">Enter →</a></div>
+<div class="card" data-card="stanica"><span class="num">PAGODA • 1</span><div><h3>Station <span>GROUND FLOOR OF PAGODA</span></h3><p><b>When you're already on the train.</b> On the ground floor of the pagoda. The train goes. Don't jump off a moving train.</p></div><a data-walk href="stanica.html">Enter →</a></div>
+<div class="card" data-card="majak"><span class="num">PAGODA • UP</span><div><h3>Lighthouse <span>AT THE TOP OF THE PAGODA • ONLY LIGHT</span></h3><p><b>When you're already calm and looking from above.</b> That shadow up there is you. You're not a poor thing. You're the one who shines.</p></div><a data-walk href="majak.html">Enter →</a></div>
+<div class="card" data-card="pivnica"><span class="num">PAGODA • -1</span><div><h3>Basement <span>UNDER PAGODA</span></h3><p><b>When you're already down.</b> Under the pagoda, in the ground. It happened to everyone. This trade is not the old one.</p></div><a data-walk href="pivnica.html">Enter →</a></div>
 </div>
-<div class="howto"><div class="howto-inner"><h3>How it works — so it works for you</h3><ol><li><b>Put all 6 files in ONE folder.</b> <code>ostrov.html</code>, <code>sud.html</code>, <code>stanica.html</code>, <code>majak.html</code>, <code>zahrada.html</code>, <code>pivnica.html</code> — all next to each other, no subfolders.</li><li><b>Open:</b> open <code>ostrov.html</code>. That is the main document. From there you go everywhere.</li><li><b>Zoom:</b> <code>Whole Island → click on Lighthouse → camera smoothly zooms into the lamp up there → you are in the Lighthouse → back → zoom out to whole Island</code>. That is done by the code in ostrov.html — photo is one layer that zooms (scale) to that floor, and then the room opens.</li><li><b>Deployment:</b> na <code>Vercel</code> / <code>Netlify</code> / <code>GitHub Pages</code> upload the whole folder as is. Do not rename files. Links <code>href="majak.html"</code> work only when all files are next to each other.</li><li><b>No server needed.</b> Everything is in one .html — photo is already inside, no need to download anything else.</li></ol></div></div>
+<div class="howto"><div class="howto-inner"><h3>How it works — so it works for you</h3><ol><li><b>Put all 6 files into ONE folder.</b> <code>ostrov.html</code>, <code>sud.html</code>, <code>stanica.html</code>, <code>majak.html</code>, <code>zahrada.html</code>, <code>pivnica.html</code> — all next to each other, no subfolders.</li><li><b>Open:</b> open <code>ostrov.html</code>. That's the main document. From it you go everywhere.</li><li><b>Zoom:</b> <code>Whole Island → click on Lighthouse → camera smoothly zooms into the lamp up there → you're in the Lighthouse → back → zoom out to whole Island</code>. That's what the code in ostrov.html does — the photo is one layer that zooms (scale) to that floor, and then the room opens.</li><li><b>Deployment:</b> on <code>Vercel</code> / <code>Netlify</code> / <code>GitHub Pages</code> upload the whole folder as is. Don't rename files. Links <code>href="majak.html"</code> work only when all files are next to each other.</li><li><b>No server needed.</b> Everything is in one .html — photo is already inside, no need to download anything else.</li></ol></div></div>
 <div class="mantra">“Only Island. Pagoda on the right. Sea and small boat on the left.<br>Dark, not gloomy. A bit dark, not sombre. Less lit.<br>You come back here with joy.”</div>
-<div class="foot">TraderMaker • Island • Pagoda • Fantasy — infinity, without limits<br>Information only, not a recommendation. You decide. Sea is FOREX. Small boat far away is INDEX.</div>
+<div class="foot">TraderMaker • Island • Pagoda • Fantasy — infinity, without limit<br>Information only, not a recommendation. You decide. Sea is FOREX. Small boat far away is INDEX.</div>
 <script>
-const ROOMS = {   sud: {label:"COURT • OUTSIDE • 0 • PAVILION", title:"Court — outside, in the pavilion", text:"When you are already judging yourself while a trade runs. Court is not in the pagoda. It is outside, in the pavilion, in calm. Judge is your plan. Not your excuse.", list:["<b>Judge = plan.</b> Not feeling, not excuse, not panic.","<b>Verdict is in advance.</b> Stop, exit, risk — you wrote that before entry.","<b>Do not condemn yourself.</b> Just sit it out. And return to calm."], link:"sud.html", zoom:{x:"15%", y:"72%", s:2.7}},   stanica: {label:"STATION • PAGODA • 1 • GROUND FLOOR", title:"Station — ground floor of pagoda", text:"When you are already on the train. On the ground floor of the pagoda. The train goes. Do not jump off a moving train. You messed this up — and you will finish it too. In calm.", list:["<b>You are already on the train.</b> Entry was a decision. Now finish it.","<b>Do not jump off.</b> Every intervention into a moving train is a new trade without a plan.","<b>Wait for the station.</b> Exit is the station, not panic."], link:"stanica.html", zoom:{x:"66%", y:"62%", s:2.8}},   majak: {label:"LIGHTHOUSE • PAGODA • UP • ONLY LIGHT", title:"Lighthouse — up, that shadow is you", text:"When you are already calm and looking from above. At the top of the pagoda shines the only light far and wide. And in it stands a shadow. That shadow is you.", list:["<b>That shadow up there is you.</b> You are not a poor thing. You are the one who shines.","<b>The only light far and wide.</b> Not because you are the best. Because you stayed.","<b>Look from above.</b> From the lighthouse a trade looks different than from the cellar."], link:"majak.html", zoom:{x:"66%", y:"30%", s:3.1}},   zahrada: {label:"GARDEN • WHOLE ISLAND • 庭園", title:"Garden — whole Island", text:"When you already planted. Garden is everything around the pagoda — green, bare, only two pink trees. Let it grow.", list:["<b>You planted.</b> Now let it grow. Do not dig it up every 5 minutes.","<b>Calm is work.</b> Not clicking is also a decision. And it is a win.","<b>Whole Island is Garden.</b> Green + bare, only 2 pink. Pagoda stands in it."], link:"zahrada.html", zoom:{x:"84%", y:"82%", s:2.4}},   pivnica: {label:"BASEMENT • PAGODA • -1 • UNDER PAGODA", title:"Cellar — under the pagoda", text:"When you are already down. Under the pagoda, in the earth. Boxes of old losses. It happened to everyone. This trade is not the old one.", list:["<b>It happened to everyone.</b> Everyone once clicked here and then watched it fall.","<b>This trade is not the old one.</b> Do not drag an old loss into a new trade.","<b>Go back up.</b> From the cellar you go up. Into calm. To the lighthouse."], link:"pivnica.html", zoom:{x:"66%", y:"74%", s:2.9}} }; const hero=document.getElementById('hero'), img=document.getElementById('ostrovImg'), room=document.getElementById('room');
+const ROOMS = {
+  sud: {label:"COURT • OUTSIDE • 0 • PAVILION", title:"Court — outside, in the pavilion", text:"When you're already judging yourself while a trade runs. Court is not in the pagoda. It's outside, in the pavilion, in calm. The judge is your plan. Not your excuse.", list:["<b>Judge = plan.</b> Not feeling, not excuse, not panic.","<b>Verdict is in advance.</b> Stop, exit, risk — you wrote that before entry.","<b>Don't condemn yourself.</b> Just sit it out. And return to calm."], link:"sud.html", zoom:{x:"15%", y:"72%", s:2.7}},
+  stanica: {label:"STATION • PAGODA • 1 • GROUND FLOOR", title:"Station — ground floor of pagoda", text:"When you're already on the train. On the ground floor of the pagoda. The train goes. Don't jump off a moving train. You messed this up — and you'll finish it too. In calm.", list:["<b>You're already on the train.</b> Entry was a decision. Now finish it.","<b>Don't jump off.</b> Every intervention into a moving train is a new trade without a plan.","<b>Wait for the station.</b> Exit is the station, not panic."], link:"stanica.html", zoom:{x:"66%", y:"62%", s:2.8}},
+  majak: {label:"LIGHTHOUSE • PAGODA • UP • ONLY LIGHT", title:"Lighthouse — up, that shadow is you", text:"When you're already calm and looking from above. At the top of the pagoda shines the only light far and wide. And in it stands a shadow. That shadow is you.", list:["<b>That shadow up there is you.</b> You're not a poor thing. You're the one who shines.","<b>The only light far and wide.</b> Not because you're the best. Because you stayed.","<b>Look from above.</b> From the lighthouse a trade looks different than from the basement."], link:"majak.html", zoom:{x:"66%", y:"30%", s:3.1}},
+  zahrada: {label:"GARDEN • WHOLE ISLAND • 庭園", title:"Garden — whole Island", text:"When you've already planted. Garden is everything around the pagoda — green, bare, only two pink trees. Let it grow.", list:["<b>You planted.</b> Now let it grow. Don't dig it up every 5 minutes.","<b>Calm is work.</b> Not clicking is also a decision. And it's a win.","<b>Whole Island is Garden.</b> Green + bare, only 2 pink. Pagoda stands in it."], link:"zahrada.html", zoom:{x:"84%", y:"82%", s:2.4}},
+  pivnica: {label:"BASEMENT • PAGODA • -1 • UNDER PAGODA", title:"Basement — under the pagoda", text:"When you're already down. Under the pagoda, in the ground. Boxes with old losses. It happened to everyone. This trade is not the old one.", list:["<b>It happened to everyone.</b> Everyone once clicked here and then watched it fall.","<b>This trade is not the old one.</b> Don't drag an old loss into a new trade.","<b>Go up.</b> From the basement you go up. Into calm. Into the lighthouse."], link:"pivnica.html", zoom:{x:"66%", y:"74%", s:2.9}}
+};
+const hero=document.getElementById('hero'), img=document.getElementById('ostrovImg'), room=document.getElementById('room');
 function select(t){ document.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',b.dataset.target===t)); document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.dataset.card===t)); }
 function openRoom(t){ const r=ROOMS[t]; if(!r) return; select(t); hero.classList.add('zoomed'); document.querySelectorAll('.hotspot').forEach(h=>h.classList.toggle('active', h.dataset.target===t)); img.style.transformOrigin = r.zoom.x + ' ' + r.zoom.y; img.style.transform = 'scale(' + r.zoom.s + ')'; setTimeout(()=>{ document.getElementById('roomLabel').textContent=r.label; document.getElementById('roomTitle').innerHTML=r.title; document.getElementById('roomText').innerHTML=r.text; document.getElementById('roomList').innerHTML=r.list.map(x=>'<li>'+x+'</li>').join(''); document.getElementById('btnEnter').href=r.link; room.classList.add('show'); }, 750); }
 function closeRoom(){ room.classList.remove('show'); hero.classList.remove('zoomed'); document.querySelectorAll('.hotspot').forEach(h=>h.classList.remove('active')); img.style.transformOrigin='50% 50%'; img.style.transform='scale(1)'; setTimeout(()=>{ hero.scrollIntoView({behavior:'smooth', block:'start'}); }, 250); }
@@ -111,20 +118,20 @@ document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click'
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',e=>{ if(e.target.tagName==='A') return; openRoom(c.dataset.card); }));
 document.getElementById('btnBack').addEventListener('click', closeRoom);
 </script><script id="tm-walk-js">
-/* ===== TM-WALK: shared transition + navigation + SK/EN (same code in every file) ===== */
+/* ===== TM-WALK: spoločný prechod + navigácia + SK/EN (ten istý kód v každom súbore) ===== */
 (function () {
   'use strict';
   if (window.TM && window.TM.ready) return;
 
-  /* ---------- SETTINGS (change here) ---------- */
+  /* ---------- NASTAVENIA (tu meň) ---------- */
   var LANG_KEY = 'tm-lang';
-  var WALK_MS = 1100;                       // transition duration in ms
-  var PILL = [                              // bottom pill: [file without .html, name]
+  var WALK_MS = 1100;                       // trvanie prechodu v ms
+  var PILL = [                              // spodný pill: [súbor bez .html, názov]
     ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
     ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
-    ['trhovisko', 'MARKETPLACE'], ['lupez', 'HEIST'], ['vestica', 'FORTUNE TELLER']
+    ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
   ];
-  var FLOW = {                              // BACK / CONTINUE WALK for each page
+  var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
     brana: { back: 'index', next: 'specialna_ponuka' },
     specialna_ponuka: { back: 'index', next: 'pocasie' },
     ostrov: { back: 'index', next: 'zahrada' },
@@ -142,7 +149,7 @@ document.getElementById('btnBack').addEventListener('click', closeRoom);
 
   var root = document.documentElement;
   var ISL = {};
-  function U(n) {   /* correct relative path between root and ostrov/ */
+  function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
     var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
     return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
   }
@@ -152,8 +159,8 @@ document.getElementById('btnBack').addEventListener('click', closeRoom);
 
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
-  /* ---------- language ---------- */
-  function getLang() { try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'sk'; } catch (e) { return 'sk'; } }
+  /* ---------- jazyk ---------- */
+  function getLang() { try { return localStorage.getItem(LANG_KEY) === 'sk' ? 'sk' : 'en'; } catch (e) { return 'en'; } }
   function applyLang(l) {
     root.lang = l;
     document.querySelectorAll('[data-sk]').forEach(function (el) {
@@ -165,20 +172,20 @@ document.getElementById('btnBack').addEventListener('click', closeRoom);
     });
   }
   function setLang(l) {
-    l = l === 'en' ? 'en' : 'sk';
+    l = l === 'sk' ? 'sk' : 'en';
     try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
     applyLang(l);
     document.dispatchEvent(new CustomEvent('tm-lang', { detail: l }));
   }
 
-  /* ---------- is it a link to another TraderMaker page? ---------- */
+  /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
   function internal(a) {
     if (!a || !a.getAttribute) return false;
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // English version of the site we leave without transition
+    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;
@@ -189,12 +196,12 @@ document.getElementById('btnBack').addEventListener('click', closeRoom);
     });
   }
 
-  /* ---------- transition WALK… ---------- */
+  /* ---------- prechod PRECHÁDZKA… ---------- */
   function makeOverlay() {
     ov = document.createElement('div');
     ov.id = 'tm-walk';
     ov.setAttribute('aria-hidden', 'true');
-    ov.innerHTML = '<div class="tm-w-t">WALKING…</div><div class="tm-w-bar"><i></i></div>';
+    ov.innerHTML = '<div class="tm-w-t">WALK…</div><div class="tm-w-bar"><i></i></div>';
     document.body.appendChild(ov);
   }
   function walk(url) {
@@ -202,7 +209,7 @@ document.getElementById('btnBack').addEventListener('click', closeRoom);
     busy = true;
     var r = reduced();
     ov.classList.toggle('tm-rm', r);
-    void ov.offsetWidth;                    // fixes the initial state of the bar (0 %)
+    void ov.offsetWidth;                    // zafixuje počiatočný stav lišty (0 %)
     ov.classList.add('on');
     setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
   }
@@ -218,7 +225,7 @@ document.getElementById('btnBack').addEventListener('click', closeRoom);
     if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
   });
 
-  /* ---------- navigation ---------- */
+  /* ---------- navigácia ---------- */
   function buildTop() {
     if (TOP === 'own' || document.querySelector('.tm-top')) return;
     var h = document.createElement('header');
@@ -229,8 +236,8 @@ document.getElementById('btnBack').addEventListener('click', closeRoom);
       '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
       '<span class="tm-brand">TRADERMAKER</span></div>' +
       (toIndex
-        ? '<a class="tm-home" href="' + U('index') + '" data-walk data-sk="DOMOV" data-en="HOME">DOMOV</a>'
-        : '<a class="tm-home" href="' + U('ostrov') + '" data-walk>ISLAND</a>');
+        ? '<a class="tm-home" href="' + U('index') + '" data-walk data-sk="HOME" data-en="HOME">HOME</a>'
+        : '<a class="tm-home" href="' + U('ostrov') + '" data-walk>OSTROV</a>');
     document.body.insertBefore(h, document.body.firstChild);
     h.querySelectorAll('[data-tmlang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
@@ -253,11 +260,11 @@ document.getElementById('btnBack').addEventListener('click', closeRoom);
     if (!f || !slot) return;
     slot.className = 'tm-walknav';
     slot.innerHTML =
-      '<a href="' + U(f.back) + '" data-walk data-sk="SPÄŤ" data-en="BACK">SPÄŤ</a>' +
-      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">POKRAČOVAŤ V PRECHÁDZKE</a>';
+      '<a href="' + U(f.back) + '" data-walk data-sk="BACK" data-en="BACK">BACK</a>' +
+      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="CONTINUE THE WALK" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
   }
 
-  /* ---------- arrival on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */
+  /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */
   function arrive() {
     if (!document.body.animate) return;
     if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
@@ -277,7 +284,7 @@ document.getElementById('btnBack').addEventListener('click', closeRoom);
     });
   }
 
-  /* ---------- start ---------- */
+  /* ---------- štart ---------- */
   makeOverlay();
   buildTop();
   buildPill();

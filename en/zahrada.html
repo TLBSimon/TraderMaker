@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Garden | Island | TraderMaker</title>
+<title>Garden (Záhrada) | Island | TraderMaker</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:#070E1A;color:#E8E0C8;font-family:Georgia,serif;overflow-x:hidden}
@@ -42,7 +42,7 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 @media(max-width:640px){.hero,.hero img{height:76vh}.pill a{padding:10px 8px;font-size:9px}.hero-text{top:72px}}
 </style>
 <style id="tm-walk-css">
-/* ===== TM-WALK: shared transition + navigation (same in all files) ===== */
+/* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
 html{background:#070E1A}
 #tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
 #tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
@@ -84,7 +84,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 /* ===== /TM-WALK ===== */
 </style>
 <meta name="description" content="Garden around the pagoda: you planted, now let it grow. Calm is work and not clicking is also a decision. Information only, not a recommendation.">
-<meta property="og:title" content="Garden | Island | TraderMaker">
+<meta property="og:title" content="Garden (Záhrada) | Island | TraderMaker">
 <meta property="og:description" content="Garden around the pagoda: you planted, now let it grow. Calm is work and not clicking is also a decision. Information only, not a recommendation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.tradermaker.app/en/zahrada.html">
@@ -92,25 +92,25 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 </head>
 <body>
 <header><div class="live"><i></i><span>LIVE • LOCKED</span><b>ISLAND • GARDEN</b></div></header>
-<section class="hero"><img decoding="async" src="../assets/img/tm-fa24be7bf512.webp" alt="Garden - Island pagoda"><div class="hero-text"><p class="k">GARDEN • WHOLE ISLAND • CHERRY BLOSSOMS</p><h1>Garden</h1><p>When you've already planted. Garden is everything around the pagoda — pink cherry blossoms, petals falling, lanterns, silence. Let it grow.</p></div></section>
+<section class="hero"><img decoding="async" src="../assets/img/tm-fa24be7bf512.webp" alt="Garden - Island pagoda"><div class="hero-text"><p class="k">GARDEN • WHOLE ISLAND • CHERRY BLOSSOMS</p><h1>Garden (Záhrada)</h1><p>When you've already planted. Garden is everything around the pagoda — pink cherry blossoms, petals falling, lanterns, silence. Let it grow.</p></div></section>
 <div class="content"><span class="label">GARDEN • WHOLE ISLAND • 島</span><h2>Garden — whole Island</h2><p>When you've already planted. Garden is everything around the pagoda — pink cherry blossoms, petals falling, lanterns, silence. Let it grow.</p><div class="quote">“You planted. Now let it grow. Don't dig it up every 5 minutes.”</div><div class="rules"><div><b>You planted.</b><span>Now let it grow. Don't dig it up every 5 minutes.</span></div><div><b>Calm is work.</b><span>Not clicking is also a decision. And it's a win.</span></div><div><b>Whole Island is Garden.</b><span>Pink cherry blossoms, petals falling. Pagoda stands in it.</span></div></div><div data-tm-walknav></div></div>
 <div class="mantra">“Dark, not gloomy. A bit dark, not sombre. Less lit.<br>You come back here with joy.”</div>
 <div class="foot">TraderMaker • Island • Garden — infinity, without limit<br>Information only, not a recommendation. You decide.</div>
 <script id="tm-walk-js">
-/* ===== TM-WALK: shared transition + navigation + SK/EN (same code in every file) ===== */
+/* ===== TM-WALK: spoločný prechod + navigácia + SK/EN (ten istý kód v každom súbore) ===== */
 (function () {
   'use strict';
   if (window.TM && window.TM.ready) return;
 
-  /* ---------- SETTINGS (edit here) ---------- */
+  /* ---------- NASTAVENIA (tu meň) ---------- */
   var LANG_KEY = 'tm-lang';
-  var WALK_MS = 1100;                       // transition duration in ms
-  var PILL = [                              // bottom pill: [file without .html, label]
+  var WALK_MS = 1100;                       // trvanie prechodu v ms
+  var PILL = [                              // spodný pill: [súbor bez .html, názov]
     ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
     ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
     ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
   ];
-  var FLOW = {                              // BACK / CONTINUE THE WALK for each page
+  var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
     brana: { back: 'index', next: 'specialna_ponuka' },
     specialna_ponuka: { back: 'index', next: 'pocasie' },
     ostrov: { back: 'index', next: 'zahrada' },
@@ -124,12 +124,13 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     lupez: { back: 'trhovisko', next: 'vestica' },
     vestica: { back: 'lupez', next: 'ostrov' }
   };
-  /* ---------- /SETTINGS ---------- */
+  /* ---------- /NASTAVENIA ---------- */
 
   var root = document.documentElement;
   var ISL = {};
-  function U(n) {   /* EN pages all live in the same /en/ folder, so no prefix is needed */
-    return n + '.html';
+  function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
+    var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
+    return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
   }
   var PAGE = root.getAttribute('data-tm-page') || '';
   var TOP = root.getAttribute('data-tm-top') || 'over';   // over | pad | own
@@ -137,7 +138,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
-  /* ---------- language ---------- */
+  /* ---------- jazyk ---------- */
   function getLang() { try { return localStorage.getItem(LANG_KEY) === 'sk' ? 'sk' : 'en'; } catch (e) { return 'en'; } }
   function applyLang(l) {
     root.lang = l;
@@ -156,14 +157,14 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     document.dispatchEvent(new CustomEvent('tm-lang', { detail: l }));
   }
 
-  /* ---------- is it a link to another TraderMaker page? ---------- */
+  /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
   function internal(a) {
     if (!a || !a.getAttribute) return false;
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (h.charAt(0) === '/' && !/\/en\//.test(a.pathname)) return false; // Slovak version (outside /en/) switches language without a transition
+    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;
@@ -174,7 +175,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     });
   }
 
-  /* ---------- WALK… transition ---------- */
+  /* ---------- prechod PRECHÁDZKA… ---------- */
   function makeOverlay() {
     ov = document.createElement('div');
     ov.id = 'tm-walk';
@@ -187,7 +188,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     busy = true;
     var r = reduced();
     ov.classList.toggle('tm-rm', r);
-    void ov.offsetWidth;                    // lock the initial bar state (0%)
+    void ov.offsetWidth;                    // zafixuje počiatočný stav lišty (0 %)
     ov.classList.add('on');
     setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
   }
@@ -203,7 +204,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
   });
 
-  /* ---------- navigation ---------- */
+  /* ---------- navigácia ---------- */
   function buildTop() {
     if (TOP === 'own' || document.querySelector('.tm-top')) return;
     var h = document.createElement('header');
@@ -214,8 +215,8 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
       '<span class="tm-brand">TRADERMAKER</span></div>' +
       (toIndex
-        ? '<a class="tm-home" href="' + U('index') + '" data-walk data-sk="DOMOV" data-en="HOME">HOME</a>'
-        : '<a class="tm-home" href="' + U('ostrov') + '" data-walk>ISLAND</a>');
+        ? '<a class="tm-home" href="' + U('index') + '" data-walk data-sk="HOME" data-en="HOME">HOME</a>'
+        : '<a class="tm-home" href="' + U('ostrov') + '" data-walk>OSTROV</a>');
     document.body.insertBefore(h, document.body.firstChild);
     h.querySelectorAll('[data-tmlang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
@@ -238,11 +239,11 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (!f || !slot) return;
     slot.className = 'tm-walknav';
     slot.innerHTML =
-      '<a href="' + U(f.back) + '" data-walk data-sk="SPÄŤ" data-en="BACK">BACK</a>' +
-      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
+      '<a href="' + U(f.back) + '" data-walk data-sk="BACK" data-en="BACK">BACK</a>' +
+      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="CONTINUE THE WALK" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
   }
 
-  /* ---------- arrival on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */
+  /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */
   function arrive() {
     if (!document.body.animate) return;
     if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
@@ -262,7 +263,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     });
   }
 
-  /* ---------- start ---------- */
+  /* ---------- štart ---------- */
   makeOverlay();
   buildTop();
   buildPill();

@@ -422,7 +422,7 @@ body{padding-top:62px}
       if(typeof e.stav!=='string'||!ST[e.stav.toUpperCase()]) return;
       if(typeof e.datum!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.datum)) return;
       var s=function(v){return typeof v==='string'?v:'';};
-      out.push({nazov:e.nazov,nazov_en:s(e.nazov_en),cas:s(e.cas),datum:e.datum,stav:e.stav.toUpperCase(),stalo:s(e.stalo),stalo_en:s(e.stalo_en),znamena:s(e.znamena),znamena_en:s(e.znamena_en)});
+      out.push({nazov:e.nazov,nazov_en:s(e.nazov_en),cas:s(e.cas),datum:e.datum,stav:e.stav.toUpperCase(),stav_en:s(e.stav_en),stalo:s(e.stalo),stalo_en:s(e.stalo_en),znamena:s(e.znamena),znamena_en:s(e.znamena_en)});
     });
     return out;
   }

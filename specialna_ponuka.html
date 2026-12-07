@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="sk" data-tm-page="specialna_ponuka" data-tm-top="own">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-sk="Karta - Špeciálna ponuka - farebná - TraderMaker" data-en="Card - Special Offer - coloured - TraderMaker">Karta - Špeciálna ponuka - farebná - TraderMaker</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%, #5A3E22 0%, #3A2A12 45%, #241A0D 100%);color:#E8DCC0;min-height:100vh}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:940px;margin:0 auto;padding:24px 16px}
+.card{background:#0A0E1A;border:4px solid #E8B923;border-radius:28px;padding:36px 26px;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.45);text-align:center;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(232,185,35,.15),transparent 55%);pointer-events:none}
+.card .top{letter-spacing:4px;font-size:12px;color:#E8B923;position:relative}
+.card h1{font-family:Georgia,serif;font-size:36px;letter-spacing:3px;color:#E8B923;margin-top:10px;position:relative}
+.card p{margin-top:12px;line-height:1.7;color:#E8DCC0;position:relative}
+.price{margin-top:18px;font-size:18px;position:relative}
+.price b{color:#E8B923;font-size:28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;text-align:left;position:relative}
+.opt{border-radius:18px;outline:none;padding:20px;border:1px solid rgba(0,0,0,.35);transition:transform .2s;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.opt:hover{transform:translateY(-4px) scale(1.01)}
+.opt b{font-family:Georgia,serif;font-size:19px}
+.opt span{display:block;font-size:12px;letter-spacing:1px;margin-top:4px;opacity:.9}
+.opt p{font-size:14px;line-height:1.55;margin-top:8px}
+.pocasie{background:linear-gradient(160deg,#3A2A12 0%,#5A6A7A 45%,#6AA0C0 70%,#A88BC0 100%);color:#fff}
+.pocasie p{color:#EAF6FF}
+.trhovisko{background:linear-gradient(160deg,#8B5A2A,#C49A5A 55%,#F5EFE0 100%);color:#2B2110}
+.trhovisko p{color:#4A2E00}
+.lupez{background:linear-gradient(160deg,#000,#1A0A0A 60%,#2A0A0A);color:#fff;border-color:#EF4444}
+.lupez p{color:#FECACA}
+.vestica{background:linear-gradient(160deg,#1A0A2E,#6A1A8A 55%,#EC4899 100%);color:#fff}
+.vestica p{color:#FCE7F3}
+.btn{display:inline-block;margin-top:24px;background:#E8B923;color:#0A0E1A;padding:15px 28px;border-radius:999px;font-weight:800;position:relative;box-shadow:0 10px 30px rgba(232,185,35,.45)}
+small{display:block;margin-top:12px;color:#9CA3AF;font-size:12px;position:relative}
+.note{max-width:940px;margin:14px auto;padding:0 16px;line-height:1.6;color:#D8C9A8;font-size:14px}
+
+
+.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) 18px 14px;border-bottom:1px solid rgba(232,185,35,.25);background:rgba(10,14,26,.85);backdrop-filter:blur(6px)}
+.brand{font-family:Georgia,serif;font-weight:700;letter-spacing:.14em;font-size:15px;color:#E8DCC0}
+.brand span{color:#E8B923;font-weight:400;letter-spacing:.04em;margin-left:8px}
+
+/* --- ANIMÁCIE + VÝPLŇ - dizajn ostáva, len to žije --- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes goldGlow{0%,100%{box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 rgba(232,185,35,0)}50%{box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 28px rgba(232,185,35,.35)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes laser{0%{left:-20%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:110%;opacity:0}}
+@keyframes neonPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+@keyframes waterShift{0%{background-position:0% 0%}50%{background-position:100% 50%}100%{background-position:0% 0%}}
+@keyframes bubble{0%{transform:translateY(0) scale(.8);opacity:0}15%{opacity:.7}100%{transform:translateY(-520px) scale(1.4);opacity:0}}
+@keyframes shimmer{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes steam{0%{transform:translateY(0) scale(.9);opacity:0}30%{opacity:.8}100%{transform:translateY(-18px) scale(1.2);opacity:0}}
+.card{animation:goldGlow 4s ease-in-out infinite, fadeUp .6s ease both}
+.card h1{animation:fadeUp .6s .05s ease both}
+.card p,.price{animation:fadeUp .6s .1s ease both}
+.opt{animation:fadeUp .6s ease both;position:relative;overflow:hidden}
+.opt:nth-child(1){animation-delay:.15s}
+.opt:nth-child(2){animation-delay:.25s}
+.opt:nth-child(3){animation-delay:.35s}
+.opt:nth-child(4){animation-delay:.45s}
+.opt b{animation:floatY 3s ease-in-out infinite;display:inline-block}
+.opt:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 16px 32px rgba(0,0,0,.45)}
+.pocasie{background-size:180% 180%;animation:waterShift 7s ease-in-out infinite}
+.vestica{animation:neonPulse 3.2s ease-in-out infinite}
+.lupez .laser{position:absolute;top:42%;left:-20%;width:45%;height:2px;background:linear-gradient(90deg,transparent,#EF4444,#FF6B6B,transparent);box-shadow:0 0 12px #EF4444;animation:laser 2.8s linear infinite;pointer-events:none}
+.lupez .laser2{top:68%;animation-delay:1.4s}
+.vestica .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#F0ABFC;box-shadow:0 0 10px #F0ABFC;animation:floatY 2.2s ease-in-out infinite}
+.pocasie .steam{position:absolute;right:16px;top:10px;font-size:18px;animation:steam 2.6s ease-in-out infinite}
+.trhovisko .flame{position:absolute;right:14px;top:10px;font-size:18px;animation:floatY 2s ease-in-out infinite}
+.btn{animation:fadeUp .6s .5s ease both;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shimmer 2.8s ease-in-out infinite}
+.btn:hover{transform:scale(1.04)}
+.mud-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.mud-bg i{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle,rgba(232,185,35,.45),rgba(90,62,34,.15));animation:bubble 9s linear infinite}
+.mud-bg i:nth-child(1){left:12%;width:14px;height:14px;animation-delay:0s}
+.mud-bg i:nth-child(2){left:28%;width:9px;height:9px;animation-delay:2s;animation-duration:11s}
+.mud-bg i:nth-child(3){left:55%;width:18px;height:18px;animation-delay:1s}
+.mud-bg i:nth-child(4){left:72%;width:10px;height:10px;animation-delay:3.5s;animation-duration:10s}
+.mud-bg i:nth-child(5){left:88%;width:16px;height:16px;animation-delay:.5s}
+.wrap,.note{position:relative;z-index:1}
+.marquee{margin-top:18px;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(232,185,35,.25);border-bottom:1px solid rgba(232,185,35,.25);padding:9px 0;position:relative}
+.marquee div{display:inline-block;animation:marquee 18s linear infinite;font-size:12px;letter-spacing:2px;color:#E8B923}
+.fill-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;position:relative}
+.fill-row span{font-size:11px;letter-spacing:1px;padding:6px 10px;border-radius:999px;border:1px solid rgba(232,185,35,.35);color:#E8DCC0;background:rgba(255,255,255,.04);animation:floatY 3s ease-in-out infinite}
+.fill-row span:nth-child(2){animation-delay:.4s}
+.fill-row span:nth-child(3){animation-delay:.8s}
+.fill-row span:nth-child(4){animation-delay:1.2s}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.card h1{font-size:28px}}
+
+</style>
+<style id="tm-walk-css">
+/* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
+html{background:#070E1A}
+#tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
+#tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
+#tm-walk .tm-w-t{font:600 clamp(18px,4vw,26px) Georgia,serif;letter-spacing:.32em;padding-left:.32em;color:#E8E0C8}
+#tm-walk .tm-w-bar{width:min(320px,70vw);height:4px;border-radius:4px;overflow:hidden;background:rgba(232,185,35,.18)}
+#tm-walk .tm-w-bar i{display:block;height:100%;background:#E8B923;transform:scaleX(0);transform-origin:left center}
+#tm-walk.on .tm-w-bar i{transform:scaleX(1);transition:transform 1.1s linear}
+#tm-walk.tm-rm{transition:opacity .2s ease}
+#tm-walk.tm-rm .tm-w-bar{display:none}
+#tm-walk.tm-rm.on .tm-w-bar i{transition:none}
+
+.tm-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:rgba(10,14,26,.92);border:1px solid rgba(232,185,35,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tm-pill::-webkit-scrollbar{display:none}
+.tm-pill a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.68);text-decoration:none;font:600 10px Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.tm-pill a:hover{color:#fff}
+.tm-pill a.on{background:#E8B923;color:#070E1A}
+
+.tm-walknav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:920px;margin:20px auto 0;padding:0 18px}
+.tm-walknav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.08em}
+.tm-walknav a.primary{background:#E8B923;border-color:#E8B923;color:#070E1A}
+.content .tm-walknav{padding:0;margin-top:20px}
+
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html[data-tm-top="pad"] body{padding-top:62px}
+html:not([data-tm-top="own"]) .live{top:68px!important}
+html[data-tm-top="over"] .hero-text{top:88px!important}
+@media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
+/* ===== /TM-WALK ===== */
+</style>
+<meta name="description" content="Špeciálna ponuka TraderMaker: štyri svety – Počasie, Trhovisko, Lúpež a Veštica. Učíme. Nepresviedčame. Len informácie, nie odporúčanie.">
+<meta property="og:title" content="Špeciálna ponuka — TraderMaker">
+<meta property="og:description" content="Špeciálna ponuka TraderMaker: štyri svety – Počasie, Trhovisko, Lúpež a Veštica. Učíme. Nepresviedčame. Len informácie, nie odporúčanie.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tradermaker.app/specialna_ponuka.html">
+<meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-57790490caf0.jpg">
+<style id="tm-top-css">
+/* ===== TM-TOP: jednotný horný bar SK/EN (rovnaký vo všetkých súboroch) ===== */
+.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
+.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
+.tm-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;text-decoration:none}
+.tm-lang a[aria-current="true"]{background:#E8B923;color:#070E1A}
+.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
+.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
+.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
+@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
+/* ===== /TM-TOP ===== */
+</style>
+<style id="tm-top-offset">
+/* odsadenie pre pevný bar (zachováva pôvodné rozloženie stránky) */
+body{padding-top:62px}
+.live{top:68px!important}
+</style>
+</head>
+<body>
+<header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Jazyk"><a href="/specialna_ponuka.html" hreflang="sk" lang="sk" aria-current="true">SK</a><a href="/en/specialna_ponuka.html" hreflang="en" lang="en">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/">DOMOV</a></header>
+<div class="mud-bg"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<div class="card">
+<div class="top">✦ TRADERMAKER ✦ <span data-sk="ŠPECIÁLNA PONUKA" data-en="SPECIAL OFFER">ŠPECIÁLNA PONUKA</span></div>
+<h1 data-sk="ŠPECIÁLNA PONUKA" data-en="SPECIAL OFFER">ŠPECIÁLNA PONUKA</h1>
+<p><span data-sk="Nie je to o peniazoch. Je to o tom, že nebudeš sám v zákopoch." data-en="It's not about money. It's about you not being alone in the trenches.">Nie je to o peniazoch. Je to o tom, že nebudeš sám v zákopoch.</span><br><span data-sk="Prejdeš cez bránu a si iný, ako keď si do nej vošiel." data-en="You go through the gate and you're different than when you walked in.">Prejdeš cez bránu a si iný, ako keď si do nej vošiel.</span></p>
+<div class="price"><span data-sk="Prvý mesiac" data-en="First month">Prvý mesiac</span> <b>2€</b> &nbsp;•&nbsp; <span data-sk="Potom" data-en="Then">Potom</span> <b>10€ / <span data-sk="mesiac" data-en="month">mesiac</span></b></div>
+<div class="grid">
+<a data-walk class="opt pocasie" href="pocasie.html"><span class="steam">♨️</span><b data-sk="🌦️ Počasie" data-en="🌦️ Weather (Počasie)">🌦️ Počasie</b><span data-sk="SPOVEĎ POČASIA — MODRÁ" data-en="WEATHER CONFESSION — BLUE">SPOVEĎ POČASIA — MODRÁ</span><p data-sk="Nie predpoveď, ale spoveď. Blato → bahnistá voda → vyparovanie. Modrá voda, hnedé blato, fialová para." data-en="Not a forecast, but a confession. Mud → muddy water → evaporation. Blue water, brown mud, purple steam.">Nie predpoveď, ale spoveď. Blato → bahnistá voda → vyparovanie. Modrá voda, hnedé blato, fialová para.</p></a>
+<a data-walk class="opt trhovisko" href="trhovisko.html"><span class="flame">🔥</span><b data-sk="🛖 Trhovisko" data-en="🛖 Marketplace (Trhovisko)">🛖 Trhovisko</b><span data-sk="DREVENÁ CHATA — DREVO" data-en="WOODEN CABIN — WOOD">DREVENÁ CHATA — DREVO</span><p data-sk="Obchody, myšlienky, predstavy, poznatky. Bez flexu. Teplé drevo, hnedá, béžová. Sme v tom spolu." data-en="Trades, thoughts, ideas, knowledge. No flex. Warm wood, brown, beige. We're in this together.">Obchody, myšlienky, predstavy, poznatky. Bez flexu. Teplé drevo, hnedá, béžová. Sme v tom spolu.</p></a>
+<a data-walk class="opt lupez" href="lupez.html"><span class="laser"></span><span class="laser laser2"></span><b data-sk="🎬 Organizovaná Lúpež" data-en="🎬 Organized Robbery (Lúpež)">🎬 Organizovaná Lúpež</b><span data-sk="PLÁN, NIE SIGNÁL — ČIERNA + ČERVENÉ LASERY" data-en="PLAN, NOT SIGNAL — BLACK + RED LASERS">PLÁN, NIE SIGNÁL — ČIERNA + ČERVENÉ LASERY</span><p data-sk="Nie nedôveryhodné, ale nebezpečné. Čierna, dym, červené lasery ako vo filme." data-en="Not untrustworthy, but dangerous. Black, smoke, red lasers like in a movie.">Nie nedôveryhodné, ale nebezpečné. Čierna, dym, červené lasery ako vo filme.</p></a>
+<a data-walk class="opt vestica" href="vestica.html"><span class="spark" style="right:18px;top:14px"></span><span class="spark" style="right:34px;top:32px;animation-delay:.7s"></span><b data-sk="🔮 Veštica" data-en="🔮 Fortune Teller (Veštica)">🔮 Veštica</b><span data-sk="VEŠTBA, NIE ISTOTA — FIALOVÁ + RUŽOVÁ" data-en="FORTUNE, NOT CERTAINTY — PURPLE + PINK">VEŠTBA, NIE ISTOTA — FIALOVÁ + RUŽOVÁ</span><p data-sk="Predikcie analytikov. Mysteriózna, shady, neón fialová + ružová. Bloomberg — zlato na 5200$." data-en="Analyst predictions. Mysterious, shady, neon purple + pink. Bloomberg — gold at 5200$.">Predikcie analytikov. Mysteriózna, shady, neón fialová + ružová. Bloomberg — zlato na 5200$.</p></a>
+</div>
+<div class="fill-row"><span data-sk="🌫️ BLATO → VODA → PARA" data-en="🌫️ MUD → WATER → STEAM">🌫️ BLATO → VODA → PARA</span><span data-sk="🪵 DREVO • OHEŇ" data-en="🪵 WOOD • FIRE">🪵 DREVO • OHEŇ</span><span data-sk="🔴 LASERY • DYM" data-en="🔴 LASERS • SMOKE">🔴 LASERY • DYM</span><span data-sk="✨ NEÓN • VEŠTBA" data-en="✨ NEON • FORTUNE">✨ NEÓN • VEŠTBA</span></div>
+<div class="marquee"><div data-sk="✦ TRADERMAKER &nbsp;•&nbsp; BLATO &nbsp;•&nbsp; VODA &nbsp;•&nbsp; PARA &nbsp;•&nbsp; DREVO &nbsp;•&nbsp; LASERY &nbsp;•&nbsp; NEÓN &nbsp;•&nbsp; TRADERMAKER &nbsp;•&nbsp; BLATO &nbsp;•&nbsp; VODA &nbsp;•&nbsp; PARA &nbsp;•&nbsp; DREVO &nbsp;•&nbsp; LASERY &nbsp;•&nbsp; NEÓN &nbsp;•&nbsp; " data-en="✦ TRADERMAKER &nbsp;•&nbsp; MUD &nbsp;•&nbsp; WATER &nbsp;•&nbsp; STEAM &nbsp;•&nbsp; WOOD &nbsp;•&nbsp; LASERS &nbsp;•&nbsp; NEON &nbsp;•&nbsp; TRADERMAKER &nbsp;•&nbsp; MUD &nbsp;•&nbsp; WATER &nbsp;•&nbsp; STEAM &nbsp;•&nbsp; WOOD &nbsp;•&nbsp; LASERS &nbsp;•&nbsp; NEON &nbsp;•&nbsp; ">✦ TRADERMAKER &nbsp;•&nbsp; BLATO &nbsp;•&nbsp; VODA &nbsp;•&nbsp; PARA &nbsp;•&nbsp; DREVO &nbsp;•&nbsp; LASERY &nbsp;•&nbsp; NEÓN &nbsp;•&nbsp; TRADERMAKER &nbsp;•&nbsp; BLATO &nbsp;•&nbsp; VODA &nbsp;•&nbsp; PARA &nbsp;•&nbsp; DREVO &nbsp;•&nbsp; LASERY &nbsp;•&nbsp; NEÓN &nbsp;•&nbsp; </div></div>
+<a class="btn" href="#" data-sk="Prejsť cez bránu →" data-en="Go through the gate →">Prejsť cez bránu →</a>
+<small data-sk="s DPH • zrušenie na 1 klik • bez otázok • len informácie, nie odporúčanie" data-en="incl. VAT • cancel in 1 click • no questions • information only, not advice">s DPH • zrušenie na 1 klik • bez otázok • len informácie, nie odporúčanie</small>
+</div>
+</div>
+<div data-tm-walknav></div>
+<div class="note"><b data-sk="Karta Špeciálna ponuka — farebná podľa témy, mysteriózna." data-en="Special Offer card — coloured by theme, mysterious.">Karta Špeciálna ponuka — farebná podľa témy, mysteriózna.</b> <span data-sk="Každý svet má svoju farbu, ako to, čo sa deje v tej tématike. Nie biele karty. Počasie = modrá + blato, Trhovisko = drevo, Lúpež = čierna + červené lasery, Veštica = fialová + ružová neón." data-en="Each world has its own colour, like what's happening in that theme. No white cards. Weather = blue + mud, Marketplace = wood, Robbery = black + red lasers, Fortune Teller = purple + pink neon.">Každý svet má svoju farbu, ako to, čo sa deje v tej tématike. Nie biele karty. Počasie = modrá + blato, Trhovisko = drevo, Lúpež = čierna + červené lasery, Veštica = fialová + ružová neón.</span></div>
+<script id="tm-walk-js">
+/* ===== TM-WALK: spoločný prechod + navigácia (ten istý kód v každom súbore; jazyk = obyčajné linky, žiadne JS prepínanie) ===== */
+(function () {
+  'use strict';
+  if (window.TM && window.TM.ready) return;
+
+  /* ---------- NASTAVENIA (tu meň) ---------- */
+  var WALK_MS = 1100;                       // trvanie prechodu v ms
+  var PILL = [                              // spodný pill: [súbor bez .html, názov]
+    ['ostrov', 'OSTROV'], ['sud', 'SÚD'], ['zahrada', 'ZÁHRADA'], ['stanica', 'STANICA'],
+    ['majak', 'MAJÁK'], ['pivnica', 'PIVNICA'], ['pocasie', 'POČASIE'],
+    ['trhovisko', 'TRHOVISKO'], ['lupez', 'LÚPEŽ'], ['vestica', 'VEŠTICA']
+  ];
+  var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
+    brana: { back: 'index', next: 'specialna_ponuka' },
+    specialna_ponuka: { back: 'index', next: 'pocasie' },
+    ostrov: { back: 'index', next: 'zahrada' },
+    zahrada: { back: 'pivnica', next: 'sud' },
+    sud: { back: 'zahrada', next: 'stanica' },
+    stanica: { back: 'sud', next: 'majak' },
+    majak: { back: 'stanica', next: 'pivnica' },
+    pivnica: { back: 'majak', next: 'zahrada' },
+    pocasie: { back: 'specialna_ponuka', next: 'trhovisko' },
+    trhovisko: { back: 'pocasie', next: 'lupez' },
+    lupez: { back: 'trhovisko', next: 'vestica' },
+    vestica: { back: 'lupez', next: 'ostrov' }
+  };
+  /* ---------- /NASTAVENIA ---------- */
+
+  var root = document.documentElement;
+  var ISL = {};
+  function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
+    var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
+    return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
+  }
+  var PAGE = root.getAttribute('data-tm-page') || '';
+  var busy = false, ov = null;
+
+  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+
+  /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
+  function internal(a) {
+    if (!a || !a.getAttribute) return false;
+    if (a.closest && a.closest('.tm-lang')) return false;            // prepínač jazyka: nikdy walk
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
+    if (a.hasAttribute('download') || a.target === '_blank') return false;
+    if (a.protocol !== location.protocol || a.host !== location.host) return false;
+    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
+    if (!/(\.html?|\/)$/.test(a.pathname)) return false;
+    if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
+    return true;
+  }
+  function mark(scope) {
+    (scope || document).querySelectorAll('a[href]:not([data-walk])').forEach(function (a) {
+      if (internal(a)) a.setAttribute('data-walk', '');
+    });
+  }
+
+  /* ---------- prechod PRECHÁDZKA… ---------- */
+  function makeOverlay() {
+    ov = document.createElement('div');
+    ov.id = 'tm-walk';
+    ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<div class="tm-w-t">PRECHÁDZKA…</div><div class="tm-w-bar"><i></i></div>';
+    document.body.appendChild(ov);
+  }
+  function walk(url) {
+    if (busy) return;
+    busy = true;
+    var r = reduced();
+    ov.classList.toggle('tm-rm', r);
+    void ov.offsetWidth;                    // zafixuje počiatočný stav lišty (0 %)
+    ov.classList.add('on');
+    setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('.tm-lang')) return;   // prepínač jazyka = obyčajná linka, nikdy bez prechodu
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !(a.hasAttribute('data-walk') || internal(a)) || !internal(a)) return;
+    e.preventDefault();
+    if (a.pathname === location.pathname && a.search === location.search) { window.scrollTo(0, 0); return; }
+    walk(a.href);
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
+  });
+
+  /* ---------- navigácia ---------- */
+  function buildPill() {
+    if (document.querySelector('.tm-pill')) return;
+    var n = document.createElement('nav');
+    n.className = 'tm-pill';
+    n.setAttribute('aria-label', 'TraderMaker');
+    n.innerHTML = PILL.map(function (p) {
+      return '<a href="' + U(p[0]) + '" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
+    }).join('');
+    document.body.appendChild(n);
+    var on = n.querySelector('a.on');
+    if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
+  }
+  function buildWalkNav() {
+    var f = FLOW[PAGE], slot = document.querySelector('[data-tm-walknav]');
+    if (!f || !slot) return;
+    slot.className = 'tm-walknav';
+    slot.innerHTML =
+      '<a href="' + U(f.back) + '" data-walk data-sk="SPÄŤ" data-en="BACK">SPÄŤ</a>' +
+      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">POKRAČOVAŤ V PRECHÁDZKE</a>';
+  }
+
+  /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */
+  function arrive() {
+    if (!document.body.animate) return;
+    if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
+    var hero = document.querySelector('[data-tm-hero]') || document.querySelector('.stage') ||
+      document.querySelector('.hero > img') || document.querySelector('.hero') ||
+      document.querySelector('main section') || document.querySelector('.gate') || document.querySelector('.card');
+    if (hero) hero.animate([{ scale: 1.08 }, { scale: 1 }], { duration: 2400, easing: 'cubic-bezier(.22,1,.36,1)' });
+    var sel = '[data-tm-fade],.hero-text>*,.hero h1,.hero .en,.hero .line,.hero .slip,.hero .what,.content,.truth,.gate,.card,.tm-walknav';
+    var list = [].slice.call(document.querySelectorAll(sel)).filter(function (el, i, all) {
+      var r = el.getBoundingClientRect();
+      if (r.top > innerHeight * 1.2) return false;
+      return !all.some(function (o) { return o !== el && o.contains(el); });
+    }).slice(0, 10);
+    list.forEach(function (el, i) {
+      el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 600, delay: i * 80, easing: 'ease-out', fill: 'backwards' });
+    });
+  }
+
+  /* ---------- štart ---------- */
+  makeOverlay();
+  buildPill();
+  buildWalkNav();
+  mark();
+  var t = 0;
+  if (window.MutationObserver) {
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(mark, 150); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  requestAnimationFrame(arrive);
+
+  window.TM = { ready: true, walk: walk };
+})();
+/* ===== /TM-WALK ===== */
+</script>
+</body>
+</html>

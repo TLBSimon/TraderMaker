@@ -480,7 +480,7 @@ body{padding-top:62px}
     r.style.setProperty('--rc',COL[tone]);
     r.appendChild(el('div','k',t.recoK));
     r.appendChild(el('p','s',sentence));
-    r.appendChild(el('p','o',t.outer+(o.st?ST[o.st].i+' '+o.st+' ('+o.name+')':t.noEv)));
+    r.appendChild(el('p','o',t.outer+(o.st?ST[o.st].i+' '+((lang==='en'&&o.st_en)?o.st_en:o.st)+' ('+o.name+')':t.noEv)));
     r.appendChild(el('p','d',t.ndisc));
   }
 

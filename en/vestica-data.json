@@ -1,0 +1,326 @@
+{
+ "updated": "2026-12-02",
+ "maxFreshDays": 45,
+ "staleDays": 120,
+ "cards": [
+  {
+   "id": "gold",
+   "feature": true,
+   "asset": {
+    "sk": "Zlato (XAU)",
+    "en": "Gold (XAU)"
+   },
+   "headline": {
+    "sk": "4 150 $ do konca 2026, 4 800 $ do konca 2027",
+    "en": "$4,150 by end-2026, $4,800 by end-2027"
+   },
+   "reason": {
+    "sk": "Jastrabí Fed (【entity-Goldman¦canonical_name=Goldman Sachs】 v základnom scenári čaká ďalšie zvýšenie sadzieb v decembri) tlačí na pozície investorov a dopyt po call opciách klesá. Centrálne banky ale stále nakupujú, okolo 60 ton mesačne.",
+    "en": "A hawkish Fed (【entity-Goldman¦canonical_name=Goldman Sachs】's base case has another hike in December) hurts investor positioning and call-option demand fades. Central banks keep buying, around 60 tonnes a month."
+   },
+   "catch": {
+    "sk": "【entity-Goldman¦canonical_name=Goldman Sachs】 znížil oba ciele. Podporu čaká až keď Fed začne znižovať sadzby v druhej polovici 2027. Ak banky prestanú nakupovať, veštba padá.",
+    "en": "Goldman cut both targets. It expects support only once the Fed starts cutting in the second half of 2027. If banks stop buying, the prediction falls."
+   },
+   "forecasts": [
+    {
+     "who": "Goldman Sachs",
+     "label": "4 150 $",
+     "target": 4150,
+     "priorLabel": "4 650 $",
+     "prior": 4650,
+     "horizon": {
+      "sk": "koniec 2026",
+      "en": "end-2026"
+     },
+     "date": "2026-11-13",
+     "url": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz"
+    },
+    {
+     "who": "Goldman Sachs",
+     "label": "4 800 $",
+     "target": 4800,
+     "priorLabel": "5 400 $",
+     "prior": 5400,
+     "horizon": {
+      "sk": "koniec 2027",
+      "en": "end-2027"
+     },
+     "date": "2026-11-13",
+     "url": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz"
+    }
+   ]
+  },
+  {
+   "id": "spx",
+   "asset": {
+    "sk": "S&P 500",
+    "en": "S&P 500"
+   },
+   "headline": {
+    "sk": "8 000 až 9 000 do konca 2027",
+    "en": "8,000 to 9,000 by end-2027"
+   },
+   "reason": {
+    "sk": "Stratégovia čakajú rast ziskov: 2027 EPS okolo 408 $ (+13 %), ťahajú ho polovodiče a hardvér okolo AI. Pokles z poslednej doby berú ako korekciu, nie kolaps. Priemerný cieľ podľa článku 8 638, zhruba 20 % nad dnešnou úrovňou.",
+    "en": "Strategists expect earnings growth: 2027 EPS near $408 (+13%), driven by semiconductors and AI hardware. They see the recent drop as a correction, not a collapse. The article's average target is 8,638, roughly 20% above current levels."
+   },
+   "catch": {
+    "sk": "Názory sa rozchádzajú: 【entity-UBS¦canonical_name=UBS】 GWM je neutrálny pre riziká okolo financovania AI a Ned Davis je najopatrnejší. Mizuho nevidí pred koncom roka jasný dôvod na obnovu technologických akcií.",
+    "en": "Views diverge: 【entity-UBS¦canonical_name=UBS】 GWM is neutral on AI financing risks and Ned Davis is the most cautious. Mizuho sees no clear catalyst for a tech rebound before year-end."
+   },
+   "forecasts": [
+    {
+     "who": "Yardeni Research",
+     "label": "9 000",
+     "target": 9000,
+     "horizon": {
+      "sk": "koniec 2027",
+      "en": "end-2027"
+     },
+     "date": "2026-11-20",
+     "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
+    },
+    {
+     "who": "【entity-Goldman Sachs¦canonical_name=Goldman Sachs】",
+     "label": "8 700",
+     "target": 8700,
+     "horizon": {
+      "sk": "koniec 2027",
+      "en": "end-2027"
+     },
+     "date": "2026-11-20",
+     "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
+    },
+    {
+     "who": "【entity-Morgan Stanley¦canonical_name=Morgan Stanley】",
+     "label": "8 700",
+     "target": 8700,
+     "priorLabel": "8 000",
+     "prior": 8000,
+     "horizon": {
+      "sk": "koniec 2027",
+      "en": "end-2027"
+     },
+     "date": "2026-11-20",
+     "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
+    },
+    {
+     "who": "Barclays",
+     "label": "8 700",
+     "target": 8700,
+     "priorLabel": "8 800",
+     "prior": 8800,
+     "horizon": {
+      "sk": "koniec 2027",
+      "en": "end-2027"
+     },
+     "date": "2026-11-20",
+     "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
+    },
+    {
+     "who": "【entity-UBS¦canonical_name=UBS】 Global Wealth Management",
+     "label": "8 200",
+     "target": 8200,
+     "horizon": {
+      "sk": "koniec 2027",
+      "en": "end-2027"
+     },
+     "date": "2026-11-20",
+     "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
+    },
+    {
+     "who": "Ned Davis Research",
+     "label": "8 000",
+     "target": 8000,
+     "horizon": {
+      "sk": "koniec 2027",
+      "en": "end-2027"
+     },
+     "date": "2026-11-20",
+     "url": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
+    }
+   ]
+  },
+  {
+   "id": "brent",
+   "dir": -1,
+   "dirWhy": {
+    "sk": "Banky čakajú pokles ceny do konca 2027.",
+    "en": "Banks expect the price to fall by end-2027."
+   },
+   "asset": {
+    "sk": "Ropa Brent",
+    "en": "Brent crude"
+   },
+   "headline": {
+    "sk": "78 až 80 $ do konca 2027",
+    "en": "$78 to $80 by end-2027"
+   },
+   "reason": {
+    "sk": "【entity-Goldman¦canonical_name=Goldman Sachs】 čaká návrat k prebytku ponuky (v 2027 okolo 2 mil. barelov denne). 【entity-UBS¦canonical_name=UBS】 predpokladá, že tlak na ponuku povolí a dnešná tesnosť trhu je skôr cyklická.",
+    "en": "【entity-Goldman¦canonical_name=Goldman Sachs】 expects a return to surplus (about 2 million barrels a day in 2027). 【entity-UBS¦canonical_name=UBS】 assumes supply pressure eases and today's tightness is cyclical."
+   },
+   "catch": {
+    "sk": "Krátkodobo 【entity-Goldman¦canonical_name=Goldman Sachs】 vidí riziko skoku nahor (útoky na lodnú dopravu, poškodená infraštruktúra). 【entity-UBS¦canonical_name=UBS】 ešte koncom októbra čakal Brent okolo 110 $ do konca 2026.",
+    "en": "In the short run 【entity-Goldman¦canonical_name=Goldman Sachs】 sees upside risk (shipping attacks, damaged infrastructure). 【entity-UBS¦canonical_name=UBS】 still expected Brent near $110 by end-2026 in late October."
+   },
+   "forecasts": [
+    {
+     "who": "【entity-Goldman Sachs¦canonical_name=Goldman Sachs】",
+     "label": "78 $ (priemer 2027: 88 $)",
+     "labelEn": "$78 (2027 average: $88)",
+     "target": 78,
+     "horizon": {
+      "sk": "december 2027",
+      "en": "December 2027"
+     },
+     "date": "2026-11-15",
+     "url": "https://boereport.com/2026/11/15/goldman-sees-brent-easing-to-78-a-barrel-by-end-2027-as-markets-adapt/amp/"
+    },
+    {
+     "who": "UBS",
+     "label": "80 $",
+     "target": 80,
+     "horizon": {
+      "sk": "koniec 2027",
+      "en": "end-2027"
+     },
+     "date": "2026-11-18",
+     "url": "https://www.newsquawk.com/headlines/ubs-expects-brent-at-usd-80bbl-by-end-2027-assuming-supply-pressures-ease"
+    },
+    {
+     "who": "UBS",
+     "label": "110 $",
+     "target": 110,
+     "horizon": {
+      "sk": "koniec 2026",
+      "en": "end-2026"
+     },
+     "date": "2026-10-28",
+     "url": "https://boereport.com/2026/10/28/ubs-raises-brent-outlook-sees-oil-at-110-bbl-by-end-2026/amp/",
+     "note": {
+      "sk": "overené len podľa titulku článku",
+      "en": "verified from the article headline only"
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc",
+   "live": "btc",
+   "asset": {
+    "sk": "Bitcoin",
+    "en": "Bitcoin"
+   },
+   "headline": {
+    "sk": "65 000 až 170 000 $ (predikcie na rok 2026)",
+    "en": "$65,000 to $170,000 (2026 predictions)"
+   },
+   "reason": {
+    "sk": "【entity-JPMorgan¦canonical_name=JPMorgan】 a Standard Chartered čakali rast cez prítok peňazí do ETF, Fidelity naopak 2026 ako rok konsolidácie. Všetko sú predikcie z decembra 2025.",
+    "en": "【entity-JPMorgan¦canonical_name=JPMorgan】 and Standard Chartered expected gains via ETF inflows, while Fidelity called 2026 a consolidation year. All of these are December 2025 predictions."
+   },
+   "catch": {
+    "sk": "Zastarané. Nenašiel som čerstvé predikcie od týchto bánk, tak ich nevydávam za aktuálne. Porovnaj ich s cenou naživo a rozhodni sa sám.",
+    "en": "Out of date. I found no fresh predictions from these banks, so I do not pass them off as current. Compare them with the live price and decide yourself."
+   },
+   "forecasts": [
+    {
+     "who": "JPMorgan",
+     "label": "150 000 – 170 000 $",
+     "target": 160000,
+     "horizon": {
+      "sk": "rok 2026",
+      "en": "2026"
+     },
+     "date": "2025-12-09",
+     "url": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"
+    },
+    {
+     "who": "Standard Chartered",
+     "label": "150 000 $",
+     "target": 150000,
+     "horizon": {
+      "sk": "rok 2026",
+      "en": "2026"
+     },
+     "date": "2025-12-09",
+     "url": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"
+    },
+    {
+     "who": "【entity-Citigroup¦canonical_name=Citigroup】",
+     "label": "143 000 $",
+     "target": 143000,
+     "horizon": {
+      "sk": "12 mesiacov",
+      "en": "12 months"
+     },
+     "date": "2025-12-09",
+     "url": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"
+    },
+    {
+     "who": "Fidelity (J. Timmer)",
+     "label": "65 000 – 75 000 $",
+     "target": 70000,
+     "horizon": {
+      "sk": "rok 2026",
+      "en": "2026"
+     },
+     "date": "2025-12-09",
+     "url": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"
+    }
+   ]
+  },
+  {
+   "id": "eurusd",
+   "live": "eurusd",
+   "asset": {
+    "sk": "EUR/USD",
+    "en": "EUR/USD"
+   },
+   "headline": {
+    "sk": "1,20 až 1,25",
+    "en": "1.20 to 1.25"
+   },
+   "reason": {
+    "sk": "MUFG čaká euro k 1,20 do 2027, keď ECB dosiahne vrchol sadzieb. ING čakalo 1,22 až 1,25 do konca 2026 pre znižovanie sadzieb Fedom a nemecké výdavky.",
+    "en": "MUFG sees the euro at 1.20 by 2027 as the ECB nears its rate peak. ING expected 1.22 to 1.25 by end-2026 on Fed cuts and German spending."
+   },
+   "catch": {
+    "sk": "Zastarané. MUFG je z júla 2026 a ING z augusta 2025. Porovnaj s kurzom naživo.",
+    "en": "Out of date. MUFG is from July 2026 and ING from August 2025. Compare with the live rate."
+   },
+   "forecasts": [
+    {
+     "who": "MUFG",
+     "label": "1,20",
+     "labelEn": "1.20",
+     "target": 1.2,
+     "horizon": {
+      "sk": "2027",
+      "en": "2027"
+     },
+     "date": "2026-07-01",
+     "url": "https://investinglive.com/centralbank/mufg-sees-euro-rallying-to-120-against-dollar-by-2027-as-ecb-nears-rate-peak-20260701/",
+     "note": {
+      "sk": "overené len podľa titulku článku",
+      "en": "verified from the article headline only"
+     }
+    },
+    {
+     "who": "ING",
+     "label": "1,22 – 1,25",
+     "labelEn": "1.22 – 1.25",
+     "target": 1.235,
+     "horizon": {
+      "sk": "koniec 2026",
+      "en": "end-2026"
+     },
+     "date": "2025-08-20",
+     "url": "https://think.ing.com/articles/eur-usd-our-latest-views"
+    }
+   ]
+  }
+ ]
+}

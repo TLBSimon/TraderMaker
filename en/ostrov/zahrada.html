@@ -251,6 +251,35 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   window.TM = { ready: true, walk: walk };
 })();
 /* ===== /TM-WALK ===== */
-</script>
-</body>
-</html>
+</script><script>
+(function(){
+  var names={kvet:'🌸 Flower',plot:'🪵 Fence',strom:'🌳 Tree',lampa:'💡 Lamp'};
+  var pointsEl=document.getElementById('tm-points');
+  var itemsEl=document.getElementById('tm-items');
+  var noteEl=document.getElementById('tm-note');
+  if(!pointsEl||!window.TMGAME){ if(pointsEl) pointsEl.textContent='Shop is not available.'; return; }
+  function render(){
+    var s=TMGAME.get(); if(!s) return;
+    var isDemo=TMGAME.mode()!=='account';
+    pointsEl.textContent='You have '+s.points+' points';
+    noteEl.textContent=isDemo?'Preview. Points are not saved.':'Points are saved to your garden.';
+    itemsEl.innerHTML='';
+    TMGAME.ORDER.forEach(function(t){
+      var price=TMGAME.PRICE[t];
+      var have=s.inventory[t]||0;
+      var can=s.points>=price;
+      var d=document.createElement('div');
+      d.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px;margin-top:10px';
+      d.innerHTML='<span><b>'+names[t]+'</b><br><span style="font-size:12px;color:#9CA3AF">'+price+' points • You have: '+have+'</span></span>';
+      var b=document.createElement('button');
+      b.textContent=can?'Buy':'You need '+(price-s.points)+' more points';
+      b.style.cssText='background:'+(can?'#E8B923':'rgba(255,255,255,.1)')+';color:'+(can?'#070E1A':'#9CA3AF')+';border:0;padding:10px 14px;border-radius:999px;font:700 12px Arial,sans-serif;cursor:'+(can?'pointer':'default');
+      if(can) b.onclick=function(){ TMGAME.buy(t).then(function(r){ if(!r.ok&&r.missing) alert('You need '+r.missing+' more points, publish a trade'); }); };
+      d.appendChild(b);
+      itemsEl.appendChild(d);
+    });
+  }
+  TMGAME.onChange(render);
+  TMGAME.load().then(render).catch(function(){ pointsEl.textContent='Could not load points.'; });
+})();
+</script></body></html>

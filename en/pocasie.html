@@ -445,7 +445,7 @@ body{padding-top:62px}
     var hd=el('div','head'); hd.appendChild(el('h3','',tx(e,'nazov')));
     var meta=el('span','');
     if(e.cas){meta.appendChild(el('span','time',e.cas+' '));}
-    var b=el('span','st',ST[e.stav].i+' '+e.stav); meta.appendChild(b); hd.appendChild(meta); c.appendChild(hd);
+    var b=el('span','st',ST[e.stav].i+' '+((lang==='en'&&e.stav_en)?e.stav_en:e.stav)); meta.appendChild(b); hd.appendChild(meta); c.appendChild(hd);
     if(tx(e,'stalo')){var p=el('p','what'); p.appendChild(el('b','',t.what+': ')); p.appendChild(document.createTextNode(tx(e,'stalo'))); c.appendChild(p);}
     if(tx(e,'znamena')){var q=el('p','mean'); q.appendChild(el('b','',t.mean+': ')); q.appendChild(document.createTextNode(tx(e,'znamena'))); c.appendChild(q);}
     return c;

@@ -53,18 +53,15 @@ html{background:#070E1A}
 #tm-walk.tm-rm{transition:opacity .2s ease}
 #tm-walk.tm-rm .tm-w-bar{display:none}
 #tm-walk.tm-rm.on .tm-w-bar i{transition:none}
-
 .tm-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:rgba(10,14,26,.92);border:1px solid rgba(232,185,35,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .tm-pill::-webkit-scrollbar{display:none}
 .tm-pill a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.68);text-decoration:none;font:600 10px Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
 .tm-pill a:hover{color:#fff}
 .tm-pill a.on{background:#E8B923;color:#070E1A}
-
 .tm-walknav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:920px;margin:20px auto 0;padding:0 18px}
 .tm-walknav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.08em}
 .tm-walknav a.primary{background:#E8B923;border-color:#E8B923;color:#070E1A}
 .content .tm-walknav{padding:0;margin-top:20px}
-
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 html[data-tm-top="pad"] body{padding-top:62px}
 html:not([data-tm-top="own"]) .live{top:68px!important}
@@ -76,7 +73,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <meta property="og:title" content="Garden | Island | TraderMaker">
 <meta property="og:description" content="Garden around the pagoda: you planted, now let it grow. Calm is work and not clicking is also a decision. Information only, not a recommendation.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.tradermaker.app/en/zahrada.html">
+<meta property="og:url" content="https://www.tradermaker.app/en/ostrov/zahrada.html">
 <meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-fa24be7bf512.jpg">
 <style id="tm-top-css">
 /* ===== TM-TOP: jednotný horný bar SK/EN (rovnaký vo všetkých súboroch) ===== */
@@ -101,24 +98,45 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <body>
 <header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Language"><a href="/ostrov/zahrada.html" hreflang="sk" lang="sk">SK</a><a href="/en/ostrov/zahrada.html" hreflang="en" lang="en" aria-current="true">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/en/">HOME</a></header>
 <header><div class="live"><i></i><span>LIVE • LOCKED</span><b>ISLAND • GARDEN</b></div></header>
-<section class="hero"><img decoding="async" src="../assets/img/tm-fa24be7bf512.webp" alt="Garden - Island pagoda"><div class="hero-text"><p class="k">GARDEN • WHOLE ISLAND • CHERRY BLOSSOMS</p><h1>Garden</h1><p>When you've already planted. Garden is everything around the pagoda — pink cherry blossoms, petals falling, lanterns, silence. Let it grow.</p></div></section> <div id="tm-shop" style="max-width:920px;margin:18px auto 0;position:relative;z-index:30;background:#0A1422;border:1px solid rgba(232,185,35,.32);border-radius:14px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.6)"><span class="label">GARDEN • SHOP</span><h2>Your Garden • <span>Shop</span></h2><p id="tm-points">Loading points...</p><div id="tm-items"></div><p id="tm-note" style="font-size:12px;color:#9CA3AF;margin-top:10px"></p></div> <div id="tm-place-bar"></div> <div id="tm-plot"></div> <style> .tm-petal{position:absolute;top:-20px;font-size:18px;pointer-events:none;animation:tm-fall 7s linear infinite} @keyframes tm-fall{to{transform:translateY(460px) rotate(280deg);opacity:0}} </style> <script> (function(){   var p=document.getElementById('tm-plot');   if(!p) return;   for(var i=0;i<12;i++){     var s=document.createElement('span');     s.className='tm-petal';     s.textContent='🌸';     s.style.left=(Math.random()*92)+'%';     s.style.animationDelay=(Math.random()*6)+'s';     s.style.animationDuration=(6+Math.random()*5)+'s';     p.appendChild(s);   } })(); </script>
+<section class="hero"><img decoding="async" src="../assets/img/tm-fa24be7bf512.webp" alt="Garden - Island pagoda"><div class="hero-text"><p class="k">GARDEN • WHOLE ISLAND • CHERRY BLOSSOMS</p><h1>Garden</h1><p>When you've already planted. Garden is everything around the pagoda — pink cherry blossoms, petals falling, lanterns, silence. Let it grow.</p></div></section>
+<div id="tm-shop" style="max-width:920px;margin:18px auto 0;position:relative;z-index:30;background:#0A1422;border:1px solid rgba(232,185,35,.32);border-radius:14px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.6)"><span class="label">GARDEN • SHOP</span><h2>Your Garden • <span>Shop</span></h2><p id="tm-points">Loading points...</p><div id="tm-items"></div><p id="tm-note" style="font-size:12px;color:#9CA3AF;margin-top:10px"></p></div>
+<div id="tm-place-bar"></div>
+<div id="tm-plot"></div>
+<style>
+.tm-petal{position:absolute;top:-20px;font-size:18px;pointer-events:none;animation:tm-fall 7s linear infinite}
+@keyframes tm-fall{to{transform:translateY(460px) rotate(280deg);opacity:0}}
+</style>
+<script>
+(function(){
+  var p=document.getElementById('tm-plot');
+  if(!p) return;
+  for(var i=0;i<12;i++){
+    var s=document.createElement('span');
+    s.className='tm-petal';
+    s.textContent='🌸';
+    s.style.left=(Math.random()*92)+'%';
+    s.style.animationDelay=(Math.random()*6)+'s';
+    s.style.animationDuration=(6+Math.random()*5)+'s';
+    p.appendChild(s);
+  }
+})();
+</script>
 <div class="content"><span class="label">GARDEN • WHOLE ISLAND • 島</span><h2>Garden — whole Island</h2><p>When you've already planted. Garden is everything around the pagoda — pink cherry blossoms, petals falling, lanterns, silence. Let it grow.</p><div class="quote">“You planted. Now let it grow. Don't dig it up every 5 minutes.”</div><div class="rules"><div><b>You planted.</b><span>Now let it grow. Don't dig it up every 5 minutes.</span></div><div><b>Calm is work.</b><span>Not clicking is also a decision. And it's a win.</span></div><div><b>Whole Island is Garden.</b><span>Pink cherry blossoms, petals falling. Pagoda stands in it.</span></div></div><div data-tm-walknav></div></div>
 <div class="mantra">“Dark, not gloomy. A bit dark, not sombre. Less lit.<br>You come back here with joy.”</div>
 <div class="foot">TraderMaker • Island • Garden — infinity, without limit<br>Information only, not a recommendation. You decide.</div>
-<script id="tm-garden-js"> /* ===== TM-GARDEN: voľné umiestnenie (ten istý kód v SK aj EN súbore; jazyk berie z <html lang>, žiadny prepínač) ===== */ (function () {   'use strict';   var bar = document.getElementById('tm-place-bar'), plot = document.getElementById('tm-plot');   if (!bar || !plot || !window.TMGAME) return;   var EN = (document.documentElement.lang || 'sk').slice(0, 2) === 'en';   var T = EN ? {     have: 'You have', place: 'Place', remove: 'Remove', cancel: 'Cancel', plotLabel: 'Garden plot',     fail: 'Items could not be loaded.', saveFail: 'Could not save. Try again.',     names: { kvet: 'Flower', plot: 'Fence', strom: 'Tree', lampa: 'Lamp' }   } : {     have: 'Máš', place: 'Umiestniť', remove: 'Odstrániť', cancel: 'Zrušiť', plotLabel: 'Pozemok',     fail: 'Predmety sa nepodarilo načítať.', saveFail: 'Nepodarilo sa uložiť. Skús znova.',     names: { kvet: 'Kvet', plot: 'Plot', strom: 'Strom', lampa: 'Lampa' }   };   var GLYPH = { kvet: '🌼', strom: '🌲', lampa: '🏮' };   var drag = null, again = false, sel = null, msg = '', rt = 0;    plot.setAttribute('role', 'group');   plot.setAttribute('aria-label', T.plotLabel);    function mk(tag, cls, text) {     var n = document.createElement(tag);     if (cls) n.className = cls;     if (text != null) n.textContent = text;     return n;   }   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }   function r2(n) { return Math.round(n * 100) / 100; }   function items() { return plot.querySelectorAll('.tm-it'); }   function itemEl(id) {     var l = items();     for (var i = 0; i < l.length; i++) if (l[i].dataset.id === id) return l[i];     return null;   }    /* ----- lišta s predmetmi ----- */   function renderBar() {     var s = TMGAME.get();     bar.textContent = '';     TMGAME.ORDER.forEach(function (type) {       var n = s.inventory[type] || 0;       var b = mk('button', 'tm-pb-btn');       b.type = 'button';       b.disabled = n < 1;       b.title = T.place + ': ' + T.names[type];       b.setAttribute('aria-label', T.place + ': ' + T.names[type]);       b.appendChild(mk('strong', '', T.names[type]));       b.appendChild(mk('span', '', T.have + ': ' + n));       b.addEventListener('click', function () {         msg = '';         TMGAME.place(type, 50, 50).then(function (r) {           if (!r.ok) { if (r.error === 'save') msg = T.saveFail; renderBar(); renderPlot(); }         });       });       bar.appendChild(b);     });     if (msg) bar.appendChild(mk('div', 'tm-pb-msg', msg));   }    /* ----- pozemok ----- */   function fit(el) {          /* len vizuálne: predmet nikdy nepresahuje pozemok, uložené hodnoty sa nemenia */     var W = plot.clientWidth, H = plot.clientHeight;     if (!W || !H) return;     var mx = el.offsetWidth / 2 / W * 100, my = el.offsetHeight / 2 / H * 100;     el.style.left = clamp(parseFloat(el.style.left), mx, 100 - mx) + '%';     el.style.top = clamp(parseFloat(el.style.top), my, 100 - my) + '%';   }   function renderPlot() {     if (drag) { again = true; return; }     var s = TMGAME.get();     plot.textContent = '';     s.items.forEach(function (it) {       if (TMGAME.ORDER.indexOf(it.type) < 0 || !isFinite(it.x) || !isFinite(it.y)) return;       var el = mk('div', 'tm-it tm-it-' + it.type);       el.dataset.id = it.id;       el.setAttribute('role', 'button');       el.tabIndex = 0;       el.setAttribute('aria-label', T.names[it.type]);       el.setAttribute('draggable', 'false');       if (it.type === 'plot') el.appendChild(document.createElement('i')); else el.textContent = GLYPH[it.type];       el.style.left = it.x + '%';       el.style.top = it.y + '%';       plot.appendChild(el);       fit(el);       bind(el, it.id);     });     if (sel) { var keep = sel; sel = null; openPop(keep); }   }    /* ----- potvrdenie odstránenia ----- */   function closePop() {     var p = plot.querySelector('.tm-pop');     if (p) plot.removeChild(p);     var l = items();     for (var i = 0; i < l.length; i++) l[i].classList.remove('on');     sel = null;   }   function openPop(id) {     closePop();     var el = itemEl(id), it = null, l = TMGAME.get().items;     for (var i = 0; i < l.length; i++) if (l[i].id === id) it = l[i];     if (!el || !it) return;     sel = id;     el.classList.add('on');     var pop = mk('div', 'tm-pop');     pop.setAttribute('role', 'dialog');     pop.appendChild(mk('span', 'tm-pop-name', T.names[it.type]));     var rm = mk('button', 'danger', T.remove), no = mk('button', '', T.cancel);     rm.type = 'button'; no.type = 'button';     rm.addEventListener('click', function () {       closePop();       TMGAME.remove(id).then(function (r) {         if (!r.ok) { if (r.error === 'save') { msg = T.saveFail; renderBar(); } renderPlot(); }       });     });     no.addEventListener('click', closePop);     pop.appendChild(rm);     pop.appendChild(no);     plot.appendChild(pop);     var W = plot.clientWidth, H = plot.clientHeight;     var cx = el.offsetLeft, cy = el.offsetTop, ih = el.offsetHeight / 2;     var pw = pop.offsetWidth, ph = pop.offsetHeight;     var top = cy - ih - ph - 6 >= 4 ? cy - ih - ph - 6 : cy + ih + 6;     pop.style.left = clamp(cx - pw / 2, 4, Math.max(4, W - pw - 4)) + 'px';     pop.style.top = clamp(top, 4, Math.max(4, H - ph - 4)) + 'px';   }    /* ----- ťahanie myšou aj prstom (pointer events, súradnice v %) ----- */   function bind(el, id) {     el.addEventListener('pointerdown', function (e) {       if (e.button > 0 || drag) return;       e.preventDefault();       var rect = plot.getBoundingClientRect();       drag = {         id: id, el: el, pid: e.pointerId, x0: e.clientX, y0: e.clientY,         sx: parseFloat(el.style.left), sy: parseFloat(el.style.top), w: rect.width, h: rect.height,         mx: el.offsetWidth / 2 / rect.width * 100, my: el.offsetHeight / 2 / rect.height * 100,         moved: false, nx: 0, ny: 0       };       drag.nx = drag.sx; drag.ny = drag.sy;       try { el.setPointerCapture(e.pointerId); } catch (x) {}     });     el.addEventListener('pointermove', function (e) {       if (!drag || drag.el !== el || e.pointerId !== drag.pid) return;       var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;       if (!drag.moved) {         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;      /* pod 6 px je klik, nie ťahanie */         drag.moved = true;         el.classList.add('drag');         closePop();       }       drag.nx = clamp(drag.sx + dx / drag.w * 100, drag.mx, 100 - drag.mx);       drag.ny = clamp(drag.sy + dy / drag.h * 100, drag.my, 100 - drag.my);       el.style.left = drag.nx + '%';       el.style.top = drag.ny + '%';     });     function end(e, cancelled) {       if (!drag || drag.el !== el || e.pointerId !== drag.pid) return;       var d = drag;       drag = null;       el.classList.remove('drag');       if (cancelled) { again = false; renderPlot(); return; }       if (d.moved) {         again = false;         TMGAME.move(d.id, r2(d.nx), r2(d.ny)).then(function (r) {           if (!r.ok) { if (r.error === 'save') { msg = T.saveFail; renderBar(); } renderPlot(); }         });       } else {         if (sel === d.id) closePop(); else openPop(d.id);         if (again) { again = false; renderPlot(); }       }     }     el.addEventListener('pointerup', function (e) { end(e, false); });     el.addEventListener('pointercancel', function (e) { end(e, true); });     el.addEventListener('keydown', function (e) {       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (sel === id) closePop(); else openPop(id); }     });   }   plot.addEventListener('pointerdown', function (e) { if (e.target === plot) closePop(); });    TMGAME.onChange(function () { renderBar(); renderPlot(); });   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(renderPlot, 150); });   TMGAME.load().then(function () { renderBar(); renderPlot(); }, function () {     bar.textContent = '';     bar.appendChild(mk('div', 'tm-pb-msg', T.fail));   }); })(); /* ===== /TM-GARDEN ===== */ </script> <script id="tm-garden-js"> /* ===== TM-GARDEN: voľné umiestnenie (ten istý kód v SK aj EN súbore; jazyk berie z <html lang>, žiadny prepínač) ===== */ (function () {   'use strict';   var bar = document.getElementById('tm-place-bar'), plot = document.getElementById('tm-plot');   if (!bar || !plot || !window.TMGAME) return;   var EN = (document.documentElement.lang || 'sk').slice(0, 2) === 'en';   var T = EN ? {     have: 'You have', place: 'Place', remove: 'Remove', cancel: 'Cancel', plotLabel: 'Garden plot',     fail: 'Items could not be loaded.', saveFail: 'Could not save. Try again.',     names: { kvet: 'Flower', plot: 'Fence', strom: 'Tree', lampa: 'Lamp' }   } : {     have: 'Máš', place: 'Umiestniť', remove: 'Odstrániť', cancel: 'Zrušiť', plotLabel: 'Pozemok',     fail: 'Predmety sa nepodarilo načítať.', saveFail: 'Nepodarilo sa uložiť. Skús znova.',     names: { kvet: 'Kvet', plot: 'Plot', strom: 'Strom', lampa: 'Lampa' }   };   var GLYPH = { kvet: '🌼', strom: '🌲', lampa: '🏮' };   var drag = null, again = false, sel = null, msg = '', rt = 0;    plot.setAttribute('role', 'group');   plot.setAttribute('aria-label', T.plotLabel);    function mk(tag, cls, text) {     var n = document.createElement(tag);     if (cls) n.className = cls;     if (text != null) n.textContent = text;     return n;   }   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }   function r2(n) { return Math.round(n * 100) / 100; }   function items() { return plot.querySelectorAll('.tm-it'); }   function itemEl(id) {     var l = items();     for (var i = 0; i < l.length; i++) if (l[i].dataset.id === id) return l[i];     return null;   }    /* ----- lišta s predmetmi ----- */   function renderBar() {     var s = TMGAME.get();     bar.textContent = '';     TMGAME.ORDER.forEach(function (type) {       var n = s.inventory[type] || 0;       var b = mk('button', 'tm-pb-btn');       b.type = 'button';       b.disabled = n < 1;       b.title = T.place + ': ' + T.names[type];       b.setAttribute('aria-label', T.place + ': ' + T.names[type]);       b.appendChild(mk('strong', '', T.names[type]));       b.appendChild(mk('span', '', T.have + ': ' + n));       b.addEventListener('click', function () {         msg = '';         TMGAME.place(type, 50, 50).then(function (r) {           if (!r.ok) { if (r.error === 'save') msg = T.saveFail; renderBar(); renderPlot(); }         });       });       bar.appendChild(b);     });     if (msg) bar.appendChild(mk('div', 'tm-pb-msg', msg));   }    /* ----- pozemok ----- */   function fit(el) {     var W = plot.clientWidth, H = plot.clientHeight;     if (!W || !H) return;     var mx = el.offsetWidth / 2 / W * 100, my = el.offsetHeight / 2 / H * 100;     el.style.left = clamp(parseFloat(el.style.left), mx, 100 - mx) + '%';     el.style.top = clamp(parseFloat(el.style.top), my, 100 - my) + '%';   }   function renderPlot() {     if (drag) { again = true; return; }     var s = TMGAME.get();     plot.textContent = '';     s.items.forEach(function (it) {       if (TMGAME.ORDER.indexOf(it.type) < 0 || !isFinite(it.x) || !isFinite(it.y)) return;       var el = mk('div', 'tm-it tm-it-' + it.type);       el.dataset.id = it.id;       el.setAttribute('role', 'button');       el.tabIndex = 0;       el.setAttribute('aria-label', T.names[it.type]);       el.setAttribute('draggable', 'false');       if (it.type === 'plot') el.appendChild(document.createElement('i')); else el.textContent = GLYPH[it.type];       el.style.left = it.x + '%';       el.style.top = it.y + '%';       plot.appendChild(el);       fit(el);       bind(el, it.id);     });     if (sel) { var keep = sel; sel = null; openPop(keep); }   }    /* ----- potvrdenie odstránenia ----- */   function closePop() {     var p = plot.querySelector('.tm-pop');     if (p) plot.removeChild(p);     var l = items();     for (var i = 0; i < l.length; i++) l[i].classList.remove('on');     sel = null;   }   function openPop(id) {     closePop();     var el = itemEl(id), it = null, l = TMGAME.get().items;     for (var i = 0; i < l.length; i++) if (l[i].id === id) it = l[i];     if (!el || !it) return;     sel = id;     el.classList.add('on');     var pop = mk('div', 'tm-pop');     pop.setAttribute('role', 'dialog');     pop.appendChild(mk('span', 'tm-pop-name', T.names[it.type]));     var rm = mk('button', 'danger', T.remove), no = mk('button', '', T.cancel);     rm.type = 'button'; no.type = 'button';     rm.addEventListener('click', function () {       closePop();       TMGAME.remove(id).then(function (r) {         if (!r.ok) { if (r.error === 'save') { msg = T.saveFail; renderBar(); } renderPlot(); }       });     });     no.addEventListener('click', closePop);     pop.appendChild(rm);     pop.appendChild(no);     plot.appendChild(pop);     var W = plot.clientWidth, H = plot.clientHeight;     var cx = el.offsetLeft, cy = el.offsetTop, ih = el.offsetHeight / 2;     var pw = pop.offsetWidth, ph = pop.offsetHeight;     var top = cy - ih - ph - 6 >= 4 ? cy - ih - ph - 6 : cy + ih + 6;     pop.style.left = clamp(cx - pw / 2, 4, Math.max(4, W - pw - 4)) + 'px';     pop.style.top = clamp(top, 4, Math.max(4, H - ph - 4)) + 'px';   }    /* ----- ťahanie myšou aj prstom ----- */   function bind(el, id) {     el.addEventListener('pointerdown', function (e) {       if (e.button > 0 || drag) return;       e.preventDefault();       var rect = plot.getBoundingClientRect();       drag = {         id: id, el: el, pid: e.pointerId, x0: e.clientX, y0: e.clientY,         sx: parseFloat(el.style.left), sy: parseFloat(el.style.top), w: rect.width, h: rect.height,         mx: el.offsetWidth / 2 / rect.width * 100, my: el.offsetHeight / 2 / rect.height * 100,         moved: false, nx: 0, ny: 0       };       drag.nx = drag.sx; drag.ny = drag.sy;       try { el.setPointerCapture(e.pointerId); } catch (x) {}     });     el.addEventListener('pointermove', function (e) {       if (!drag || drag.el !== el || e.pointerId !== drag.pid) return;       var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;       if (!drag.moved) {         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;         drag.moved = true;         el.classList.add('drag');         closePop();       }       drag.nx = clamp(drag.sx + dx / drag.w * 100, drag.mx, 100 - drag.mx);       drag.ny = clamp(drag.sy + dy / drag.h * 100, drag.my, 100 - drag.my);       el.style.left = drag.nx + '%';       el.style.top = drag.ny + '%';     });     function end(e, cancelled) {       if (!drag || drag.el !== el || e.pointerId !== drag.pid) return;       var d = drag;       drag = null;       el.classList.remove('drag');       if (cancelled) { again = false; renderPlot(); return; }       if (d.moved) {         again = false;         TMGAME.move(d.id, r2(d.nx), r2(d.ny)).then(function (r) {           if (!r.ok) { if (r.error === 'save') { msg = T.saveFail; renderBar(); } renderPlot(); }         });       } else {         if (sel === d.id) closePop(); else openPop(d.id);         if (again) { again = false; renderPlot(); }       }     }     el.addEventListener('pointerup', function (e) { end(e, false); });     el.addEventListener('pointercancel', function (e) { end(e, true); });     el.addEventListener('keydown', function (e) {       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (sel === id) closePop(); else openPop(id); }     });   }   plot.addEventListener('pointerdown', function (e) { if (e.target === plot) closePop(); });    TMGAME.onChange(function () { renderBar(); renderPlot(); });   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(renderPlot, 150); });   TMGAME.load().then(function () { renderBar(); renderPlot(); }, function () {     bar.textContent = '';     bar.appendChild(mk('div', 'tm-pb-msg', T.fail));   }); })(); /* ===== /TM-GARDEN ===== */ </script>
+<script id="tm-garden-js"> /* ===== TM-GARDEN: voľné umiestnenie (ten istý kód v SK aj EN súbore; jazyk berie z <html lang>, žiadny prepínač) ===== */ (function () {   'use strict';   var bar = document.getElementById('tm-place-bar'), plot = document.getElementById('tm-plot');   if (!bar || !plot || !window.TMGAME) return;   var EN = (document.documentElement.lang || 'sk').slice(0, 2) === 'en';   var T = EN ? {     have: 'You have', place: 'Place', remove: 'Remove', cancel: 'Cancel', plotLabel: 'Garden plot',     fail: 'Items could not be loaded.', saveFail: 'Could not save. Try again.',     names: { kvet: 'Flower', plot: 'Fence', strom: 'Tree', lampa: 'Lamp' }   } : {     have: 'Máš', place: 'Umiestniť', remove: 'Odstrániť', cancel: 'Zrušiť', plotLabel: 'Pozemok',     fail: 'Predmety sa nepodarilo načítať.', saveFail: 'Nepodarilo sa uložiť. Skús znova.',     names: { kvet: 'Kvet', plot: 'Plot', strom: 'Strom', lampa: 'Lampa' }   };   var GLYPH = { kvet: '🌼', strom: '🌲', lampa: '🏮' };   var drag = null, again = false, sel = null, msg = '', rt = 0;    plot.setAttribute('role', 'group');   plot.setAttribute('aria-label', T.plotLabel);    function mk(tag, cls, text) {     var n = document.createElement(tag);     if (cls) n.className = cls;     if (text != null) n.textContent = text;     return n;   }   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }   function r2(n) { return Math.round(n * 100) / 100; }   function items() { return plot.querySelectorAll('.tm-it'); }   function itemEl(id) {     var l = items();     for (var i = 0; i < l.length; i++) if (l[i].dataset.id === id) return l[i];     return null;   }    /* ----- lišta s predmetmi ----- */   function renderBar() {     var s = TMGAME.get();     bar.textContent = '';     TMGAME.ORDER.forEach(function (type) {       var n = s.inventory[type] || 0;       var b = mk('button', 'tm-pb-btn');       b.type = 'button';       b.disabled = n < 1;       b.title = T.place + ': ' + T.names[type];       b.setAttribute('aria-label', T.place + ': ' + T.names[type]);       b.appendChild(mk('strong', '', T.names[type]));       b.appendChild(mk('span', '', T.have + ': ' + n));       b.addEventListener('click', function () {         msg = '';         TMGAME.place(type, 50, 50).then(function (r) {           if (!r.ok) { if (r.error === 'save') msg = T.saveFail; renderBar(); renderPlot(); }         });       });       bar.appendChild(b);     });     if (msg) bar.appendChild(mk('div', 'tm-pb-msg', msg));   }    /* ----- pozemok ----- */   function fit(el) {          /* len vizuálne: predmet nikdy nepresahuje pozemok, uložené hodnoty sa nemenia */     var W = plot.clientWidth, H = plot.clientHeight;     if (!W || !H) return;     var mx = el.offsetWidth / 2 / W * 100, my = el.offsetHeight / 2 / H * 100;     el.style.left = clamp(parseFloat(el.style.left), mx, 100 - mx) + '%';     el.style.top = clamp(parseFloat(el.style.top), my, 100 - my) + '%';   }   function renderPlot() {     if (drag) { again = true; return; }     var s = TMGAME.get();     plot.textContent = '';     s.items.forEach(function (it) {       if (TMGAME.ORDER.indexOf(it.type) < 0 || !isFinite(it.x) || !isFinite(it.y)) return;       var el = mk('div', 'tm-it tm-it-' + it.type);       el.dataset.id = it.id;       el.setAttribute('role', 'button');       el.tabIndex = 0;       el.setAttribute('aria-label', T.names[it.type]);       el.setAttribute('draggable', 'false');       if (it.type === 'plot') el.appendChild(document.createElement('i')); else el.textContent = GLYPH[it.type];       el.style.left = it.x + '%';       el.style.top = it.y + '%';       plot.appendChild(el);       fit(el);       bind(el, it.id);     });     if (sel) { var keep = sel; sel = null; openPop(keep); }   }    /* ----- potvrdenie odstránenia ----- */   function closePop() {     var p = plot.querySelector('.tm-pop');     if (p) plot.removeChild(p);     var l = items();     for (var i = 0; i < l.length; i++) l[i].classList.remove('on');     sel = null;   }   function openPop(id) {     closePop();     var el = itemEl(id), it = null, l = TMGAME.get().items;     for (var i = 0; i < l.length; i++) if (l[i].id === id) it = l[i];     if (!el || !it) return;     sel = id;     el.classList.add('on');     var pop = mk('div', 'tm-pop');     pop.setAttribute('role', 'dialog');     pop.appendChild(mk('span', 'tm-pop-name', T.names[it.type]));     var rm = mk('button', 'danger', T.remove), no = mk('button', '', T.cancel);     rm.type = 'button'; no.type = 'button';     rm.addEventListener('click', function () {       closePop();       TMGAME.remove(id).then(function (r) {         if (!r.ok) { if (r.error === 'save') { msg = T.saveFail; renderBar(); } renderPlot(); }       });     });     no.addEventListener('click', closePop);     pop.appendChild(rm);     pop.appendChild(no);     plot.appendChild(pop);     var W = plot.clientWidth, H = plot.clientHeight;     var cx = el.offsetLeft, cy = el.offsetTop, ih = el.offsetHeight / 2;     var pw = pop.offsetWidth, ph = pop.offsetHeight;     var top = cy - ih - ph - 6 >= 4 ? cy - ih - ph - 6 : cy + ih + 6;     pop.style.left = clamp(cx - pw / 2, 4, Math.max(4, W - pw - 4)) + 'px';     pop.style.top = clamp(top, 4, Math.max(4, H - ph - 4)) + 'px';   }    /* ----- ťahanie myšou aj prstom (pointer events, súradnice v %) ----- */   function bind(el, id) {     el.addEventListener('pointerdown', function (e) {       if (e.button > 0 || drag) return;       e.preventDefault();       var rect = plot.getBoundingClientRect();       drag = {         id: id, el: el, pid: e.pointerId, x0: e.clientX, y0: e.clientY,         sx: parseFloat(el.style.left), sy: parseFloat(el.style.top), w: rect.width, h: rect.height,         mx: el.offsetWidth / 2 / rect.width * 100, my: el.offsetHeight / 2 / rect.height * 100,         moved: false, nx: 0, ny: 0       };       drag.nx = drag.sx; drag.ny = drag.sy;       try { el.setPointerCapture(e.pointerId); } catch (x) {}     });     el.addEventListener('pointermove', function (e) {       if (!drag || drag.el !== el || e.pointerId !== drag.pid) return;       var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;       if (!drag.moved) {         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;      /* pod 6 px je klik, nie ťahanie */         drag.moved = true;         el.classList.add('drag');         closePop();       }       drag.nx = clamp(drag.sx + dx / drag.w * 100, drag.mx, 100 - drag.mx);       drag.ny = clamp(drag.sy + dy / drag.h * 100, drag.my, 100 - drag.my);       el.style.left = drag.nx + '%';       el.style.top = drag.ny + '%';     });     function end(e, cancelled) {       if (!drag || drag.el !== el || e.pointerId !== drag.pid) return;       var d = drag;       drag = null;       el.classList.remove('drag');       if (cancelled) { again = false; renderPlot(); return; }       if (d.moved) {         again = false;         TMGAME.move(d.id, r2(d.nx), r2(d.ny)).then(function (r) {           if (!r.ok) { if (r.error === 'save') { msg = T.saveFail; renderBar(); } renderPlot(); }         });       } else {         if (sel === d.id) closePop(); else openPop(d.id);         if (again) { again = false; renderPlot(); }       }     }     el.addEventListener('pointerup', function (e) { end(e, false); });     el.addEventListener('pointercancel', function (e) { end(e, true); });     el.addEventListener('keydown', function (e) {       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (sel === id) closePop(); else openPop(id); }     });   }   plot.addEventListener('pointerdown', function (e) { if (e.target === plot) closePop(); });    TMGAME.onChange(function () { renderBar(); renderPlot(); });   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(renderPlot, 150); });   TMGAME.load().then(function () { renderBar(); renderPlot(); }, function () {     bar.textContent = '';     bar.appendChild(mk('div', 'tm-pb-msg', T.fail));   }); })(); /* ===== /TM-GARDEN ===== */ </script>
+<script id="tm-walk-js">
 /* ===== TM-WALK: spoločný prechod + navigácia (ten istý kód v každom súbore; jazyk = obyčajné linky, žiadne JS prepínanie) ===== */
 (function () {
   'use strict';
   if (window.TM && window.TM.ready) return;
-
-  /* ---------- NASTAVENIA (tu meň) ---------- */
-  var WALK_MS = 1100;                       // trvanie prechodu v ms
-  var PILL = [                              // spodný pill: [súbor bez .html, názov]
+  var WALK_MS = 1100;
+  var PILL = [
     ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
     ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
     ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
   ];
-  var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
+  var FLOW = {
     brana: { back: 'index', next: 'specialna_ponuka' },
     specialna_ponuka: { back: 'index', next: 'pocasie' },
     ostrov: { back: 'index', next: 'zahrada' },
@@ -132,29 +150,23 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     lupez: { back: 'trhovisko', next: 'vestica' },
     vestica: { back: 'lupez', next: 'ostrov' }
   };
-  /* ---------- /NASTAVENIA ---------- */
-
   var root = document.documentElement;
   var ISL = {};
-  function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
+  function U(n) {
     var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
     return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
   }
   var PAGE = root.getAttribute('data-tm-page') || '';
   var busy = false, ov = null;
-
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
-
-
-  /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
   function internal(a) {
     if (!a || !a.getAttribute) return false;
-    if (a.closest && a.closest('.tm-lang')) return false;            // prepínač jazyka: nikdy walk
+    if (a.closest && a.closest('.tm-lang')) return false;
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
+    if (/\/en\//.test(a.pathname)) return false;
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;
@@ -164,8 +176,6 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       if (internal(a)) a.setAttribute('data-walk', '');
     });
   }
-
-  /* ---------- prechod PRECHÁDZKA… ---------- */
   function makeOverlay() {
     ov = document.createElement('div');
     ov.id = 'tm-walk';
@@ -178,13 +188,13 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     busy = true;
     var r = reduced();
     ov.classList.toggle('tm-rm', r);
-    void ov.offsetWidth;                    // zafixuje počiatočný stav lišty (0 %)
+    void ov.offsetWidth;
     ov.classList.add('on');
     setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
   }
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (e.target.closest && e.target.closest('.tm-lang')) return;   // prepínač jazyka = obyčajná linka, nikdy bez prechodu
+    if (e.target.closest && e.target.closest('.tm-lang')) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || !(a.hasAttribute('data-walk') || internal(a)) || !internal(a)) return;
     e.preventDefault();
@@ -194,8 +204,6 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   window.addEventListener('pageshow', function (e) {
     if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
   });
-
-  /* ---------- navigácia ---------- */
   function buildPill() {
     if (document.querySelector('.tm-pill')) return;
     var n = document.createElement('nav');
@@ -216,8 +224,6 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       '<a href="' + U(f.back) + '" data-walk data-sk="BACK" data-en="BACK">BACK</a>' +
       '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="CONTINUE THE WALK" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
   }
-
-  /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */
   function arrive() {
     if (!document.body.animate) return;
     if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
@@ -236,8 +242,6 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
         { duration: 600, delay: i * 80, easing: 'ease-out', fill: 'backwards' });
     });
   }
-
-  /* ---------- štart ---------- */
   makeOverlay();
   buildPill();
   buildWalkNav();
@@ -248,10 +252,41 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       .observe(document.body, { childList: true, subtree: true });
   }
   requestAnimationFrame(arrive);
-
   window.TM = { ready: true, walk: walk };
 })();
 /* ===== /TM-WALK ===== */
+</script>
+<script>
+(function(){
+  var names={kvet:'🌸 Flower',plot:'🪵 Fence',strom:'🌳 Tree',lampa:'💡 Lamp'};
+  var pointsEl=document.getElementById('tm-points');
+  var itemsEl=document.getElementById('tm-items');
+  var noteEl=document.getElementById('tm-note');
+  if(!pointsEl||!window.TMGAME){ if(pointsEl) pointsEl.textContent='Shop is not available.'; return; }
+  function render(){
+    var s=TMGAME.get(); if(!s) return;
+    var isDemo=TMGAME.mode()!=='account';
+    pointsEl.textContent='You have '+s.points+' points';
+    noteEl.textContent=isDemo?'Demo. Points are not saved.':'Points are saved to your garden.';
+    itemsEl.innerHTML='';
+    TMGAME.ORDER.forEach(function(t){
+      var price=TMGAME.PRICE[t];
+      var have=s.inventory[t]||0;
+      var can=s.points>=price;
+      var d=document.createElement('div');
+      d.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px;margin-top:10px';
+      d.innerHTML='<span><b>'+names[t]+'</b><br><span style="font-size:12px;color:#9CA3AF">'+price+' points • You have: '+have+'</span></span>';
+      var b=document.createElement('button');
+      b.textContent=can?'Buy':'Missing '+(price-s.points)+' points';
+      b.style.cssText='background:'+(can?'#E8B923':'rgba(255,255,255,.1)')+';color:'+(can?'#070E1A':'#9CA3AF')+';border:0;padding:10px 14px;border-radius:999px;font:700 12px Arial,sans-serif;cursor:'+(can?'pointer':'default');
+      if(can) b.onclick=function(){ TMGAME.buy(t).then(function(r){ if(!r.ok&&r.missing) alert('You are missing '+r.missing+' points'); }); };
+      d.appendChild(b);
+      itemsEl.appendChild(d);
+    });
+  }
+  TMGAME.onChange(render);
+  TMGAME.load().then(render).catch(function(){ pointsEl.textContent='Points could not be loaded.'; });
+})();
 </script>
 </body>
 </html>

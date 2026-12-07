@@ -453,10 +453,10 @@ body{padding-top:62px}
 
   /* ---- vonkajšie počasie dnes = najhoršia udalosť dneška ---- */
   function outer(sel){
-    var w=sel.water; if(!w.length) return {g:'jasno',name:'',st:null};
-    var worst=w[0]; w.forEach(function(e){if(ST[e.stav].lv>ST[worst.stav].lv) worst=e;});
-    return {g:ST[worst.stav].g,name:tx(worst,'nazov'),st:worst.stav};
-  }
+  var w=sel.water; if(!w.length) return {g:'jasno',name:'',st:null,st_en:''};
+  var worst=w[0]; w.forEach(function(e){if(ST[e.stav].lv>ST[worst.stav].lv) worst=e;});
+  return {g:ST[worst.stav].g,name:tx(worst,'nazov'),st:worst.stav,st_en:worst.stav_en||''};
+}
   function chkDone(){return chk.c.every(Boolean);}
   function renderHead(sel){
     var t=T[lang], o=outer(sel), hk=head;

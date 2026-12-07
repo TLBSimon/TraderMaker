@@ -503,7 +503,7 @@ body{padding-top:62px}
     var note=$('pocNote'); note.innerHTML='';
     if(mode==='sample'){ note.appendChild(el('p','pocnote',t.sample)); }
     else if(mode==='json'&&!sel.mud.length&&!sel.water.length&&!sel.dream.length){ note.appendChild(el('p','pocnote warn',t.old)); }
-    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===lang?'true':'false');});
+    
     renderHead(sel);
   }
 

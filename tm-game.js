@@ -125,9 +125,72 @@
     }, function () { return { ok: false, error: 'load' }; });
   }
 
+  /* ---------- Brick 2: voľné umiestnenie (place / move / remove) ---------- */
+  var opQueue = Promise.resolve();
+  function acquire() {            // počká, kým nebeží buy alebo iná zmena (jedna zmena naraz)
+    return new Promise(function (res) {
+      (function tick() { if (!pending) { pending = true; res(); } else setTimeout(tick, 25); })();
+    });
+  }
+  function commit(fn) {           // fn(state) zmení state a vráti { ok:true }; uloží sa rovnako ako pri buy
+    var p = opQueue.then(function () { return load(); }).then(function () {
+      return acquire().then(function () {
+        var before = clone(state), r;
+        try { r = fn(state); } catch (e) { r = { ok: false, error: 'fail' }; }
+        if (!r.ok) { state = before; pending = false; return r; }
+        emit();
+        return save().then(function () { pending = false; return r; }, function () {
+          pending = false;
+          state = before;
+          emit();
+          return { ok: false, error: 'save' };
+        });
+      });
+    }, function () { return { ok: false, error: 'load' }; });
+    opQueue = p.catch(function () {});
+    return p;
+  }
+  function pct(n) { return Math.round(Math.min(100, Math.max(0, Number(n) || 0)) * 100) / 100; }
+  function newId() { return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function itemIndex(s, id) {
+    for (var i = 0; i < s.items.length; i++) if (s.items[i].id === id) return i;
+    return -1;
+  }
+  function place(type, x, y) {    // zoberie 1 ks z inventára, pridá { id, type, x, y } do items (x, y v %)
+    return commit(function (s) {
+      if (ORDER.indexOf(type) < 0) return { ok: false, error: 'unknown' };
+      if (!(s.inventory[type] > 0)) return { ok: false, error: 'none' };
+      var it = { id: newId(), type: type, x: pct(x), y: pct(y) };
+      s.inventory[type] -= 1;
+      s.items.push(it);
+      return { ok: true, id: it.id };
+    });
+  }
+  function move(id, x, y) {       // len prepíše x, y
+    return commit(function (s) {
+      var i = itemIndex(s, id);
+      if (i < 0) return { ok: false, error: 'missing' };
+      s.items[i].x = pct(x);
+      s.items[i].y = pct(y);
+      return { ok: true };
+    });
+  }
+  function remove(id) {           // vráti 1 ks do inventára a zmaže z items
+    return commit(function (s) {
+      var i = itemIndex(s, id), t;
+      if (i < 0) return { ok: false, error: 'missing' };
+      t = s.items[i].type;
+      if (ORDER.indexOf(t) > -1) s.inventory[t] += 1;
+      s.items.splice(i, 1);
+      return { ok: true };
+    });
+  }
+  /* ---------- /Brick 2 ---------- */
+
   window.TMGAME = {
     PRICE: PRICE, ORDER: ORDER, AWARD: AWARD,
     load: load, get: get, buy: buy, award: award,
+    place: place, move: move, remove: remove,
     mode: function () { return mode; },
     onChange: function (f) { listeners.push(f); }
   };

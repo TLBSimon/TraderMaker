@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-tm-page="ostrov" data-tm-top="over"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Island (Ostrov) | TraderMaker</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box} html,body{background:#070E1A;color:#E8E0C8;font-family:Georgia,serif;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:absolute;top:0;left:0;right:0;z-index:40}
+header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size:13px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;background:rgba(7,14,26,.55);backdrop-filter:blur(10px)} .lang button{background:none;border:0;color:#E8B923;font:600 12px Arial,sans-serif;padding:6px 12px;cursor:pointer} .lang button[aria-pressed=true]{background:#E8B923;color:#070E1A}
+.back{color:#fff;text-decoration:none;font:600 12px Arial,sans-serif;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;background:rgba(7,14,26,.45);backdrop-filter:blur(10px)}
+.live{position:absolute;top:56px;right:18px;z-index:40;display:flex;gap:8px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(7,14,26,.6);border:1px solid rgba(232,185,35,.35);backdrop-filter:blur(10px);font:9px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:rgba(255,255,255,.9)} .live i{width:7px;height:7px;border-radius:50%;background:#E8B923;box-shadow:0 0 10px #E8B923} .live b{color:#E8B923}
+.hero{width:100vw;position:relative;left:50%;transform:translateX(-50%);margin:0;padding:0;line-height:0;overflow:hidden;background:#070E1A;height:min(92vh,880px)}
+.stage{position:absolute;inset:0;overflow:hidden} .stage img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.15s cubic-bezier(.22,1,.36,1), transform-origin 1.15s cubic-bezier(.22,1,.36,1);will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,14,26,.52) 0%,transparent 26%,transparent 60%,rgba(7,14,26,.88) 100%);pointer-events:none;z-index:5}
+.hero-text{position:absolute;top:78px;left:18px;text-align:left;z-index:20;pointer-events:none;line-height:1.25;padding:0 18px;max-width:520px;transition:opacity .5s, transform .5s} .hero.zoomed .hero-text{opacity:0;transform:translateY(-10px)}
+.hero-text .k{font:700 10px Arial,sans-serif;letter-spacing:.28em;color:#E8B923;text-shadow:0 2px 12px rgba(0,0,0,.9)} .hero-text h1{font-size:clamp(48px,7vw,76px);font-weight:400;text-shadow:0 4px 24px rgba(0,0,0,.9);margin-top:8px} .hero-text p{color:#fff;font-style:italic;font-size:15px;margin-top:10px;text-shadow:0 2px 12px rgba(0,0,0,.9);max-width:480px} .hero-text .jp{font-size:22px;letter-spacing:.4em;color:rgba(232,185,35,.9);margin-top:6px}
+.hotspot{position:absolute;z-index:25;transform:translate(-50%,-50%);background:rgba(7,14,26,.82);border:1px solid rgba(232,185,35,.75);backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:9px 14px;font:700 11px Arial,sans-serif;letter-spacing:.06em;cursor:pointer;transition:.35s, opacity .4s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.55)} .hotspot:hover{background:#E8B923;color:#070E1A;transform:translate(-50%,-50%) scale(1.06)} .hotspot small{display:block;font-weight:400;font-size:9px;letter-spacing:.1em;opacity:.8;margin-top:1px} .hotspot .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E8B923;margin-right:6px;vertical-align:middle}
+.h-sud{left:15%;top:74%} .h-stanica{left:66%;top:62%} .h-majak{left:66%;top:30%} .h-zahrada{left:84%;top:84%} .h-pivnica{left:66%;top:74%}
+.hero.zoomed .hotspot{opacity:0;pointer-events:none} .hero.zoomed .hotspot.active{opacity:1;pointer-events:auto;background:#E8B923;color:#070E1A}
+.room{position:absolute;inset:auto 0 0 0;z-index:30;background:linear-gradient(180deg,transparent 0%,rgba(7,14,26,.82) 18%,rgba(7,14,26,.96) 42%);padding:110px 18px 22px;display:none} .room.show{display:block;animation:roomIn .55s ease both} @keyframes roomIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.room-inner{max-width:720px;margin:0 auto;background:#0A1422;border:1px solid rgba(232,185,35,.35);border-radius:16px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.7)} .room-inner .r-label{font:800 10px Arial,sans-serif;letter-spacing:.22em;color:#E8B923} .room-inner h2{font-size:28px;font-weight:400;margin-top:8px;line-height:1.15} .room-inner p{font-size:14px;line-height:1.7;color:#D1D5DB;margin-top:10px} .room-inner p b{color:#E8B923} .room-inner ul{list-style:none;margin-top:14px;display:grid;gap:8px} .room-inner li{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:11px 12px;font-size:13.5px;line-height:1.55;color:#D1D5DB} .room-inner li b{color:#F3F4F6} .room-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap} .room-actions button,.room-actions a{border-radius:999px;padding:11px 16px;font:700 12px Arial,sans-serif;cursor:pointer;text-decoration:none} .btn-back{background:none;border:1px solid rgba(255,255,255,.35);color:#fff} .btn-enter{background:#E8B923;border:1px solid #E8B923;color:#070E1A}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:26;background:rgba(7,14,26,.65);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);padding:7px 12px;border-radius:999px;font:600 10px Arial,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.85);white-space:nowrap} .hero.zoomed .hint{opacity:0;pointer-events:none}
+.truth{max-width:920px;margin:18px auto 0;position:relative;z-index:30;background:#0A1422;border:1px solid rgba(232,185,35,.32);border-radius:14px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.6)} .truth .label{font:800 10px Arial,sans-serif;letter-spacing:.22em;color:#E8B923} .truth h2{font-size:26px;font-weight:400;margin-top:8px;line-height:1.2} .truth h2 span{font-style:italic;color:#E8B923} .truth p{font-size:14px;line-height:1.7;color:#D1D5DB;margin-top:10px} .truth p b{color:#E8B923} .quote{margin-top:16px;border-left:3px solid #E8B923;padding-left:14px;font-style:italic;color:#E8E0C8;font-size:15px;line-height:1.6}
+.spec-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px} .spec-grid div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 10px;text-align:center} .spec-grid b{display:block;font:800 12px Arial,sans-serif;color:#F3F4F6} .spec-grid span{font-size:11px;color:#9CA3AF;display:block;margin-top:3px;line-height:1.4}
+.chips{max-width:920px;margin:22px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center} .chips button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:11px 16px;color:#F3F4F6;cursor:pointer;font:600 12px Arial,sans-serif} .chips button.on{background:#E8B923;color:#070E1A;border-color:#E8B923} .chips button small{display:block;font-weight:400;opacity:.7;margin-top:2px}
+.cards{max-width:920px;margin:0 auto;padding:10px 18px 28px;display:grid;gap:2px} .card{display:flex;gap:14px;align-items:flex-start;padding:18px 16px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer} .card.on{background:rgba(232,185,35,.06)} .card .num{font:700 11px Arial,sans-serif;color:#E8B923;border:1px solid #E8B923;border-radius:999px;padding:5px 9px;white-space:nowrap;margin-top:2px} .card h3{font-size:20px;font-weight:400} .card h3 span{font:700 10px Arial,sans-serif;letter-spacing:.1em;color:#9CA3AF;margin-left:6px} .card p{font-size:13.5px;color:#D1D5DB;margin-top:5px;line-height:1.6} .card p b{color:#E8B923} .card a{margin-left:auto;flex-shrink:0;border:1px solid #E8B923;color:#E8B923;padding:9px 14px;border-radius:999px;text-decoration:none;font:700 11px Arial,sans-serif;white-space:nowrap}
+.howto{max-width:920px;margin:0 auto 22px;padding:0 18px} .howto-inner{background:#0A1422;border:1px solid rgba(232,185,35,.32);border-radius:14px;padding:18px} .howto-inner h3{font-size:18px;font-weight:400} .howto-inner ol{margin:10px 0 0 18px;color:#D1D5DB;font-size:13.5px;line-height:1.7} .howto-inner ol b{color:#E8B923} .howto-inner code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font:600 12px ui-monospace,Menlo,monospace;color:#fff}
+.mantra{max-width:720px;margin:6px auto 0;text-align:center;border-top:1px dashed rgba(232,185,35,.45);border-bottom:1px dashed rgba(232,185,35,.45);padding:20px;font-style:italic;color:#E8B923;font-size:15px;line-height:1.65}
+.foot{max-width:920px;margin:0 auto;padding:20px;text-align:center;color:#6B7280;font:12px Arial,sans-serif;line-height:1.65}
+.pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(10,14,26,.9);border:1px solid rgba(232,185,35,.3);backdrop-filter:blur(14px);white-space:nowrap} .pill a{color:rgba(255,255,255,.6);padding:10px 12px;border-radius:999px;font:600 10px Arial,sans-serif;letter-spacing:.08em;text-decoration:none} .pill a.on{color:#070E1A;background:#E8B923}
+@media(max-width:640px){.spec-grid{grid-template-columns:1fr 1fr}.hero{height:76vh}.h-sud{left:16%;top:76%}.h-stanica{left:66%;top:62%}.h-majak{left:68%;top:32%}.h-zahrada{left:82%;top:86%}.h-pivnica{left:66%;top:74%}.card{flex-direction:column}.card a{margin-left:0}.pill a{padding:10px 8px;font-size:9px}.hero-text{top:72px;left:12px}.room{padding:70px 12px 14px}.room-inner{padding:16px}}
+</style><style id="tm-walk-css">
+/* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
+html{background:#070E1A}
+#tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
+#tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
+#tm-walk .tm-w-t{font:600 clamp(18px,4vw,26px) Georgia,serif;letter-spacing:.32em;padding-left:.32em;color:#E8E0C8}
+#tm-walk .tm-w-bar{width:min(320px,70vw);height:4px;border-radius:4px;overflow:hidden;background:rgba(232,185,35,.18)}
+#tm-walk .tm-w-bar i{display:block;height:100%;background:#E8B923;transform:scaleX(0);transform-origin:left center}
+#tm-walk.on .tm-w-bar i{transform:scaleX(1);transition:transform 1.1s linear}
+#tm-walk.tm-rm{transition:opacity .2s ease}
+#tm-walk.tm-rm .tm-w-bar{display:none}
+#tm-walk.tm-rm.on .tm-w-bar i{transition:none}
+
+.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
+.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
+.tm-lang button{min-width:44px;min-height:44px;background:none;border:0;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
+.tm-lang button[aria-pressed="true"]{background:#E8B923;color:#070E1A}
+.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
+.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
+.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
+
+.tm-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:rgba(10,14,26,.92);border:1px solid rgba(232,185,35,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tm-pill::-webkit-scrollbar{display:none}
+.tm-pill a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.68);text-decoration:none;font:600 10px Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.tm-pill a:hover{color:#fff}
+.tm-pill a.on{background:#E8B923;color:#070E1A}
+
+.tm-walknav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:920px;margin:20px auto 0;padding:0 18px}
+.tm-walknav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.08em}
+.tm-walknav a.primary{background:#E8B923;border-color:#E8B923;color:#070E1A}
+.content .tm-walknav{padding:0;margin-top:20px}
+
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html[data-tm-top="pad"] body{padding-top:62px}
+html:not([data-tm-top="own"]) .live{top:68px!important}
+html[data-tm-top="over"] .hero-text{top:88px!important}
+
+@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
+/* ===== /TM-WALK ===== */
+</style>
+<meta name="description" content="Island: pagoda, garden, lighthouse, station, basement and court. A calm place you come back to with joy. We teach. We don't convince.">
+<meta property="og:title" content="Island (Ostrov) | TraderMaker">
+<meta property="og:description" content="Island: pagoda, garden, lighthouse, station, basement and court. A calm place you come back to with joy. We teach. We don't convince.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tradermaker.app/en/ostrov.html">
+<meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-8b1371962987.jpg">
+</head><body>
+<div class="live"><i></i><span>LIVE • LOCKED</span><b>ISLAND • PAGODA</b></div>
+<section class="hero" id="hero">
+<div class="stage"><img decoding="async" id="ostrovImg" src="../assets/img/tm-8b1371962987.webp" alt="Island - pagoda on the right, sea and small boat on the left"></div>
+<div class="hero-text"><p class="k">ISLAND • PAGODA • FANTASY • DARK, NOT GLOOMY</p><h1>Island (Ostrov)</h1><p>Dark, not gloomy. A bit dark, not sombre. Less lit. Calm. You come back here with joy.</p><div class="jp">島 • 灯台 • 庭園</div></div>
+<button class="hotspot h-sud" data-target="sud"><span class="dot"></span>COURT • OUTSIDE<small>0 • PAVILION • JUDGE = PLAN</small></button>
+<button class="hotspot h-stanica" data-target="stanica"><span class="dot"></span>STATION • 1<small>GROUND FLOOR OF PAGODA • YOU'RE ALREADY ON THE TRAIN</small></button>
+<button class="hotspot h-majak" data-target="majak"><span class="dot"></span>LIGHTHOUSE • UP<small>THAT SHADOW UP THERE IS YOU</small></button>
+<button class="hotspot h-zahrada" data-target="zahrada"><span class="dot"></span>GARDEN<small>GREEN + BARE • ONLY 2 PINK</small></button>
+<button class="hotspot h-pivnica" data-target="pivnica"><span class="dot"></span>BASEMENT • -1<small>UNDER PAGODA • MEMORY</small></button>
+<div class="hint">CLICK ON A FLOOR → SMOOTH TRANSITION INTO THE ROOM</div>
+<div class="room" id="room"><div class="room-inner"><span class="r-label" id="roomLabel">ISLAND • 島</span><h2 id="roomTitle">Island (Ostrov)</h2><p id="roomText"></p><ul id="roomList"></ul><div class="room-actions"><button class="btn-back" id="btnBack">← Zoom out to whole Island</button><a class="btn-enter" id="btnEnter" href="#">Enter the room →</a></div></div></div>
+</section>
+<div class="truth"><span class="label">ISLAND • 島 • CALM • HOME</span><h2>Here you come back with joy. <span>Here is calm.</span></h2><p>Island is not flex. It's not a villa where in the morning you have a coffee in the lighthouse. Island is a pagoda you look at through the gate. It's bigger than you. On the right stands the pagoda. On the left is the sea and a small boat far away. And above shines the only light. And in it your shadow.</p><div class="quote">“This was your mistake. You messed this up. And that's good. Because you have something to bounce off. It happened to everyone. And up in the pagoda shines the only light far and wide. And in it stands your shadow. But today there is no storm here. Today there is calm here.”</div><p style="margin-top:14px"><b>Dark vs. gloomy:</b> Gloomy is storm, rain, darkness pushing you down. Dark is evening, silence, calm sea, moon, stars, dim light. A bit gloomy can be. Mainly let it not be sombre. You come back here with joy, not from fear.</p><div class="spec-grid"><div><b>PAGODA</b><span>3 floors • Roofs up</span></div><div><b>COURT OUTSIDE</b><span>0 • Pavilion • Calm</span></div><div><b>GARDEN</b><span>Whole island • Green + bare</span></div><div><b>SEA</b><span>FOREX • Calm</span></div><div><b>SMALL BOAT</b><span>INDEX • In the distance</span></div></div></div>
+<div data-tm-walknav></div>
+<div class="chips" id="chips"><button data-target="zahrada" class="on">GARDEN<small>Whole island • Green + bare</small></button><button data-target="sud">COURT • OUTSIDE<small>0 • Pavilion</small></button><button data-target="stanica">STATION • 1<small>Ground floor of pagoda</small></button><button data-target="majak">LIGHTHOUSE • UP<small>That shadow up there is you</small></button><button data-target="pivnica">BASEMENT • -1<small>Under pagoda</small></button></div>
+<div class="cards">
+<div class="card on" data-card="zahrada"><span class="num">ISLAND • 庭園</span><div><h3>Garden <span>WHOLE ISLAND AROUND PAGODA</span></h3><p><b>When you've already planted.</b> Green pines, bare trees without leaves, only two pink trees — one on the left, one on the right of the lighthouse. Each tree one style. Let it grow.</p></div><a data-walk href="zahrada.html">Enter →</a></div>
+<div class="card" data-card="sud"><span class="num">OUTSIDE • 0</span><div><h3>Court <span>OUTSIDE • PAVILION IN GARDEN</span></h3><p><b>When you're already judging yourself while a trade runs.</b> Court is not in the pagoda. It's outside, in the pavilion, in calm. Judge is your plan.</p></div><a data-walk href="sud.html">Enter →</a></div>
+<div class="card" data-card="stanica"><span class="num">PAGODA • 1</span><div><h3>Station <span>GROUND FLOOR OF PAGODA</span></h3><p><b>When you're already on the train.</b> On the ground floor of the pagoda. The train goes. Don't jump off a moving train.</p></div><a data-walk href="stanica.html">Enter →</a></div>
+<div class="card" data-card="majak"><span class="num">PAGODA • UP</span><div><h3>Lighthouse <span>AT THE TOP OF THE PAGODA • ONLY LIGHT</span></h3><p><b>When you're already calm and looking from above.</b> That shadow up there is you. You're not a poor thing. You're the one who shines.</p></div><a data-walk href="majak.html">Enter →</a></div>
+<div class="card" data-card="pivnica"><span class="num">PAGODA • -1</span><div><h3>Basement <span>UNDER PAGODA</span></h3><p><b>When you're already down.</b> Under the pagoda, in the ground. It happened to everyone. This trade is not the old one.</p></div><a data-walk href="pivnica.html">Enter →</a></div>
+</div>
+<div class="howto"><div class="howto-inner"><h3>How it works — so it works for you</h3><ol><li><b>Put all 6 files into ONE folder.</b> <code>ostrov.html</code>, <code>sud.html</code>, <code>stanica.html</code>, <code>majak.html</code>, <code>zahrada.html</code>, <code>pivnica.html</code> — all next to each other, no subfolders.</li><li><b>Open:</b> open <code>ostrov.html</code>. That's the main document. From it you go everywhere.</li><li><b>Zoom:</b> <code>Whole Island → click on Lighthouse → camera smoothly zooms into the lamp up there → you're in the Lighthouse → back → zoom out to whole Island</code>. That's what the code in ostrov.html does — the photo is one layer that zooms (scale) to that floor, and then the room opens.</li><li><b>Deployment:</b> on <code>Vercel</code> / <code>Netlify</code> / <code>GitHub Pages</code> upload the whole folder as is. Don't rename files. Links <code>href="majak.html"</code> work only when all files are next to each other.</li><li><b>No server needed.</b> Everything is in one .html — photo is already inside, no need to download anything else.</li></ol></div></div>
+<div class="mantra">“Only Island. Pagoda on the right. Sea and small boat on the left.<br>Dark, not gloomy. A bit dark, not sombre. Less lit.<br>You come back here with joy.”</div>
+<div class="foot">TraderMaker • Island • Pagoda • Fantasy — infinity, without limit<br>Information only, not a recommendation. You decide. Sea is FOREX. Small boat far away is INDEX.</div>
+<script>
+const ROOMS = {
+  sud: {label:"COURT • OUTSIDE • 0 • PAVILION", title:"Court — outside, in the pavilion", text:"When you're already judging yourself while a trade runs. Court is not in the pagoda. It's outside, in the pavilion, in calm. The judge is your plan. Not your excuse.", list:["<b>Judge = plan.</b> Not feeling, not excuse, not panic.","<b>Verdict is in advance.</b> Stop, exit, risk — you wrote that before entry.","<b>Don't condemn yourself.</b> Just sit it out. And return to calm."], link:"sud.html", zoom:{x:"15%", y:"72%", s:2.7}},
+  stanica: {label:"STATION • PAGODA • 1 • GROUND FLOOR", title:"Station — ground floor of pagoda", text:"When you're already on the train. On the ground floor of the pagoda. The train goes. Don't jump off a moving train. You messed this up — and you'll finish it too. In calm.", list:["<b>You're already on the train.</b> Entry was a decision. Now finish it.","<b>Don't jump off.</b> Every intervention into a moving train is a new trade without a plan.","<b>Wait for the station.</b> Exit is the station, not panic."], link:"stanica.html", zoom:{x:"66%", y:"62%", s:2.8}},
+  majak: {label:"LIGHTHOUSE • PAGODA • UP • ONLY LIGHT", title:"Lighthouse — up, that shadow is you", text:"When you're already calm and looking from above. At the top of the pagoda shines the only light far and wide. And in it stands a shadow. That shadow is you.", list:["<b>That shadow up there is you.</b> You're not a poor thing. You're the one who shines.","<b>The only light far and wide.</b> Not because you're the best. Because you stayed.","<b>Look from above.</b> From the lighthouse a trade looks different than from the basement."], link:"majak.html", zoom:{x:"66%", y:"30%", s:3.1}},
+  zahrada: {label:"GARDEN • WHOLE ISLAND • 庭園", title:"Garden — whole Island", text:"When you've already planted. Garden is everything around the pagoda — green, bare, only two pink trees. Let it grow.", list:["<b>You planted.</b> Now let it grow. Don't dig it up every 5 minutes.","<b>Calm is work.</b> Not clicking is also a decision. And it's a win.","<b>Whole Island is Garden.</b> Green + bare, only 2 pink. Pagoda stands in it."], link:"zahrada.html", zoom:{x:"84%", y:"82%", s:2.4}},
+  pivnica: {label:"BASEMENT • PAGODA • -1 • UNDER PAGODA", title:"Basement — under the pagoda", text:"When you're already down. Under the pagoda, in the ground. Boxes with old losses. It happened to everyone. This trade is not the old one.", list:["<b>It happened to everyone.</b> Everyone once clicked here and then watched it fall.","<b>This trade is not the old one.</b> Don't drag an old loss into a new trade.","<b>Go up.</b> From the basement you go up. Into calm. Into the lighthouse."], link:"pivnica.html", zoom:{x:"66%", y:"74%", s:2.9}}
+};
+const hero=document.getElementById('hero'), img=document.getElementById('ostrovImg'), room=document.getElementById('room');
+function select(t){ document.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',b.dataset.target===t)); document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.dataset.card===t)); }
+function openRoom(t){ const r=ROOMS[t]; if(!r) return; select(t); hero.classList.add('zoomed'); document.querySelectorAll('.hotspot').forEach(h=>h.classList.toggle('active', h.dataset.target===t)); img.style.transformOrigin = r.zoom.x + ' ' + r.zoom.y; img.style.transform = 'scale(' + r.zoom.s + ')'; setTimeout(()=>{ document.getElementById('roomLabel').textContent=r.label; document.getElementById('roomTitle').innerHTML=r.title; document.getElementById('roomText').innerHTML=r.text; document.getElementById('roomList').innerHTML=r.list.map(x=>'<li>'+x+'</li>').join(''); document.getElementById('btnEnter').href=r.link; room.classList.add('show'); }, 750); }
+function closeRoom(){ room.classList.remove('show'); hero.classList.remove('zoomed'); document.querySelectorAll('.hotspot').forEach(h=>h.classList.remove('active')); img.style.transformOrigin='50% 50%'; img.style.transform='scale(1)'; setTimeout(()=>{ hero.scrollIntoView({behavior:'smooth', block:'start'}); }, 250); }
+document.querySelectorAll('.hotspot').forEach(h=>h.addEventListener('click',()=>openRoom(h.dataset.target)));
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>openRoom(b.dataset.target)));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',e=>{ if(e.target.tagName==='A') return; openRoom(c.dataset.card); }));
+document.getElementById('btnBack').addEventListener('click', closeRoom);
+</script><script id="tm-walk-js">
+/* ===== TM-WALK: spoločný prechod + navigácia + SK/EN (ten istý kód v každom súbore) ===== */
+(function () {
+  'use strict';
+  if (window.TM && window.TM.ready) return;
+
+  /* ---------- NASTAVENIA (tu meň) ---------- */
+  var LANG_KEY = 'tm-lang';
+  var WALK_MS = 1100;                       // trvanie prechodu v ms
+  var PILL = [                              // spodný pill: [súbor bez .html, názov]
+    ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
+    ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
+    ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
+  ];
+  var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
+    brana: { back: 'index', next: 'specialna_ponuka' },
+    specialna_ponuka: { back: 'index', next: 'pocasie' },
+    ostrov: { back: 'index', next: 'zahrada' },
+    zahrada: { back: 'pivnica', next: 'sud' },
+    sud: { back: 'zahrada', next: 'stanica' },
+    stanica: { back: 'sud', next: 'majak' },
+    majak: { back: 'stanica', next: 'pivnica' },
+    pivnica: { back: 'majak', next: 'zahrada' },
+    pocasie: { back: 'specialna_ponuka', next: 'trhovisko' },
+    trhovisko: { back: 'pocasie', next: 'lupez' },
+    lupez: { back: 'trhovisko', next: 'vestica' },
+    vestica: { back: 'lupez', next: 'ostrov' }
+  };
+  /* ---------- /NASTAVENIA ---------- */
+
+  var root = document.documentElement;
+  var ISL = {};
+  function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
+    var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
+    return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
+  }
+  var PAGE = root.getAttribute('data-tm-page') || '';
+  var TOP = root.getAttribute('data-tm-top') || 'over';   // over | pad | own
+  var busy = false, ov = null;
+
+  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  /* ---------- jazyk ---------- */
+  function getLang() { try { return localStorage.getItem(LANG_KEY) === 'sk' ? 'sk' : 'en'; } catch (e) { return 'en'; } }
+  function applyLang(l) {
+    root.lang = l;
+    document.querySelectorAll('[data-sk]').forEach(function (el) {
+      var v = el.getAttribute('data-' + l);
+      if (v !== null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-tmlang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-tmlang') === l ? 'true' : 'false');
+    });
+  }
+  function setLang(l) {
+    l = l === 'sk' ? 'sk' : 'en';
+    try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+    applyLang(l);
+    document.dispatchEvent(new CustomEvent('tm-lang', { detail: l }));
+  }
+
+  /* ---------- je odkaz na inú stránku TraderMaker? ---------- */
+  function internal(a) {
+    if (!a || !a.getAttribute) return false;
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
+    if (a.hasAttribute('download') || a.target === '_blank') return false;
+    if (a.protocol !== location.protocol || a.host !== location.host) return false;
+    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
+    if (!/(\.html?|\/)$/.test(a.pathname)) return false;
+    if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
+    return true;
+  }
+  function mark(scope) {
+    (scope || document).querySelectorAll('a[href]:not([data-walk])').forEach(function (a) {
+      if (internal(a)) a.setAttribute('data-walk', '');
+    });
+  }
+
+  /* ---------- prechod PRECHÁDZKA… ---------- */
+  function makeOverlay() {
+    ov = document.createElement('div');
+    ov.id = 'tm-walk';
+    ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<div class="tm-w-t">WALK…</div><div class="tm-w-bar"><i></i></div>';
+    document.body.appendChild(ov);
+  }
+  function walk(url) {
+    if (busy) return;
+    busy = true;
+    var r = reduced();
+    ov.classList.toggle('tm-rm', r);
+    void ov.offsetWidth;                    // zafixuje počiatočný stav lišty (0 %)
+    ov.classList.add('on');
+    setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !(a.hasAttribute('data-walk') || internal(a)) || !internal(a)) return;
+    e.preventDefault();
+    if (a.pathname === location.pathname && a.search === location.search) { window.scrollTo(0, 0); return; }
+    walk(a.href);
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
+  });
+
+  /* ---------- navigácia ---------- */
+  function buildTop() {
+    if (TOP === 'own' || document.querySelector('.tm-top')) return;
+    var h = document.createElement('header');
+    h.className = 'tm-top';
+    var toIndex = PAGE !== 'index';
+    h.innerHTML =
+      '<div class="tm-left"><div class="tm-lang" role="group" aria-label="Jazyk / Language">' +
+      '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
+      '<span class="tm-brand">TRADERMAKER</span></div>' +
+      (toIndex
+        ? '<a class="tm-home" href="' + U('index') + '" data-walk data-sk="HOME" data-en="HOME">HOME</a>'
+        : '<a class="tm-home" href="' + U('ostrov') + '" data-walk>OSTROV</a>');
+    document.body.insertBefore(h, document.body.firstChild);
+    h.querySelectorAll('[data-tmlang]').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
+    });
+  }
+  function buildPill() {
+    if (document.querySelector('.tm-pill')) return;
+    var n = document.createElement('nav');
+    n.className = 'tm-pill';
+    n.setAttribute('aria-label', 'TraderMaker');
+    n.innerHTML = PILL.map(function (p) {
+      return '<a href="' + U(p[0]) + '" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
+    }).join('');
+    document.body.appendChild(n);
+    var on = n.querySelector('a.on');
+    if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
+  }
+  function buildWalkNav() {
+    var f = FLOW[PAGE], slot = document.querySelector('[data-tm-walknav]');
+    if (!f || !slot) return;
+    slot.className = 'tm-walknav';
+    slot.innerHTML =
+      '<a href="' + U(f.back) + '" data-walk data-sk="BACK" data-en="BACK">BACK</a>' +
+      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="CONTINUE THE WALK" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
+  }
+
+  /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */
+  function arrive() {
+    if (!document.body.animate) return;
+    if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
+    var hero = document.querySelector('[data-tm-hero]') || document.querySelector('.stage') ||
+      document.querySelector('.hero > img') || document.querySelector('.hero') ||
+      document.querySelector('main section') || document.querySelector('.gate') || document.querySelector('.card');
+    if (hero) hero.animate([{ scale: 1.08 }, { scale: 1 }], { duration: 2400, easing: 'cubic-bezier(.22,1,.36,1)' });
+    var sel = '[data-tm-fade],.hero-text>*,.hero h1,.hero .en,.hero .line,.hero .slip,.hero .what,.content,.truth,.gate,.card,.tm-walknav';
+    var list = [].slice.call(document.querySelectorAll(sel)).filter(function (el, i, all) {
+      var r = el.getBoundingClientRect();
+      if (r.top > innerHeight * 1.2) return false;
+      return !all.some(function (o) { return o !== el && o.contains(el); });
+    }).slice(0, 10);
+    list.forEach(function (el, i) {
+      el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 600, delay: i * 80, easing: 'ease-out', fill: 'backwards' });
+    });
+  }
+
+  /* ---------- štart ---------- */
+  makeOverlay();
+  buildTop();
+  buildPill();
+  buildWalkNav();
+  applyLang(getLang());
+  mark();
+  var t = 0;
+  if (window.MutationObserver) {
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(mark, 150); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  requestAnimationFrame(arrive);
+
+  window.TM = { ready: true, walk: walk, lang: getLang, setLang: setLang };
+})();
+/* ===== /TM-WALK ===== */
+</script>
+</body></html>

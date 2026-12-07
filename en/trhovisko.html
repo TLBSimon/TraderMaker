@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tm-top="own">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,11 +27,6 @@ a{color:inherit}
   padding:12px clamp(14px,4vw,32px);color:var(--cream);
   background:linear-gradient(#3B2814,#2B1D0E);border-bottom:4px solid #1F1409}
 .brand{font-family:var(--serif);font-size:18px;letter-spacing:.06em;text-decoration:none;color:var(--cream)}
-.lang{display:flex;align-items:center;gap:4px;font-size:15px}
-.lang button{background:none;border:0;border-bottom:2px solid transparent;color:rgba(244,232,206,.7);
-  padding:6px 8px;cursor:pointer;min-height:40px;min-width:40px}
-.lang button[aria-pressed="true"]{color:var(--cream);border-bottom-color:var(--gold)}
-.lang span{color:rgba(244,232,206,.4)}
 
 /* ---------- hero ---------- */
 .hero{--scene:clamp(400px,46vw,560px);position:relative;overflow:hidden;padding-bottom:var(--scene);
@@ -154,14 +149,29 @@ footer a{display:inline-block;margin-top:16px;color:var(--gold);padding:8px 4px}
 
 @media (max-width:520px){.when{margin-left:0;width:100%}}
 </style>
+<style id="tm-top-css">
+/* ===== TM-TOP: jednotný horný bar SK/EN (rovnaký vo všetkých súboroch) ===== */
+.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
+.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
+.tm-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;text-decoration:none}
+.tm-lang a[aria-current="true"]{background:#E8B923;color:#070E1A}
+.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
+.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
+.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
+@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
+/* ===== /TM-TOP ===== */
+</style>
+<style id="tm-top-offset">
+/* odsadenie pre pevný bar (zachováva pôvodné rozloženie stránky) */
+body{padding-top:62px}
+</style>
 </head>
 <body>
+<header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Language"><a href="/trhovisko.html" hreflang="sk" lang="sk">SK</a><a href="/en/trhovisko.html" hreflang="en" lang="en" aria-current="true">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/en/">HOME</a></header>
 
 <div class="beam">
   <a class="brand" href="/">TraderMaker</a>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="sk" aria-pressed="false">SK</button><span aria-hidden="true">|</span><button type="button" data-lang="en" aria-pressed="true">EN</button>
-  </div>
 </div>
 
 <header class="hero">
@@ -405,14 +415,10 @@ footer a{display:inline-block;margin-top:16px;color:var(--gold);padding:8px 4px}
     document.documentElement.lang=L;
     document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=T[L][e.getAttribute('data-i18n')]});
     document.querySelectorAll('[data-i18n-ph]').forEach(function(e){e.placeholder=T[L][e.getAttribute('data-i18n-ph')]});
-    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===L)});
     document.getElementById('note').textContent='';
     render();
   }
 
-  document.querySelectorAll('[data-lang]').forEach(function(b){
-    b.addEventListener('click',function(){L=b.getAttribute('data-lang');applyLang()});
-  });
   document.getElementById('ctypes').addEventListener('click',function(e){
     var b=e.target.closest('[data-ctype]'); if(!b)return; ctype=b.getAttribute('data-ctype');
     this.querySelectorAll('[data-ctype]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});

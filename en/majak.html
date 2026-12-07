@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lighthouse (Maják) | Island | TraderMaker</title>
+<title>Lighthouse | Island | TraderMaker</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:#070E1A;color:#E8E0C8;font-family:Georgia,serif;overflow-x:hidden}
@@ -60,7 +60,7 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 @media(prefers-reduced-motion:reduce){.mjkscene.ready{transition:none}#mjkFlick.trembles,.mjk-wr,.mjk-wc{animation:none}}
 </style>
 <style id="tm-walk-css">
-/* ===== TM-WALK: shared transition + navigation (same in all files) ===== */
+/* ===== TM-WALK: shared transition + navigation ===== */
 html{background:#070E1A}
 #tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
 #tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
@@ -99,16 +99,19 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
 @media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
+.tm-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;text-decoration:none}
+.tm-lang a[aria-current="true"]{background:#E8B923;color:#070E1A}
 /* ===== /TM-WALK ===== */
 </style>
-<meta name="description" content="Lighthouse at the top of the pagoda: a view from above of your own trade. The only light far and wide, and in it your shadow. Information only, not a recommendation.">
-<meta property="og:title" content="Lighthouse (Maják) | Island | TraderMaker">
-<meta property="og:description" content="Lighthouse at the top of the pagoda: a view from above of your own trade. The only light far and wide, and in it your shadow. Information only, not a recommendation.">
+<meta name="description" content="Lighthouse at the top of the pagoda: a view from above on your own trade. The only light far and wide, and in it your shadow. Information only, not a recommendation.">
+<meta property="og:title" content="Lighthouse | Island | TraderMaker">
+<meta property="og:description" content="Lighthouse at the top of the pagoda: a view from above on your own trade. The only light far and wide, and in it your shadow. Information only, not a recommendation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.tradermaker.app/en/majak.html">
 <meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-35f81b065510.jpg">
 </head>
 <body>
+<header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Language"><a href="/majak.html" hreflang="sk" lang="sk">SK</a><a href="/en/majak.html" hreflang="en" lang="en" aria-current="true">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/en/">HOME</a></header>
 <header><div class="live"><i></i><span>LIVE • LOCKED</span><b>ISLAND • LIGHTHOUSE</b></div></header>
 <section class="hero"><svg class="mjkscene" id="mjkScene" data-tm-hero viewBox="0 0 1920 1280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lighthouse - light, sea and shadow">
 <defs>
@@ -128,23 +131,23 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <circle id="mjkDim" cx="966" cy="540" r="95" fill="url(#mjkD)" opacity="0"/>
 <g id="mjkFlick"><g id="mjkGlow" style="mix-blend-mode:screen" opacity="0"><circle cx="0" cy="0" r="300" fill="url(#mjkG)"/></g></g>
 <g id="mjkShadow" opacity=".42" filter="url(#mjkBlur)"><g fill="#02050c"><circle cx="0" cy="-444" r="36"/><path d="M-60 -406 Q0 -420 60 -406 L82 -130 L94 0 L-94 0 L-82 -130 Z"/></g></g>
-</svg><div class="hero-text"><p class="k">LIGHTHOUSE • PAGODA • UP • ONLY LIGHT</p><h1>Lighthouse (Maják)</h1><p>When you're already calm and looking from above. At the top of the pagoda shines the only light far and wide. And in it stands a shadow. That shadow is you.</p></div></section>
-<div class="content"><span class="label">LIGHTHOUSE • AT THE TOP OF PAGODA • 島</span><h2>Lighthouse — up, that shadow is you</h2><p>When you're already calm and looking from above. At the top of the pagoda shines the only light far and wide. And in it stands a shadow. That shadow is you.</p><p class="mjk-say" id="mjkSay"></p>
-<div class="quote">“You're not a poor thing. You're the one who shines. The only light far and wide.”</div><div class="rules"><div><b>That shadow up there is you.</b><span>You're not a poor thing. You're the one who shines.</span></div><div><b>The only light far and wide.</b><span>Not because you're the best. Because you stayed.</span></div><div><b>Look from above.</b><span>From the lighthouse a trade looks different than from the basement.</span></div></div><div class="gwrite"><button type="button" class="gbtn" id="mjkAdd" data-sk="Napísal som pravdu, aj keď to bola strata" data-en="I wrote the truth, even when it was a loss">I wrote the truth, even when it was a loss</button><p class="gnote" data-sk="Nie je to streak. Je to pravda. Keď nenapíšeš, nič sa nestane. Svetlo len čaká." data-en="It is not a streak. It is the truth. When you do not write, nothing happens. The light just waits.">It is not a streak. It is the truth. When you do not write, nothing happens. The light just waits.</p><p class="sr" id="mjkLive" aria-live="polite"></p></div>
-<div data-tm-walknav></div></div>
-<div class="mantra">“Dark, not gloomy. A bit dark, not sombre. Less lit. You come back here with joy.”</div>
-<div class="foot">TraderMaker • Island • Lighthouse — infinity, without limit<br>Information only, not a recommendation. You decide.</div>
+</svg><div class="hero-text"><p class="k">LIGHTHOUSE • PAGODA • TOP • THE ONLY LIGHT</p><h1>LIGHTHOUSE</h1><p>When you are already at peace and looking from above. At the top of the pagoda the only light shines far and wide. And in it stands a shadow. That shadow is you.</p></div></section>
+<div class="content"><span class="label">LIGHTHOUSE • AT THE TOP OF THE PAGODA • 島</span><h2>Lighthouse — up there, that shadow is you</h2><p>When you are already at peace and looking from above. At the top of the pagoda the only light shines far and wide. And in it stands a shadow. That shadow is you.</p><p class="mjk-say" id="mjkSay"></p>
+<div class="quote">“You are not a poor soul. You are the one who shines. The only light far and wide.”</div><div class="rules"><div><b>That shadow up there is you.</b><span>You are not a poor soul. You are the one who shines.</span></div><div><b>The only light far and wide.</b><span>Not because you are the best. Because you stayed.</span></div><div><b>Look from above.</b><span>From the lighthouse a trade looks different than from the cellar.</span></div></div><div class="gwrite"><button type="button" class="gbtn" id="mjkAdd">I wrote the truth, even when it was a loss</button><p class="gnote">It is not a streak. It is the truth. When you do not write, nothing happens. The light just waits.</p><p class="sr" id="mjkLive" aria-live="polite"></p></div>
+<div class="tm-walknav" data-tm-walknav><a href="/en/stanica.html" data-walk>BACK</a><a class="primary" href="/en/pivnica.html" data-walk>CONTINUE THE WALK</a></div></div>
+<div class="mantra">“Dark, not grim. A little dark, not gloomy. Less brightly lit.<br>You come back here gladly.”</div>
+<div class="foot">TraderMaker • Island • Lighthouse — infinity, without limits<br>Information only, not a recommendation. You decide.</div>
 <script>
 /* ============================================================
-   LIVING LIGHTHOUSE: the whole scene changes with the number of truthful diary entries.
-   The light is a little more certain, not brighter like a disco, but calmer.
-   The same key and the same count as Garden, Court and Station (localStorage tm-ostrov-zahrada).
+   LIVING LIGHTHOUSE: the whole scene changes with the number of truthful journal entries.
+   The light gets a little steadier, not brighter like a disco, but calmer.
+   Same key and same count as Garden, Court and Station (localStorage tm-ostrov-zahrada).
    No streak, no punishment, no pressure. If you do not write, nothing happens, the light just waits.
-   Change thresholds and values HERE (function target):
+   Change the thresholds and values HERE (function target):
    ============================================================ */
 (function(){
   var SHARED_KEY = 'tm-ostrov-zahrada';      // {v:1, leaves:N, log:[write times]}
-  var LAMP = [966, 540], SHADOW = [1262, 1180];   // lamp position and character's feet position (scene coordinates)
+  var LAMP = [966, 540], SHADOW = [1262, 1180];   // position of the lamp and the feet of the figure (scene coordinates)
   var scene = document.getElementById('mjkScene'), flick = document.getElementById('mjkFlick'),
       glow = document.getElementById('mjkGlow'), dim = document.getElementById('mjkDim'), moon = document.getElementById('mjkMoon'),
       shadow = document.getElementById('mjkShadow'), seaDark = document.getElementById('mjkSeaDark'),
@@ -152,18 +155,13 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       say = document.getElementById('mjkSay'), btn = document.getElementById('mjkAdd'), live = document.getElementById('mjkLive');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var T = {
-    sk: {s0:'Maják čaká. Zatiaľ si si nenapísal pravdu. To je v poriadku. Nemusíš sa ponáhľať.',
-         s1:'Prvé svetlo. Už vieš, že pravda nie je trest, ale pokoj.',
-         s2:'Už sa vieš zastaviť a pozrieť sa zhora. Nemusíš riešiť každú vlnu.',
-         s3:'Toto je tvoj nadhľad. Nie preto, že si vyhral, ale preto, že si si povedal pravdu.',
-         changed:'Maják sa zmenil.'},
     en: {s0:'The lighthouse waits. You have not written a truth yet. That is fine. You do not have to hurry.',
          s1:'First light. You already know that truth is not punishment, it is peace.',
          s2:'You can stop and look from above now. You do not have to deal with every wave.',
          s3:'This is your overview. Not because you won, but because you told yourself the truth.',
          changed:'The lighthouse changed.'}
   };
-  function L(){ return document.documentElement.lang === 'en' ? 'en' : 'sk'; }
+  function L(){ return 'en'; }
   function read(){
     try {
       var d = JSON.parse(localStorage.getItem(SHARED_KEY));
@@ -194,7 +192,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     scene.style.filter = 'brightness(' + p.bright.toFixed(3) + ')';
     cur = p;
   }
-  function animateTo(t){                       // gentle 0.8 s fade, no jump
+  function animateTo(t){                       // gentle 0.8 s fade, not a jump
     cancelAnimationFrame(raf);
     if(reduce || !cur){ apply(t); return; }
     var from = cur, t0 = null;
@@ -210,7 +208,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   function draw(n, instant){
     var t = target(n);
     if(instant) apply(t); else animateTo(t);
-    flick.setAttribute('class', n === 0 && !reduce ? 'trembles' : '');     // trembling only at 0 truths
+    flick.setAttribute('class', n === 0 && !reduce ? 'trembles' : '');     // flicker only at 0 truths
     say.textContent = T[L()][stateOf(n)];
   }
   var d = read();
@@ -224,79 +222,29 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     draw(d.leaves, false);
     live.textContent = T[L()].changed;
   });
-  document.addEventListener('tm-lang', function(){ say.textContent = T[L()][stateOf(read().leaves)]; });
   window.addEventListener('storage', function(e){ if(e.key === SHARED_KEY){ d = read(); draw(d.leaves, false); } });
 })();
 </script>
+<nav class="tm-pill" aria-label="TraderMaker"><a href="/en/ostrov.html" data-walk>ISLAND</a><a href="/en/sud.html" data-walk>COURT</a><a href="/en/zahrada.html" data-walk>GARDEN</a><a href="/en/stanica.html" data-walk>STATION</a><a href="/en/majak.html" data-walk class="on" aria-current="page">LIGHTHOUSE</a><a href="/en/pivnica.html" data-walk>CELLAR</a><a href="/en/pocasie.html" data-walk>WEATHER</a><a href="/en/trhovisko.html" data-walk>MARKET</a><a href="/en/lupez.html" data-walk>HEIST</a><a href="/en/vestica.html" data-walk>WITCH</a></nav>
 <script id="tm-walk-js">
-/* ===== TM-WALK: shared transition + navigation + SK/EN (same code in every file) ===== */
+/* ===== TM-WALK (EN): shared transition. The language switch is plain links in the header, no JS toggle. ===== */
 (function () {
   'use strict';
   if (window.TM && window.TM.ready) return;
 
-  /* ---------- SETTINGS (change here) ---------- */
-  var LANG_KEY = 'tm-lang';
   var WALK_MS = 1100;                       // transition duration in ms
-  var PILL = [                              // bottom pill: [file without .html, name]
-    ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
-    ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
-    ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
-  ];
-  var FLOW = {                              // BACK / CONTINUE THE WALK for every page
-    brana: { back: 'index', next: 'specialna_ponuka' },
-    specialna_ponuka: { back: 'index', next: 'pocasie' },
-    ostrov: { back: 'index', next: 'zahrada' },
-    zahrada: { back: 'pivnica', next: 'sud' },
-    sud: { back: 'zahrada', next: 'stanica' },
-    stanica: { back: 'sud', next: 'majak' },
-    majak: { back: 'stanica', next: 'pivnica' },
-    pivnica: { back: 'majak', next: 'zahrada' },
-    pocasie: { back: 'specialna_ponuka', next: 'trhovisko' },
-    trhovisko: { back: 'pocasie', next: 'lupez' },
-    lupez: { back: 'trhovisko', next: 'vestica' },
-    vestica: { back: 'lupez', next: 'ostrov' }
-  };
-  /* ---------- /SETTINGS ---------- */
-
-  var root = document.documentElement;
-  var ISL = {};
-  function U(n) {   /* correct relative path between root and ostrov/ */
-    var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
-    return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
-  }
-  var PAGE = root.getAttribute('data-tm-page') || '';
-  var TOP = root.getAttribute('data-tm-top') || 'over';   // over | pad | own
   var busy = false, ov = null;
 
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
-  /* ---------- language ---------- */
-  function getLang() { try { return localStorage.getItem(LANG_KEY) === 'sk' ? 'sk' : 'en'; } catch (e) { return 'en'; } }
-  function applyLang(l) {
-    root.lang = l;
-    document.querySelectorAll('[data-sk]').forEach(function (el) {
-      var v = el.getAttribute('data-' + l);
-      if (v !== null) el.textContent = v;
-    });
-    document.querySelectorAll('[data-tmlang]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-tmlang') === l ? 'true' : 'false');
-    });
-  }
-  function setLang(l) {
-    l = l === 'sk' ? 'sk' : 'en';
-    try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
-    applyLang(l);
-    document.dispatchEvent(new CustomEvent('tm-lang', { detail: l }));
-  }
-
-  /* ---------- is it a link to another TraderMaker page? ---------- */
+  /* ---------- is the link a page of the English version of TraderMaker? ---------- */
   function internal(a) {
     if (!a || !a.getAttribute) return false;
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // leave the English version of the site without transition
+    if (!/^\/en\//.test(a.pathname)) return false;                  // only English pages get the transition
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;
@@ -307,12 +255,12 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     });
   }
 
-  /* ---------- WALK… transition ---------- */
+  /* ---------- WALKING... transition ---------- */
   function makeOverlay() {
     ov = document.createElement('div');
     ov.id = 'tm-walk';
     ov.setAttribute('aria-hidden', 'true');
-    ov.innerHTML = '<div class="tm-w-t">WALK…</div><div class="tm-w-bar"><i></i></div>';
+    ov.innerHTML = '<div class="tm-w-t">WALKING…</div><div class="tm-w-bar"><i></i></div>';
     document.body.appendChild(ov);
   }
   function walk(url) {
@@ -320,7 +268,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     busy = true;
     var r = reduced();
     ov.classList.toggle('tm-rm', r);
-    void ov.offsetWidth;                    // locks the bar's initial state (0%)
+    void ov.offsetWidth;                    // fixes the initial state of the bar (0 %)
     ov.classList.add('on');
     setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
   }
@@ -336,46 +284,14 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
   });
 
-  /* ---------- navigation ---------- */
-  function buildTop() {
-    if (TOP === 'own' || document.querySelector('.tm-top')) return;
-    var h = document.createElement('header');
-    h.className = 'tm-top';
-    var toIndex = PAGE !== 'index';
-    h.innerHTML =
-      '<div class="tm-left"><div class="tm-lang" role="group" aria-label="Jazyk / Language">' +
-      '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
-      '<span class="tm-brand">TRADERMAKER</span></div>' +
-      (toIndex
-        ? '<a class="tm-home" href="' + U('index') + '" data-walk data-sk="DOMOV" data-en="HOME">HOME</a>'
-        : '<a class="tm-home" href="' + U('ostrov') + '" data-walk>ISLAND</a>');
-    document.body.insertBefore(h, document.body.firstChild);
-    h.querySelectorAll('[data-tmlang]').forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
-    });
-  }
-  function buildPill() {
-    if (document.querySelector('.tm-pill')) return;
-    var n = document.createElement('nav');
-    n.className = 'tm-pill';
-    n.setAttribute('aria-label', 'TraderMaker');
-    n.innerHTML = PILL.map(function (p) {
-      return '<a href="' + U(p[0]) + '" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
-    }).join('');
-    document.body.appendChild(n);
-    var on = n.querySelector('a.on');
+  /* ---------- keep the active pill item centered ---------- */
+  function centerPill() {
+    var n = document.querySelector('.tm-pill');
+    var on = n && n.querySelector('a.on');
     if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
   }
-  function buildWalkNav() {
-    var f = FLOW[PAGE], slot = document.querySelector('[data-tm-walknav]');
-    if (!f || !slot) return;
-    slot.className = 'tm-walknav';
-    slot.innerHTML =
-      '<a href="' + U(f.back) + '" data-walk data-sk="SPÄŤ" data-en="BACK">BACK</a>' +
-      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
-  }
 
-  /* ---------- arrival on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */
+  /* ---------- arriving on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */
   function arrive() {
     if (!document.body.animate) return;
     if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
@@ -397,10 +313,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
   /* ---------- start ---------- */
   makeOverlay();
-  buildTop();
-  buildPill();
-  buildWalkNav();
-  applyLang(getLang());
+  centerPill();
   mark();
   var t = 0;
   if (window.MutationObserver) {
@@ -409,7 +322,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   }
   requestAnimationFrame(arrive);
 
-  window.TM = { ready: true, walk: walk, lang: getLang, setLang: setLang };
+  window.TM = { ready: true, walk: walk };
 })();
 /* ===== /TM-WALK ===== */
 </script>

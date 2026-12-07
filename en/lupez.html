@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tm-page="lupez" data-tm-top="pad">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Organized Robbery - Catalogue | TraderMaker</title>
+<title>The Organized Heist - Catalog | TraderMaker</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{--vy:-16px}
@@ -29,7 +29,7 @@ header b{color:#E8B923;letter-spacing:2px}
 .side button{display:flex;align-items:center;gap:7px;background:none;color:rgba(255,255,255,.35);font-size:10px;letter-spacing:.12em}
 .side button i{width:7px;height:7px;border-radius:50%;background:currentColor;transition:.35s}
 .side button.on{color:#E8B923}.side button.on i{box-shadow:0 0 10px #E8B923;transform:scale(1.4)}
-.pill{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(16,22,42,.82);border:1px solid rgba(232,185,35,.3);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.6);view-transition-name:pill;white-space:nowrap}
+.pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(16,22,42,.82);border:1px solid rgba(232,185,35,.3);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.6);view-transition-name:pill;white-space:nowrap}
 .pill button{background:none;color:rgba(255,255,255,.45);padding:10px 13px;border-radius:999px;font-size:10px;letter-spacing:.12em;display:flex;align-items:center;gap:7px;transition:.35s}
 .pill button i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .pill button.on{color:#0A0E1A;background:#E8B923;box-shadow:0 0 18px rgba(232,185,35,.45)}
@@ -39,8 +39,8 @@ header b{color:#E8B923;letter-spacing:2px}
 .hero{text-align:center;padding:14px 0 6px}
 .hero h1{font-size:clamp(28px,6vw,46px);letter-spacing:.06em}
 .hero p{color:#E8B923;font-style:italic;margin-top:6px;font-size:14px}
-.bridge{display:flex;flex-direction:column;align-items:center;gap:12px;margin:26px 0 6px}
-.bridge .go{background:none;border:1px solid #E8B923;color:#E8B923;padding:11px 20px;border-radius:999px;font:700 12px Arial,sans-serif;letter-spacing:.08em;transform:translateY(6px)}
+.bridge{display:flex;flex-direction:column;align-items:center;gap:8px;margin:26px 0 6px}
+.bridge .go{background:none;border:1px solid #E8B923;color:#E8B923;padding:11px 20px;border-radius:999px;font:700 12px Arial,sans-serif;letter-spacing:.08em}
 .bridge .go:hover{background:rgba(232,185,35,.12)}
 .crumbwrap{position:relative;width:70%;height:46px}
 .crumble{width:100%;height:2px;background:linear-gradient(90deg,transparent,#E8B923 20%,#E8B923 45%,rgba(232,185,35,.25) 75%,transparent);-webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 11px,#000 11px 30px,transparent 30px 33px);mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 11px,#000 11px 30px,transparent 30px 33px)}
@@ -147,56 +147,126 @@ body.fade{transition:opacity .175s}
  .live{font-size:8px;padding:6px 9px}.torn{padding:20px 14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important}}
+
+/* --- LASERS IN THE BACKGROUND (bank vault) --- */
+.lasers{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(239,68,68,.11),transparent 60%)}
+.lasers i{position:absolute;height:2px;width:160vmax;left:-30vmax;background:linear-gradient(90deg,transparent,#EF4444 15%,#FF6B6B 50%,#EF4444 85%,transparent);box-shadow:0 0 8px #EF4444,0 0 22px rgba(239,68,68,.5);opacity:.45;transform-origin:0 50%}
+.lasers i:nth-child(1){top:14%;transform:rotate(-8deg);animation:lzA 9s ease-in-out infinite alternate}
+.lasers i:nth-child(2){top:34%;transform:rotate(6deg);animation:lzB 11s ease-in-out infinite alternate}
+.lasers i:nth-child(3){top:58%;transform:rotate(-4deg);animation:lzA 13s ease-in-out -4s infinite alternate}
+.lasers i:nth-child(4){top:78%;transform:rotate(10deg);animation:lzB 10s ease-in-out -2s infinite alternate}
+.lasers i:nth-child(5){top:92%;transform:rotate(-12deg);animation:lzA 12s ease-in-out -6s infinite alternate;opacity:.33}
+.lasers i:nth-child(6){top:-4%;transform:rotate(18deg);animation:lzB 15s ease-in-out -8s infinite alternate;opacity:.29}
+@keyframes lzA{from{transform:rotate(-14deg) translateY(-24px)}to{transform:rotate(4deg) translateY(30px)}}
+@keyframes lzB{from{transform:rotate(14deg) translateY(26px)}to{transform:rotate(-6deg) translateY(-28px)}}
+.lasers b{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(239,68,68,.03) 3px 4px);animation:lzFlick 5s steps(1) infinite}
+@keyframes lzFlick{0%,92%,100%{opacity:1}94%{opacity:.4}96%{opacity:1}98%{opacity:.6}}
+.pg,.tm-walknav{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.lasers i{animation:none!important}}
 </style>
+<style id="tm-walk-css">
+/* ===== TM-WALK: shared transition + navigation ===== */
+html{background:#070E1A}
+#tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
+#tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
+#tm-walk .tm-w-t{font:600 clamp(18px,4vw,26px) Georgia,serif;letter-spacing:.32em;padding-left:.32em;color:#E8E0C8}
+#tm-walk .tm-w-bar{width:min(320px,70vw);height:4px;border-radius:4px;overflow:hidden;background:rgba(232,185,35,.18)}
+#tm-walk .tm-w-bar i{display:block;height:100%;background:#E8B923;transform:scaleX(0);transform-origin:left center}
+#tm-walk.on .tm-w-bar i{transform:scaleX(1);transition:transform 1.1s linear}
+#tm-walk.tm-rm{transition:opacity .2s ease}
+#tm-walk.tm-rm .tm-w-bar{display:none}
+#tm-walk.tm-rm.on .tm-w-bar i{transition:none}
+
+.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
+.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
+.tm-lang button{min-width:44px;min-height:44px;background:none;border:0;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
+.tm-lang button[aria-pressed="true"]{background:#E8B923;color:#070E1A}
+.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
+.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
+.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
+
+.tm-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:rgba(10,14,26,.92);border:1px solid rgba(232,185,35,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tm-pill::-webkit-scrollbar{display:none}
+.tm-pill a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.68);text-decoration:none;font:600 10px Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.tm-pill a:hover{color:#fff}
+.tm-pill a.on{background:#E8B923;color:#070E1A}
+
+.tm-walknav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:920px;margin:20px auto 0;padding:0 18px}
+.tm-walknav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.08em}
+.tm-walknav a.primary{background:#E8B923;border-color:#E8B923;color:#070E1A}
+.content .tm-walknav{padding:0;margin-top:20px}
+
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html[data-tm-top="pad"] body{padding-top:62px}
+html:not([data-tm-top="own"]) .live{top:68px!important}
+html[data-tm-top="over"] .hero-text{top:88px!important}
+
+@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
+.tm-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;text-decoration:none}
+.tm-lang a[aria-current="true"]{background:#E8B923;color:#070E1A}
+/* ===== /TM-WALK ===== */
+.pill{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+</style>
+<meta name="description" content="The Organized Heist: a catalog of three plans on the wall. Not a signal, a plan. You read it and decide for yourself. Information only, not a recommendation.">
+<meta property="og:title" content="The Organized Heist - Catalog | TraderMaker">
+<meta property="og:description" content="The Organized Heist: a catalog of three plans on the wall. Not a signal, a plan. You read it and decide for yourself. Information only, not a recommendation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tradermaker.app/en/lupez.html">
+<meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-57790490caf0.jpg">
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:14px"><b>TRADERMAKER</b><a class="back" href="lupez.html">← Robbery (Lúpež)</a></div><div class="lang" role="group" aria-label="Jazyk / Language"><button type="button" data-l="sk" aria-pressed="false">SK</button><button type="button" data-l="en" aria-pressed="true">EN</button></div></header>
-<div class="live" aria-live="polite"><i></i><span>LIVE • LOCKED</span><b id="liveTxt">01 • ROBBERY</b></div>
+<header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Language"><a href="/lupez.html" hreflang="sk" lang="sk">SK</a><a href="/en/lupez.html" hreflang="en" lang="en" aria-current="true">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/en/">HOME</a></header>
+<div class="lasers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+<div class="live" aria-live="polite"><i></i><span>LIVE • LOCKED</span><b id="liveTxt">01 • HEIST</b></div>
 <nav class="side" aria-label="Pages"><button id="s1" class="on"><i></i><span>01</span></button><button id="s2"><i></i><span>02</span></button></nav>
 <div id="sand" aria-hidden="true"></div>
 
 <main id="p1" class="pg">
-<section class="hero"><h1>Organized Robbery</h1><p>Page 1 • Three plans on the wall. Not a signal. A plan.</p></section>
+<section class="hero"><h1>The Organized Heist</h1><p>Page 1 • Three plans on the wall. Not a signal. A plan.</p></section>
 <div id="plans"></div>
 <div class="guide">
-<p class="k">HOW TO READ THE ROBBERY?</p><h2>Not a signal. A plan.</h2>
-<p>Let no one tell you what to click. Here you read the plan and decide yourself.</p>
+<p class="k">HOW TO READ THE HEIST?</p><h2>Not a signal. A plan.</h2>
+<p>Let nobody tell you what to click. Here you read a plan and decide for yourself.</p>
 <div class="rules">
-<div class="rule"><b>1. ENTRY IS NOT A SIGNAL</b><p>Entry is the place where that person is thinking about going in. Not an instruction for you to go too.</p></div>
-<div class="rule"><b>2. STOP IS A BRAKE</b><p>Every robbery has a stop. Not because it's afraid. Because it knows when to leave.</p></div>
-<div class="rule"><b>3. A HOLE IS A GIFT</b><p>When someone finds a hole in your plan, it's not hate. It's the most valuable thing they can give you.</p></div>
+<div class="rule"><b>1. ENTRY IS NOT A SIGNAL</b><p>The entry is the spot where that person is thinking of going in. Not an instruction for you to go in too.</p></div>
+<div class="rule"><b>2. THE STOP IS THE BRAKE</b><p>Every heist has a stop. Not because it is afraid. Because it knows when to leave.</p></div>
+<div class="rule"><b>3. A HOLE IS A GIFT</b><p>When someone finds a hole in your plan, it is not hate. It is the most valuable thing they can give you.</p></div>
 </div>
-<p class="end">Read the 3 plans above. Find your hole in them. And then go to the Gold Wall.</p>
+<p class="end">Read the 3 plans above. Find your own hole in them. Then go to the Golden Wall.</p>
 </div>
 <div class="trace" id="trace" aria-hidden="true"></div>
-<div class="bridge"><div class="crumbwrap" id="cw" aria-hidden="true"><div class="crumble"></div></div><button class="go" id="goDown">↓ Page 2 - Gold Wall</button></div>
-<div class="pfoot"><span>Organized Robbery • Catalogue</span><span class="pnum">PAGE 1 of 2</span><span>Next: Gold Wall ↓</span></div>
-<p class="disc">Information only, not advice. You decide.</p>
+<div class="bridge"><div class="crumbwrap" id="cw" aria-hidden="true"><div class="crumble"></div></div><button class="go" id="goDown">↓ Page 2 - Golden Wall</button></div>
+<div class="pfoot"><span>The Organized Heist • Catalog</span><span class="pnum">PAGE 1 of 2</span><span>Next: Golden Wall ↓</span></div>
+<p class="disc">Information only, not a recommendation. You decide.</p>
 </main>
 
 <main id="p2" class="pg" hidden>
-<div class="bridge" style="margin-top:0"><button class="go" id="goUp">↑ Back to Page 1 - Robbery</button></div>
-<div class="engr"><h2>GOLD WALL</h2><p>MOST PERSISTENT ROBBERS • CARVED IN GOLD</p></div>
-<p class="intro">Reward for persistence, not a bonus. You stayed 3 months, so you have a place - and a guarantee you'll be seen.</p>
+<div class="bridge" style="margin-top:0"><button class="go" id="goUp">↑ Back to Page 1 - Heist</button></div>
+<div class="engr"><h2>GOLDEN WALL</h2><p>THE MOST PERSISTENT HEISTERS • CARVED IN GOLD</p></div>
+<p class="intro">A reward for persistence, not a bonus. You stayed 3 months, so you get a place - and a guarantee that you will be seen.</p>
 <div id="gold"></div>
 <div class="cesta">
-<p class="k">STEP 3 • HOW DO YOU GET ON THE GOLD WALL?</p><h2>Not a bonus. Reward for persistence.</h2>
-<p>You don't get there because you're the best. You get there because you stayed.</p>
+<p class="k">STEP 3 • HOW DO YOU GET ONTO THE GOLDEN WALL?</p><h2>Not a bonus. A reward for persistence.</h2>
+<p>You do not get there because you are the best. You get there because you stayed.</p>
 <div class="steps">
-<div class="step"><b>1. STAY 3 MONTHS</b><p>Regular client. Not one trade, not one week. 3 months in a row, ideas on the table, no flex.</p></div>
-<div class="step"><b>2. 1× A MONTH YOU PIN A PLAN</b><p>For 1 day, max a week. Your plan, your unit, your hole. Others will tell you where your hole is.</p></div>
-<div class="step"><b>3. AFTER 12h ANOTHER CAN COME</b><p>Yours moves lower. It doesn't fall apart right away.</p>
-<div class="md"><div class="m1">SOLID</div><div class="ar">→</div><div class="m2">DESTROYED</div><div class="ar">→</div><div class="m3">DUST</div></div><div class="mbar"></div><p class="mlab">TRANSITION • NOT A JUMP • GRADUALLY</p></div>
+<div class="step"><b>1. STAY 3 MONTHS</b><p>A steady client. Not one trade, not one week. 3 months in a row, thoughts on the table, no flexing.</p></div>
+<div class="step"><b>2. ONCE A MONTH YOU PIN A PLAN</b><p>For 1 day, a week at most. Your plan, your unit, your hole. The others will tell you where your hole is.</p></div>
+<div class="step"><b>3. AFTER 12h ANOTHER ONE MAY COME</b><p>Yours moves lower. It does not fall apart at once.</p>
+<div class="md"><div class="m1">SOLID</div><div class="ar">→</div><div class="m2">DAMAGED</div><div class="ar">→</div><div class="m3">DUST</div></div><div class="mbar"></div><p class="mlab">TRANSITION • NOT A JUMP • GRADUAL</p></div>
 </div>
 <p class="end">Marek, Petra, Jano already did it. Not because they hit everything. Because they stayed.</p>
 </div>
-<div class="pfoot"><span>Gold Wall • Catalogue</span><span class="pnum">PAGE 2 of 2</span><span>↑ Page 1 is above</span></div>
-<p class="disc">Information only, not advice. You decide.</p>
+<div class="pfoot"><span>Golden Wall • Catalog</span><span class="pnum">PAGE 2 of 2</span><span>↑ Page 1 is above</span></div>
+<p class="disc">Information only, not a recommendation. You decide.</p>
 </main>
 
-<div class="pill" role="navigation" aria-label="Catalogue">
+<div style="text-align:center;margin-top:18px;position:relative;z-index:2"><a class="back" href="/en/">Back to TraderMaker</a></div>
+<div class="tm-walknav" data-tm-walknav><a href="/en/trhovisko.html" data-walk>BACK</a><a class="primary" href="/en/vestica.html" data-walk>CONTINUE THE WALK</a></div>
+<div class="pill" role="navigation" aria-label="Catalog">
 <button class="ar" id="prev" aria-label="Page 1" disabled>‹</button>
-<button id="b1" class="on"><i></i>01 ROBBERY</button><span class="sep">•</span><button id="b2"><i></i>02 GOLD WALL</button>
+<button id="b1" class="on"><i></i>01 HEIST</button><span class="sep">•</span><button id="b2"><i></i>02 GOLDEN WALL</button>
 <button class="ar" id="next" aria-label="Page 2">›</button>
 </div>
 
@@ -205,31 +275,31 @@ const R=Math.random,$=id=>document.getElementById(id);
 const mk=(p,n,f)=>{for(let k=0;k<n;k++){const i=document.createElement('i');f(i,k);p.appendChild(i)}};
 const NL=['ENTRY','EXIT','STOP','RISK'];
 const plans=[
-{t:'XAU (Gold) / Gold',u:'🎯 SNIPER',d:'Waits for one precise shot. One entry, one exit. No chaos. If he misses, he waits for the next day.',v:['5 000 $','5 200 $','4 950 $','1 %'],
-why:'I see a wall around the entry. Price is leaning on it and hasn\'t let go yet. If it holds behind it, I see a step to 5 200 $. If it cracks, the plan ends before it started.',
-w:'Candle closing above the wall and price not coming back below it.',
-a:[['If the wall holds','I go.'],['If it cracks','I don\'t click.'],['If a wick comes under 4 950 $','stop is too late, I\'m not chasing it.']],
-c:'Today and this week. Don\'t click on Friday after 15:00, because it jumps.',o:'Closed candle under 4 950 $ or big news right before entry. Then the plan is dead.'},
-{t:'EUR / USD',u:'🛡 TANKS',d:'Heavy unit. Slowly pushes through the wall, holds position. Doesn\'t dodge at the first hit.',v:['1,08','1,12','1,07','0,5 %'],
-why:'Euro is in a sideways range. The middle doesn\'t interest me, there\'s only noise there. I wait for the edge, not the middle. When it breaks through, I go with it.',
-w:'Confirmation at the edge: price bounces off it and doesn\'t close back into the middle.',
-a:[['If the edge holds','I go.'],['If it closes under 1,07','I don\'t click.'],['If a wick comes under 1,07','stop is too late, I\'m not chasing it.']],
-c:'This week. On Tuesday watch out for a false breakout, wait for confirmation.',o:'Closing under 1,07 or a move without confirmation that turns the sideways range into chaos.'},
-{t:'BTC',u:'⚡ FAST SQUAD',d:'Quickly in, quickly out. Scalp, small profit, gone. Speed is its armour. It doesn\'t sit in a trade for hours.',v:['95 000 $','110 000 $','90 000 $','1 %'],
-why:'Bitcoin goes up steps (Schodíky). One step nothing, series everything. I take it as a series of small steps, not one big throw. Stop is my brake.',
+{t:'XAU / Gold',u:'🎯 SNIPER',d:'Waits for one precise shot. One entry, one exit. No chaos. If it misses, it waits for the next day.',v:['$5,000','$5,200','$4,950','1%'],
+why:'I see a wall around the entry. Price leans against it and has not let it through yet. If it holds above it, I see a step up to $5,200. If it breaks, the plan is over before it began.',
+w:'A candle close above the wall, and the price not returning back below it.',
+a:[['If the wall holds','I go.'],['If it breaks','I do not click.'],['If a wick comes below $4,950','the stop is too late, I do not chase it.']],
+c:'Today and this week. Do not click on Friday after 3:00 PM, because it jumps around.',o:'A candle closing below $4,950 or big news right before entry. Then the plan is dead.'},
+{t:'EUR / USD',u:'🛡 TANKS',d:'A heavy unit. It pushes slowly through the wall and holds its position. It does not step aside at the first hit.',v:['1.08','1.12','1.07','0.5%'],
+why:'The euro is stuck in a sideways range. The middle does not interest me, it is only noise there. I wait for the edge, not the middle. When it breaks through, I go with it.',
+w:'Confirmation at the edge: price bounces off it and does not close back into the middle.',
+a:[['If the edge holds','I go.'],['If it closes below 1.07','I do not click.'],['If a wick comes below 1.07','the stop is too late, I do not chase it.']],
+c:'This week. On Tuesday watch out for a false breakout, wait for confirmation.',o:'A close below 1.07 or a move without confirmation that turns the range into chaos.'},
+{t:'BTC',u:'⚡ FAST SQUAD',d:'In fast, out fast. Scalp, small profit, gone. Speed is its armor. It does not sit in a trade for hours.',v:['$95,000','$110,000','$90,000','1%'],
+why:'Bitcoin is moving up in steps. One step is nothing, a series is everything. I treat it as a series of small steps, not one big throw. The stop is my brake.',
 w:'Whether the step holds and whether the new low stays above the stop.',
-a:[['If the step holds','I go for a small profit.'],['If it comes back under the last step','I don\'t click.'],['If a wick comes under 90 000 $','stop is too late.']],
-c:'Today. On Sunday evening it flies, don\'t go fast then. Max 2 fast entries per day.',o:'Closing under 90 000 $ or a third entry in a day. Then the plan is not playing.'}];
-$('plans').innerHTML=plans.map((p,n)=>`<article class="plan"><p class="tag">PLAN NO. ${n+1}</p><h3>${p.t}</h3><span class="chip">UNIT: ${p.u}</span><p class="ud">${p.d}</p>
+a:[['If the step holds','I go for a small profit.'],['If it returns below the last step','I do not click.'],['If a wick comes below $90,000','the stop is too late.']],
+c:'Today. On Sunday evening it flies, do not go in fast then. Max 2 fast entries per day.',o:'A close below $90,000 or a third entry in a day. Then the plan is not playing.'}];
+$('plans').innerHTML=plans.map((p,n)=>`<article class="plan"><p class="tag">PLAN #${n+1}</p><h3>${p.t}</h3><span class="chip">UNIT: ${p.u}</span><p class="ud">${p.d}</p>
 <div class="nums">${p.v.map((x,i)=>`<div><small>${NL[i]}</small><b${i==2?' class="st"':''}>${x}</b></div>`).join('')}</div>
-<div class="row"><h4>WHY</h4><p>${p.why}</p></div><div class="row"><h4>WHAT I\'M WATCHING</h4><p>${p.w}</p></div>
+<div class="row"><h4>WHY</h4><p>${p.why}</p></div><div class="row"><h4>WHAT I WATCH</h4><p>${p.w}</p></div>
 <div class="row"><h4>IF → THEN</h4><ul>${p.a.map(x=>`<li><b>${x[0]}</b> → ${x[1]}</li>`).join('')}</ul></div>
-<div class="row"><h4>TIME WINDOW</h4><p>${p.c}</p></div><div class="row out"><h4>WHAT WOULD KICK ME OUT</h4><p>${p.o}</p></div></article>`).join('');
+<div class="row"><h4>TIME WINDOW</h4><p>${p.c}</p></div><div class="row out"><h4>WHAT WOULD KNOCK ME OUT</h4><p>${p.o}</p></div></article>`).join('');
 const CR='<div class="cracks"><svg width="100%" height="100%" viewBox="0 0 400 300" preserveAspectRatio="none"><path pathLength="1" d="M20 0 L80 90 L60 140 L110 200 L90 300 M200 0 L180 70 L230 130 L210 220 L240 300" stroke="rgba(0,0,0,.55)" stroke-width="1.6" fill="none"/><path pathLength="1" d="M0 110 L70 100 L130 145 L200 125 L260 170 L330 150 L400 190 M400 40 L330 70 L280 60 L210 110" stroke="rgba(0,0,0,.5)" stroke-width="1.3" fill="none"/><path pathLength="1" d="M22 0 L82 90 L62 140 L112 200 M0 112 L70 102 L130 147" stroke="rgba(255,243,176,.3)" stroke-width=".7" fill="none"/></svg></div>';
 const gold=[
-{c:'s1',st:'✦ SOLID GOLD ✦',pin:'📌 PINNED • 1 DAY • SOLID GOLD',tm:'⏳ 18h left',n:'1. Marek - XAU / Gold',h:'Regular client • 3 months • 12 ideas • Never flexed once',u:'🎯 SNIPER',d:'<b>🎯 Sniper:</b> Waits for one precise shot. One entry, one exit. No chaos. If he misses, he waits for the next day.',v:['5 000 $','5 200 $','4 950 $','1 %'],w:'I\'m waiting for the wall. If the wall holds, I go. If it cracks, I don\'t click. Tell me where my hole is.',f:[['Jano','Stop is too late, add a second one.'],['Petra','On Friday after 15:00 it jumps.'],['Šimon','Split into two entries.']]},
-{c:'s2',st:'⚠ DESTROYED • CRACKS',pin:'📌 14h AGO • DESTROYED',tm:'🕰 Moving lower',n:'2. Petra - BTC',h:'Regular client • 4 months • 18 ideas • Series, not one trade',u:'⚡ FAST SQUAD',d:'<b>⚡ Fast squad:</b> Quickly in, quickly out. Scalp, small profit, gone. Speed is its armour. It doesn\'t sit in a trade for hours.',v:['95 000 $','110 000 $','90 000 $','1 %'],w:'Bitcoin goes by steps. One step nothing, series everything. Stop is my brake.',f:[['Marek','With a fast squad the stop is too far. Shorten it.'],['Jano','On Sunday evening it flies, don\'t go fast then.'],['Šimon','Give yourself max 2 fast entries a day, not 10.']]},
-{c:'s3',st:'☁ DUST • FALLING APART',pin:'🕰 5 DAYS AGO • DUST • MEMORY',tm:'',n:'3. Jano - EUR / USD',h:'Regular client • 5 months • 22 ideas • Side construction',u:'🛡 TANKS',d:'<b>🛡 Tanks:</b> Heavy unit. Slowly pushes through the wall, holds position. Doesn\'t dodge at the first hit.',v:['1,08','1,12','1,07','0,5 %'],w:'Euro in sideways. I wait for the edge, not the middle. When it breaks through, I go with it.',f:[['Petra','Tanks are slow, but here you set too small a stop.'],['Marek','Watch out for euro on Tuesday, false breakout.'],['Šimon','Tanks + sideways = wait for confirmation.']]}];
+{c:'s1',st:'✦ SOLID GOLD ✦',pin:'📌 PINNED • 1 DAY • SOLID GOLD',tm:'⏳ 18h left',n:'1. Marek - XAU / Gold',h:'Steady client • 3 months • 12 thoughts • Never once flexed',u:'🎯 SNIPER',d:'<b>🎯 Sniper:</b> Waits for one precise shot. One entry, one exit. No chaos. If it misses, it waits for the next day.',v:['$5,000','$5,200','$4,950','1%'],w:'I am waiting for the wall. If the wall holds, I go. If it breaks, I do not click. Tell me where my hole is.',f:[['Jano','The stop is too late, set a second one.'],['Petra','On Friday after 3:00 PM it jumps around.'],['Šimon','Split it into two entries.']]},
+{c:'s2',st:'⚠ DAMAGED • CRACKS',pin:'📌 14h AGO • DAMAGED',tm:'🕰 Moving lower',n:'2. Petra - BTC',h:'Steady client • 4 months • 18 thoughts • A series, not a single trade',u:'⚡ FAST SQUAD',d:'<b>⚡ Fast squad:</b> In fast, out fast. Scalp, small profit, gone. Speed is its armor. It does not sit in a trade for hours.',v:['$95,000','$110,000','$90,000','1%'],w:'Bitcoin is moving up in steps. One step is nothing, a series is everything. The stop is my brake.',f:[['Marek','With a fast squad the stop is too far. Shorten it.'],['Jano','On Sunday evening it flies, do not go in fast then.'],['Šimon','Take max 2 fast entries per day, not 10.']]},
+{c:'s3',st:'☁ DUST • CRUMBLING',pin:'🕰 5 DAYS AGO • DUST • MEMORY',tm:'',n:'3. Jano - EUR / USD',h:'Steady client • 5 months • 22 thoughts • Sideways structure',u:'🛡 TANKS',d:'<b>🛡 Tanks:</b> A heavy unit. It pushes slowly through the wall and holds its position. It does not step aside at the first hit.',v:['1.08','1.12','1.07','0.5%'],w:'The euro is in a range. I wait for the edge, not the middle. When it breaks through, I go with it.',f:[['Petra','Tanks are slow, but you set too small a stop here.'],['Marek','Watch out for the euro on Tuesday, false breakout.'],['Šimon','Tanks + range = wait for confirmation.']]}];
 $('gold').innerHTML=gold.map(g=>`<article class="gw ${g.c}"><span class="stamp">${g.st}</span>${g.c=='s1'?'':CR}${g.c=='s3'?'<div class="dust"></div>':''}
 <div class="torn" style="transform:rotate(${g.c=='s1'?-.6:g.c=='s2'?1:-1.2}deg)"><span class="pin">${g.pin}</span>${g.tm?`<span class="late">${g.tm}</span>`:''}
 <h3>${g.n}</h3><p class="hist">${g.h}</p><p class="ul">UNIT: ${g.u}</p><div class="ud2">${g.d}</div>
@@ -246,8 +316,8 @@ function blow(){const s=$('sand');if(reduce)return;s.innerHTML='';const w=innerW
  setTimeout(()=>s.innerHTML='',2000)}
 function swap(n){cur=n;P1.hidden=n!==1;P2.hidden=n!==2;
  $('b1').classList.toggle('on',n===1);$('b2').classList.toggle('on',n===2);$('s1').classList.toggle('on',n===1);$('s2').classList.toggle('on',n===2);
- $('prev').disabled=n===1;$('next').disabled=n===2;$('liveTxt').textContent=n===1?'01 • ROBBERY':'02 • GOLD WALL';
- document.title=(n===1?'Organized Robbery':'Gold Wall')+' - Catalogue | TraderMaker';
+ $('prev').disabled=n===1;$('next').disabled=n===2;$('liveTxt').textContent=n===1?'01 • HEIST':'02 • GOLDEN WALL';
+ document.title=(n===1?'The Organized Heist':'Golden Wall')+' - Catalog | TraderMaker';
  if(n===2)$('trace').classList.add('on');window.scrollTo(0,0)}
 function go(n){if(n===cur||busy)return;busy=true;document.documentElement.dataset.dir=n>cur?1:-1;
  if(n===2)blow();
@@ -265,5 +335,106 @@ let ty=0,ab=false,at=false;
 addEventListener('touchstart',e=>{ty=e.touches[0].clientY;ab=atBottom();at=atTop()},{passive:true});
 addEventListener('touchend',e=>{const dy=e.changedTouches[0].clientY-ty;if(cur===1&&ab&&dy<-90)go(2);else if(cur===2&&at&&dy>90)go(1)},{passive:true});
 </script>
-<script>document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.lang button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});document.documentElement.lang=b.getAttribute('data-l');});});</script></body>
+<nav class="tm-pill" aria-label="TraderMaker"><a href="/en/ostrov.html" data-walk>ISLAND</a><a href="/en/sud.html" data-walk>COURT</a><a href="/en/zahrada.html" data-walk>GARDEN</a><a href="/en/stanica.html" data-walk>STATION</a><a href="/en/majak.html" data-walk>LIGHTHOUSE</a><a href="/en/pivnica.html" data-walk>CELLAR</a><a href="/en/pocasie.html" data-walk>WEATHER</a><a href="/en/trhovisko.html" data-walk>MARKET</a><a href="/en/lupez.html" data-walk class="on" aria-current="page">HEIST</a><a href="/en/vestica.html" data-walk>WITCH</a></nav>
+<script id="tm-walk-js">
+/* ===== TM-WALK (EN): shared transition. The language switch is plain links in the header, no JS toggle. ===== */
+(function () {
+  'use strict';
+  if (window.TM && window.TM.ready) return;
+
+  var WALK_MS = 1100;                       // transition duration in ms
+  var busy = false, ov = null;
+
+  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  /* ---------- is the link a page of the English version of TraderMaker? ---------- */
+  function internal(a) {
+    if (!a || !a.getAttribute) return false;
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
+    if (a.hasAttribute('download') || a.target === '_blank') return false;
+    if (a.protocol !== location.protocol || a.host !== location.host) return false;
+    if (!/^\/en\//.test(a.pathname)) return false;                  // only English pages get the transition
+    if (!/(\.html?|\/)$/.test(a.pathname)) return false;
+    if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
+    return true;
+  }
+  function mark(scope) {
+    (scope || document).querySelectorAll('a[href]:not([data-walk])').forEach(function (a) {
+      if (internal(a)) a.setAttribute('data-walk', '');
+    });
+  }
+
+  /* ---------- WALKING... transition ---------- */
+  function makeOverlay() {
+    ov = document.createElement('div');
+    ov.id = 'tm-walk';
+    ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<div class="tm-w-t">WALKING…</div><div class="tm-w-bar"><i></i></div>';
+    document.body.appendChild(ov);
+  }
+  function walk(url) {
+    if (busy) return;
+    busy = true;
+    var r = reduced();
+    ov.classList.toggle('tm-rm', r);
+    void ov.offsetWidth;                    // fixes the initial state of the bar (0 %)
+    ov.classList.add('on');
+    setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !(a.hasAttribute('data-walk') || internal(a)) || !internal(a)) return;
+    e.preventDefault();
+    if (a.pathname === location.pathname && a.search === location.search) { window.scrollTo(0, 0); return; }
+    walk(a.href);
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
+  });
+
+  /* ---------- keep the active pill item centered ---------- */
+  function centerPill() {
+    var n = document.querySelector('.tm-pill');
+    var on = n && n.querySelector('a.on');
+    if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
+  }
+
+  /* ---------- arriving on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */
+  function arrive() {
+    if (!document.body.animate) return;
+    if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
+    var hero = document.querySelector('[data-tm-hero]') || document.querySelector('.stage') ||
+      document.querySelector('.hero > img') || document.querySelector('.hero') ||
+      document.querySelector('main section') || document.querySelector('.gate') || document.querySelector('.card');
+    if (hero) hero.animate([{ scale: 1.08 }, { scale: 1 }], { duration: 2400, easing: 'cubic-bezier(.22,1,.36,1)' });
+    var sel = '[data-tm-fade],.hero-text>*,.hero h1,.hero .en,.hero .line,.hero .slip,.hero .what,.content,.truth,.gate,.card,.tm-walknav';
+    var list = [].slice.call(document.querySelectorAll(sel)).filter(function (el, i, all) {
+      var r = el.getBoundingClientRect();
+      if (r.top > innerHeight * 1.2) return false;
+      return !all.some(function (o) { return o !== el && o.contains(el); });
+    }).slice(0, 10);
+    list.forEach(function (el, i) {
+      el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 600, delay: i * 80, easing: 'ease-out', fill: 'backwards' });
+    });
+  }
+
+  /* ---------- start ---------- */
+  makeOverlay();
+  centerPill();
+  mark();
+  var t = 0;
+  if (window.MutationObserver) {
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(mark, 150); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  requestAnimationFrame(arrive);
+
+  window.TM = { ready: true, walk: walk };
+})();
+/* ===== /TM-WALK ===== */
+</script>
+</body>
 </html>

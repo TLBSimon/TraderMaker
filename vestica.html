@@ -356,7 +356,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <div data-tm-walknav></div>
 <footer class="foot">
   <p class="disc" data-sk="Len informácie, nie odporúčanie. Rozhoduješ sa sám." data-en="Information only, not a recommendation. You decide.">Len informácie, nie odporúčanie. Rozhoduješ sa sám.</p>
-  <p class="who">Šimon Čierťaský - TraderMaker, IČO 57 992 291, Bratislava, tradermaker.app</p>
+  <p class="who">Šimon Čierťaský - TradeMaker, IČO 57 992 291, Bratislava, tradermaker.app</p>
   <a data-walk class="back" href="index.html" data-sk="Späť na TraderMaker" data-en="Back to TraderMaker">Späť na TraderMaker</a>
 </footer>
 
@@ -613,7 +613,7 @@ setInterval(()=>{
   /* ---------- /NASTAVENIA ---------- */
 
   var root = document.documentElement;
-  var ISL = {};
+  var ISL = { ostrov: 1, zahrada: 1, sud: 1, stanica: 1, majak: 1, pivnica: 1 };
   function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
     var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
     return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';

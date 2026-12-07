@@ -320,7 +320,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <div data-tm-walknav></div>
 <footer>
   <div class="disc" data-i="disc"></div>
-  <p>Šimon Čierťaský - TraderMaker, IČO 57 992 291, Bratislava, tradermaker.app</p>
+  <p>Šimon Čierťaský - TradeMaker, IČO 57 992 291, Bratislava, tradermaker.app</p>
   <p><a data-walk href="index.html" data-i="back"></a></p>
 </footer>
 
@@ -347,7 +347,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       slip:{struck:"PRED",hand:"S",rest:"POVEĎ",aria:"Predpoveď, prečiarknuté a opravené na spoveď"},
       mean:"Pre teba",what:"Čo sa deje",pageTitle:"Počasie | Spoveď počasia | TraderMaker",locale:"sk-SK",
       empty:"Pokojne. Na tento deň tu nie je nič zapísané.",
-      sample:"Udalosti sa práve nedajú načítať, ukazujem ukážkové udalosti. Skús to neskôr.",
+      sample:"Json s udalosťami sa nenašiel, ukazujem 3 ukážkové udalosti. Daj pocasie-data.json vedľa tejto stránky.",
       old:"Údaje sú staré, na včera, dnes ani zajtra tu nič nie je. Aktualizuj dátumy v pocasie-data.json.",
       hlH:"Vnútorné počasie",hlP:"Ako je na tom tvoja hlava? Klikni si sám, môžeš to zmeniť kedykoľvek.",
       chkH:"CHECKLIST NA DNES",
@@ -373,7 +373,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       slip:{struck:"FORECAST",hand:"CONFESSION",rest:"",aria:"Forecast, crossed out and corrected to confession"},
       mean:"For you",what:"What is happening",pageTitle:"Počasie | Weather Confession | TraderMaker",locale:"en-GB",
       empty:"All calm. Nothing is written down for this day.",
-      sample:"Events cannot be loaded right now, showing sample events. Try again later.",
+      sample:"The events json was not found, showing 3 sample events. Put pocasie-data.json next to this page.",
       old:"The data is old, there is nothing for yesterday, today or tomorrow. Update the dates in pocasie-data.json.",
       hlH:"Inner weather",hlP:"How is your head? Click it yourself, you can change it any time.",
       chkH:"TODAY'S CHECKLIST",
@@ -405,7 +405,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   /* ---- ukážka, keď json chýba ---- */
   function sample(){
     return [
-      {nazov:"US CPI, inflácia (ukážka)",nazov_en:"US CPI, inflation (sample)",cas:"14:30",datum:shift(-1),stav:"OBLAK",stalo:"Ukážka: inflácia vyšla vyššia, ako sa čakalo. Trh sa zľakol a potom sa upokojil.",stalo_en:"Sample: inflation came in higher than expected. The market flinched, then settled.",znamena:"Prvá reakcia nie je verdikt. Nehoň včerajšok.",znamena_en:"The first reaction is not the verdict. Don't chase yesterday."},
+      {nazov:"US CPI, inflácia (ukážka)",nazov_en:"US CPI, inflation (sample)",cas:"14:30",datum:shift(-1),stav:"OBLAK",stalo:"Ukážka: inflácia vyšla vyššia, ako sa čakalo. Trh sa zľakol a potom sa ukľudnil.",stalo_en:"Sample: inflation came in higher than expected. The market flinched, then settled.",znamena:"Prvá reakcia nie je verdikt. Nehoň včerajšok.",znamena_en:"The first reaction is not the verdict. Don't chase yesterday."},
       {nazov:"ECB, úroky (ukážka)",nazov_en:"ECB, interest rates (sample)",cas:"14:15",datum:shift(0),stav:"BÚRKA",stalo:"Ukážka: ECB oznamuje rozhodnutie o úrokoch. Voda tečie, čakáme, či bude pokojná alebo kalná.",stalo_en:"Sample: the ECB announces its rate decision. The water flows, we wait to see if it stays calm or turns murky.",znamena:"Po 14:15 môže byť trh divoký. Neobchoduj 30 minút po vyhlásení.",znamena_en:"After 14:15 the market can get wild. Don't trade for 30 minutes after the announcement."},
       {nazov:"NFP, zamestnanosť v USA (ukážka)",nazov_en:"NFP, US employment (sample)",cas:"14:30",datum:shift(1),stav:"OBLAK",stalo:"Ukážka: zajtra vyjdú Non-Farm Payrolls.",stalo_en:"Sample: Non-Farm Payrolls are released tomorrow.",znamena:"Priprav sa. Plán si urob vopred, nie počas čísla.",znamena_en:"Get ready. Make the plan beforehand, not during the number."}
     ];
@@ -649,7 +649,7 @@ btn.addEventListener('click',()=>{
   /* ---------- /NASTAVENIA ---------- */
 
   var root = document.documentElement;
-  var ISL = {};
+  var ISL = { ostrov: 1, zahrada: 1, sud: 1, stanica: 1, majak: 1, pivnica: 1 };
   function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
     var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
     return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';

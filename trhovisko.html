@@ -154,67 +154,6 @@ footer a{display:inline-block;margin-top:16px;color:var(--gold);padding:8px 4px}
 
 @media (max-width:520px){.when{margin-left:0;width:100%}}
 </style>
-<style id="trh-live-css">
-/* --- TRHOVISKO ŽIJE SAMO --- */
-.live,.dq,.nook{margin-bottom:18px}
-.live{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:0 3px 0 rgba(0,0,0,.28)}
-.live h2{font-family:var(--serif);font-size:clamp(20px,3.4vw,24px);line-height:1.25}
-.fire-row{display:flex;gap:12px;align-items:center;margin-top:10px}
-.fire-ico{font-size:30px;line-height:1}
-.fire-text{font-family:var(--serif);font-size:clamp(16px,2.4vw,18px);line-height:1.45}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
-.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#FFFCF3}
-.stat b{display:block;font-family:var(--serif);font-size:24px;line-height:1.25}
-.stat span{display:block;font-size:13.5px;color:var(--muted);line-height:1.4}
-.stat.wide{grid-column:1/-1}
-.stat.wide b{font-size:20px}
-.fire-lit{border-color:var(--gold);background:#FFF6DA}
-.initials{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.ini{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--sans);color:#FBF4E2}
-.live .small{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.5}
-.dq{background:#3B2814;border:6px solid var(--wood);border-radius:12px;color:var(--cream);padding:22px 24px;text-align:center;box-shadow:0 10px 26px rgba(43,29,14,.3)}
-.dq .k{font:700 12px var(--sans);letter-spacing:.2em;color:#F2D07A}
-.dq .q{font-family:var(--serif);font-size:clamp(20px,3.6vw,27px);line-height:1.35;margin-top:8px}
-.whoami{font-size:15px;color:var(--muted);margin-bottom:10px}
-.whoami b{color:var(--ink)}
-.linkbtn{background:none;border:0;padding:6px 2px;min-height:40px;color:var(--wood-d);text-decoration:underline;cursor:pointer;font:inherit}
-.pform{display:grid;gap:12px}
-.fld label,.fld .lab{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
-.pform textarea,.pform input[type=text]{display:block;width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.5;background:#FFFCF3;color:var(--ink)}
-.pform textarea{min-height:64px;resize:vertical}
-.pform input[type=text]{min-height:44px}
-.moods{display:flex;flex-wrap:wrap;gap:8px}
-.pform .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.pnote{flex:1;min-width:200px;font-size:15px;color:var(--brick)}
-.pnote.ok{color:var(--sage)}
-.quiet{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
-.quiet .note2{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
-.quiet button[aria-pressed="true"]{background:var(--wood-d);border-color:var(--wood-d);color:var(--cream)}
-.nook{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:0 3px 0 rgba(0,0,0,.28)}
-.nook h2{font-family:var(--serif);font-size:clamp(19px,3.2vw,22px)}
-.nook p.sub{font-size:14.5px;color:var(--muted);margin:4px 0 10px}
-.sec{font-family:var(--serif);font-weight:700;color:var(--cream);font-size:clamp(20px,3.4vw,24px);margin:30px 0 0}
-.secsub{color:rgba(244,232,206,.8);font-size:15px;margin-top:2px}
-.emptyday{margin-top:18px;padding:16px 18px;border:1px dashed rgba(251,244,226,.5);border-radius:10px;color:var(--cream);font-size:16px}
-.card.full{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,175,55,.5),0 3px 0 rgba(0,0,0,.28)}
-.badge{font-size:12.5px;font-weight:700;background:var(--gold);color:var(--bark);border-radius:999px;padding:2px 10px}
-.rchip{font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;border:1px solid var(--line)}
-.rchip.pos{color:#3F6B34;border-color:#3F6B34}.rchip.neg{color:#8E3A31;border-color:#8E3A31}.rchip.zero{color:var(--muted)}
-.card p b{color:var(--wood-d)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
-.mini{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 14px;min-height:40px;cursor:pointer;font-size:14px;color:var(--muted)}
-.mini:hover{background:var(--wood-d);border-color:var(--wood-d);color:var(--cream)}
-.mini.danger:hover{background:var(--brick);border-color:var(--brick)}
-.acts .ask{font-size:14.5px;color:var(--ink)}
-.archive details{margin-top:12px}
-.archive summary{cursor:pointer;color:var(--cream);font-family:var(--serif);font-size:18px;min-height:44px;display:flex;align-items:center}
-.archive summary:focus-visible{outline:3px solid var(--gold)}
-#fire[data-state="low"] .flame{animation:flickLow 3.4s ease-in-out infinite}
-#fire[data-state="low"] .glow{animation:none;opacity:.2}
-#fire[data-state="lit"] .glow{animation:none;opacity:.95}
-@keyframes flickLow{0%,100%{transform:scale(.4,.34);opacity:.7}50%{transform:scale(.46,.42);opacity:.95}}
-body.ready .card{animation:none}
-</style>
 <style id="tm-walk-css">
 /* ===== TM-WALK: spoločný prechod + navigácia (rovnaké vo všetkých súboroch) ===== */
 html{background:#070E1A}
@@ -257,11 +196,6 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 @media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
 /* ===== /TM-WALK ===== */
 </style>
-<meta property="og:title" content="Trhovisko – The Market Cabin – TraderMaker">
-<meta property="og:description" content="Trhovisko: drevená chata, kde sa nezdieľajú peniaze, ale to, čo si videl, myslel, urobil a naučil sa. Len informácie, nie odporúčanie.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.tradermaker.app/trhovisko.html">
-<meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-57790490caf0.jpg">
 </head>
 <body>
 
@@ -356,60 +290,32 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 
 <main class="table">
   <div class="wrap">
-    <section class="live" id="live" aria-live="polite"></section>
-
-    <section class="dq" aria-labelledby="dqk">
-      <p class="k" id="dqk" data-i18n="qLabel"></p>
-      <p class="q" id="dq"></p>
-    </section>
-
-    <section class="composer" id="nameGate" aria-labelledby="ntitle" hidden>
-      <h2 id="ntitle" data-i18n="nameH"></h2>
-      <p class="whoami" data-i18n="nameP"></p>
-      <form id="nameForm" class="pform" novalidate>
-        <div class="fld"><label for="nameIn" data-i18n="nameLab"></label><input id="nameIn" type="text" maxlength="24" autocomplete="given-name" data-i18n-ph="namePh"></div>
-        <div class="row"><button type="submit" class="put" id="nameBtn"></button><button type="button" class="mini" id="nameCancel" hidden data-i18n="cancel"></button><p class="pnote" id="nameNote" role="status" aria-live="polite"></p></div>
+    <section class="composer" aria-labelledby="ctitle">
+      <h2 id="ctitle" data-i18n="ctitle">Polož na stôl svoju myšlienku</h2>
+      <form id="form" novalidate>
+        <div class="types" role="group" aria-label="Typ príspevku" id="ctypes">
+          <button type="button" class="chip" data-ctype="saw" data-i18n="saw" aria-pressed="false">Videl som</button>
+          <button type="button" class="chip" data-ctype="thought" data-i18n="thought" aria-pressed="true">Myslel som</button>
+          <button type="button" class="chip" data-ctype="did" data-i18n="did" aria-pressed="false">Urobil som</button>
+          <button type="button" class="chip" data-ctype="learned" data-i18n="learned" aria-pressed="false">Naučil som sa</button>
+        </div>
+        <textarea id="ctext" maxlength="280" rows="3" data-i18n-ph="ph" placeholder="Čo si videl, myslel, urobil alebo sa naučil?" aria-label="Príspevok"></textarea>
+        <div class="composer-foot">
+          <button type="submit" class="put" data-i18n="put">Polož na stôl</button>
+          <p class="note" id="note" role="status" aria-live="polite"></p>
+        </div>
       </form>
     </section>
 
-    <div id="userArea" hidden>
-      <section class="composer" aria-labelledby="ctitle">
-        <p class="whoami"><span data-i18n="whoPre"></span> <b id="whoName"></b> · <button type="button" class="linkbtn" id="renameBtn" data-i18n="changeName"></button></p>
-        <h2 id="ctitle" data-i18n="ctitle"></h2>
-        <div id="formHost"></div>
-        <div class="quiet">
-          <button type="button" class="chip" id="quietBtn" aria-pressed="false"></button>
-          <p class="note2" data-i18n="quietNote"></p>
-        </div>
-      </section>
-
-      <section class="nook" aria-labelledby="nooktitle">
-        <h2 id="nooktitle" data-i18n="nookH"></h2>
-        <p class="sub" data-i18n="nookP"></p>
-        <form id="nookForm" class="pform" novalidate>
-          <div class="fld"><label class="sr-only" for="nookIn" style="position:absolute;left:-9999px" data-i18n="nookH"></label><textarea id="nookIn" maxlength="280" rows="3" data-i18n-ph="nookPh"></textarea></div>
-          <div class="row"><button type="submit" class="put" data-i18n="nookSave"></button><p class="pnote" id="nookNote" role="status" aria-live="polite"></p></div>
-        </form>
-      </section>
-    </div>
-
-    <div id="pinned"></div>
-
-    <h2 class="sec" data-i18n="todayH"></h2>
     <div class="filters" role="group" aria-label="Filter" id="filters">
-      <button type="button" class="chip" data-filter="all" data-i18n="all" aria-pressed="true"></button>
-      <button type="button" class="chip" data-filter="saw" data-i18n="saw" aria-pressed="false"></button>
-      <button type="button" class="chip" data-filter="thought" data-i18n="thought" aria-pressed="false"></button>
-      <button type="button" class="chip" data-filter="did" data-i18n="did" aria-pressed="false"></button>
-      <button type="button" class="chip" data-filter="learned" data-i18n="learned" aria-pressed="false"></button>
+      <button type="button" class="chip" data-filter="all" data-i18n="all" aria-pressed="true">Všetko</button>
+      <button type="button" class="chip" data-filter="saw" data-i18n="saw" aria-pressed="false">Videl som</button>
+      <button type="button" class="chip" data-filter="thought" data-i18n="thought" aria-pressed="false">Myslel som</button>
+      <button type="button" class="chip" data-filter="did" data-i18n="did" aria-pressed="false">Urobil som</button>
+      <button type="button" class="chip" data-filter="learned" data-i18n="learned" aria-pressed="false">Naučil som sa</button>
     </div>
-    <div id="feed"></div>
 
-    <section class="archive" id="archive" hidden>
-      <h2 class="sec" data-i18n="yestH"></h2>
-      <p class="secsub" data-i18n="yestP"></p>
-      <div id="archiveList"></div>
-    </section>
+    <div id="feed"></div>
   </div>
 </main>
 
@@ -424,11 +330,10 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 <div data-tm-walknav></div>
 <footer>
   <p class="disc" data-i18n="disc">Len informácie, nie odporúčanie. Rozhoduješ sa sám.</p>
-  <p class="legal">Šimon Čierťaský - TraderMaker, IČO 57 992 291, Bratislava, tradermaker.app</p>
+  <p class="legal">Šimon Čierťaský - TradeMaker, IČO 57 992 291, Bratislava, tradermaker.app</p>
   <a data-walk href="index.html" data-i18n="back">Späť na TraderMaker</a>
 </footer>
 
-<script type="application/json" id="trhSample">{"navod": "Ukážkové príspevky pre prázdne Trhovisko. Zobrazia sa len vtedy, keď je localStorage (tm-trhovisko-posts) prázdny. dni_dozadu: 0 = dnes, 1 = včera. hodina: HH:MM. nalada: stan, vlak alebo klud (alebo prázdne). r: číslo (+ zobral, - pridal) alebo null. Polia s príponou _en sú voliteľný anglický preklad.", "prispevky": [{"meno": "Marek", "dni_dozadu": 1, "hodina": "18:20", "nalada": "stan", "videl": "XAU stálo na supporte, cena sa k mojej úrovni nedostala.", "videl_en": "XAU sat on support, price never reached my level.", "myslel": "Chcel som kliknúť skôr, ako to prišlo.", "myslel_en": "I wanted to click before it got there.", "urobil": "Čakal som a neklikol som. A to je win.", "urobil_en": "I waited and didn't click. And that's a win.", "naucil": "", "naucil_en": "", "r": null}, {"meno": "Simona", "dni_dozadu": 1, "hodina": "19:05", "nalada": "vlak", "videl": "", "videl_en": "", "myslel": "Pocit mi hovoril klikni, pravidlo hovorilo čakaj.", "myslel_en": "My gut said click, my rule said wait.", "urobil": "Poslúchla som pravidlo a vlak došiel do stanice.", "urobil_en": "I followed the rule and the train reached the station.", "naucil": "Pravidlo je šéf.", "naucil_en": "The rule is the boss.", "r": 1.5}, {"meno": "Petra", "dni_dozadu": 1, "hodina": "20:30", "nalada": "klud", "videl": "Dva obchody, oba podľa plánu.", "videl_en": "Two trades, both by plan.", "myslel": "Ten prvý nemusel byť.", "myslel_en": "The first one didn't have to be.", "urobil": "Druhý som dokončila v kľude.", "urobil_en": "I finished the second one calmly.", "naucil": "Obchod, čo som neurobila, ma naučil viac ako ten, čo som urobila.", "naucil_en": "The trade I didn't take taught me more than the one I did.", "r": -1}]}</script>
 <script>
 (function(){
   /* ---------- candlestick mountains ---------- */
@@ -475,359 +380,106 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     el('rect',{x:x-3,y:y,width:6,height:8,fill:'#3A2A18'},pg);
   });
 
-  /* ============================================================
-     TRHOVISKO ŽIJE SAMO. Údaje (príspevky) sú len v tomto prehliadači (localStorage):
-       tm-trhovisko-posts  všetky príspevky      tm-trhovisko-meno   meno
-       tm-trhovisko-kutik  môj kútik             tm-trhovisko-ticho  tichý stolík (dnes)
-       tm-ostrov-zahrada   spoločný kľúč Ostrova (len čítame počet dnešných zápisov)
-     Ukážkové príspevky: trhovisko-data.json (má prednosť) alebo blok #trhSample vnútri stránky.
-     Žiadne like, žiadny streak, žiadne poradie. Bez flexu.
-     ============================================================ */
-  var KEY_POSTS='tm-trhovisko-posts', KEY_NAME='tm-trhovisko-meno', KEY_NOOK='tm-trhovisko-kutik', KEY_QUIET='tm-trhovisko-ticho', KEY_ISLAND='tm-ostrov-zahrada';
-  var FIELDS=['saw','thought','did','learned'], MOODS=['stan','vlak','klud'], MAXLEN=280;
-  var FLEX=/\d[\d\s.,]*\s?(€|eur\b|\$|usd\b)|[€$]\s?\d|lambo|ferrari|porsche|rolex|zarobil|zárobok|zarobila|earned|my car|moje auto|nové auto/i;
-
+  /* ---------- content ---------- */
   var T={
     sk:{lead:'Jedna drevená chata, kde sa nezdieľajú peniaze, ale to, čo si videl, myslel, urobil a naučil sa.',
-      ctitle:'Polož na stôl svoju myšlienku',saw:'Videl som',thought:'Myslel som',did:'Urobil som',learned:'Naučil som sa',all:'Všetko',
+      ctitle:'Polož na stôl svoju myšlienku',saw:'Videl som',thought:'Myslel som',did:'Urobil som',learned:'Naučil som sa',
+      ph:'Čo si videl, myslel, urobil alebo sa naučil?',put:'Polož na stôl',all:'Všetko',agree:'Súhlasím',differ:'Myslím inak',
+      empty:'Napíš aspoň vetu.',flex:'Toto patrí mimo chaty. Napíš, čo si videl, myslel, urobil alebo sa naučil, bez čísel o peniazoch a bez áut.',
+      now:'práve teraz',you:'Ty',
       r1:'Trhovisko je jedna drevená chata, kde si ľudia hovoria, čo videli, mysleli, urobili a naučili sa.',
       r2:'Nie je to miesto na predvádzanie: bez peňazí, bez áut, bez lambo, a kto flexuje, ide preč, lebo keď to tu niekto podpáli, všetci sme zhoreli.',
       r3:'Príď, polož na stôl svoju myšlienku, sme v tom spolu.',
-      disc:'Len informácie, nie odporúčanie. Rozhoduješ sa sám.',back:'Späť na TraderMaker',
-      liveH:'Dnes na Trhovisku',liveFire:'Dnes pri ohni',livePosts:'Dnes položených myšlienok',liveR:'Dnes komunita z trhu',liveIsland:'Dnes pravdivých denníčkov v celom Ostrove',liveFireS:'Oheň',
-      fireOn:'Horí',fireOff:'Tlie',rTaken:'zobraté',rAdded:'pridané',rTotal:'Spolu',
-      rNote:'Nie je to celý trh. Je to len naša chata. Len to, čo sme si sem sami priznali.',
-      nobody:'Dnes tu ešte nikto nebol. To je v poriadku. Chata čaká.',
-      fireTextOn:'Oheň horí. Dnes tu už bol niekto.',fireTextOff:'Oheň tlie, čaká na teba. Nemusíš nič, len keď chceš, sadni si.',
-      nameH:'Príď, sadni si',nameP:'Ako ťa tu volajú? Stačí krstné meno. Spýtame sa len raz.',nameLab:'Tvoje meno',namePh:'Napríklad Marek',nameBtn:'Sadnem si',nameSave:'Uložiť meno',nameErr:'Napíš meno, aspoň jedno písmeno.',
-      whoPre:'Sedíš pri ohni ako',changeName:'zmeniť meno',
-      qLabel:'DNEŠNÁ OTÁZKA',
-      dq:['Čo si necháš na budúci týždeň?','Čo ti dnes trh ukázal?','Kde si dnes skoro vyskočil z vlaku?','Čo si dnes neurobil a je to dobre?','Ktorý plán ti dnes držal?','Čo si si dnes priznal?','Čo si sa tento týždeň naučil?'],
-      f_saw:'Čo som videl',f_thought:'Čo som myslel',f_did:'Čo som urobil',f_learned:'Čo som sa naučil',
-      fR:'Dnes som z trhu: zobral (+) / pridal (−), koľko R? Voliteľné.',rPh:'napr. +1,5 R alebo -1 R',fMood:'Nálada (voliteľné)',
-      m_stan:'⛺ Stan',m_vlak:'🚆 Vlak',m_klud:'🌿 Kľud',
-      add:'Pridať',save:'Uložiť',cancel:'Zrušiť',edit:'Upraviť',del:'Zmazať',delAsk:'Zmazať tento príspevok?',delYes:'Áno, zmazať',delNo:'Nechať',
-      empty:'Napíš aspoň jednu vetu.',flex:'Na Trhovisku bez flexu. Napíš radšej, čo si sa naučil.',rErr:'Napíš R číslom so znamienkom, napríklad +1,5 R alebo -1 R.',added:'Položené na stôl.',saved:'Uložené.',
-      quiet:'Som tu, len pozorujem.',quietOn:'Pozorujem pri ohni. Klikni, ak chceš odísť.',quietNote:'Tichý stolík: pribudneš do počtu pri ohni, ale nemusíš nič písať.',
-      nookH:'Môj kútik',nookP:'Čo obchodujem, aký mám plán, čo sa učím. Vidíš ho len ty, v tomto prehliadači.',nookPh:'Obchodujem XAU, plán: max 2 % risk, učím sa nevyskakovať z vlaku.',nookSave:'Uložiť kútik',nookSaved:'Kútik uložený.',
-      todayH:'Dnes na verande',yestH:'Včera pri ohni',yestP:'Čo ostalo z predošlých dní. Nič sa nemaže.',
-      pinned:'Najpravdivejší príspevok dňa',full:'Úplná pravda',today:'dnes',yesterday:'včera',quietDay:'Na verande je ticho. Chata čaká.',noMatch:'V tomto filtri nič nie je.',locale:'sk-SK'},
+      disc:'Len informácie, nie odporúčanie. Rozhoduješ sa sám.',back:'Späť na TraderMaker'},
     en:{lead:'One wooden cabin where we share what we saw, thought, did and learned, not money.',
-      ctitle:'Put your thought on the table',saw:'I saw',thought:'I thought',did:'I did',learned:'I learned',all:'All',
+      ctitle:'Put your thought on the table',saw:'I saw',thought:'I thought',did:'I did',learned:'I learned',
+      ph:'What did you see, think, do or learn?',put:'Put it on the table',all:'All',agree:'I agree',differ:'I see it differently',
+      empty:'Write at least one sentence.',flex:'This belongs outside the cabin. Write what you saw, thought, did or learned, without money figures and without cars.',
+      now:'just now',you:'You',
       r1:'Trhovisko is one wooden cabin where people tell each other what they saw, thought, did and learned.',
       r2:'It is not a place to show off: no money, no cars, no lambo, and whoever flexes leaves, because if someone sets this place on fire, we all burn.',
       r3:'Come in, put your thought on the table, we are in this together.',
-      disc:'Information only, not a recommendation. You decide for yourself.',back:'Back to TraderMaker',
-      liveH:'Today at the Cabin',liveFire:'At the fire today',livePosts:'Thoughts put on the table today',liveR:'Community from the market today',liveIsland:'True diary entries across the whole Island today',liveFireS:'Fire',
-      fireOn:'Burning',fireOff:'Smouldering',rTaken:'taken',rAdded:'added',rTotal:'Total',
-      rNote:'It is not the whole market. It is only our cabin. Only what we admitted here ourselves.',
-      nobody:'Nobody has been here today yet. That is fine. The cabin waits.',
-      fireTextOn:'The fire is burning. Someone has already been here today.',fireTextOff:'The fire is smouldering, waiting for you. You don’t have to do anything, just sit down if you like.',
-      nameH:'Come in, sit down',nameP:'What do they call you here? A first name is enough. We ask only once.',nameLab:'Your name',namePh:'For example Marek',nameBtn:'I’ll sit down',nameSave:'Save name',nameErr:'Write a name, at least one letter.',
-      whoPre:'You sit by the fire as',changeName:'change name',
-      qLabel:'TODAY’S QUESTION',
-      dq:['What will you leave for next week?','What did the market show you today?','Where did you almost jump off the train today?','What did you not do today, and that is good?','Which plan held for you today?','What did you admit to yourself today?','What did you learn this week?'],
-      f_saw:'What I saw',f_thought:'What I thought',f_did:'What I did',f_learned:'What I learned',
-      fR:'Today from the market: took (+) / added (−), how many R? Optional.',rPh:'e.g. +1.5 R or -1 R',fMood:'Mood (optional)',
-      m_stan:'⛺ Tent',m_vlak:'🚆 Train',m_klud:'🌿 Calm',
-      add:'Add',save:'Save',cancel:'Cancel',edit:'Edit',del:'Delete',delAsk:'Delete this post?',delYes:'Yes, delete',delNo:'Keep',
-      empty:'Write at least one sentence.',flex:'No flexing in the Cabin. Write what you learned instead.',rErr:'Write R as a signed number, for example +1.5 R or -1 R.',added:'Put on the table.',saved:'Saved.',
-      quiet:'I am here, just watching.',quietOn:'Watching by the fire. Click if you want to leave.',quietNote:'Quiet table: you join the count by the fire, but you don’t have to write anything.',
-      nookH:'My nook',nookP:'What I trade, what my plan is, what I am learning. Only you see it, in this browser.',nookPh:'I trade XAU, plan: max 2% risk, learning not to jump off the train.',nookSave:'Save nook',nookSaved:'Nook saved.',
-      todayH:'On the porch today',yestH:'Yesterday by the fire',yestP:'What is left from earlier days. Nothing gets deleted.',
-      pinned:'Most truthful post of the day',full:'Full truth',today:'today',yesterday:'yesterday',quietDay:'It is quiet on the porch. The cabin waits.',noMatch:'Nothing in this filter.',locale:'en-GB'}
+      disc:'Information only, not a recommendation. You decide for yourself.',back:'Back to TraderMaker'}
   };
-  var L=(function(){ try { return localStorage.getItem('tm-lang')==='en'?'en':'sk'; } catch(e){ return 'sk'; } })();
-  var posts=[], persisted=false, filter='all', editId=null, askId=null, renaming=false, curDay='', formRef=null, noteTimer=0;
-  var EMBEDDED=null; try { EMBEDDED=JSON.parse(document.getElementById('trhSample').textContent); } catch(e){}
+  var posts=[
+    {id:1,type:'did',who:'Marek',when:{sk:'dnes',en:'today'},
+     title:{sk:'Obchod, čo som neurobil',en:'The trade I didn’t take'},
+     text:{sk:'Videl som XAU na supporte, čakal som, nedočkal som, neklikol som. A to je win.',en:'I saw XAU at support, waited, it never came, I didn’t click. And that’s a win.'},a:0,d:0,mine:null},
+    {id:2,type:'did',who:'Simona',when:{sk:'dnes',en:'today'},
+     title:{sk:'Pravidlo je šéf',en:'The rule is the boss'},
+     text:{sk:'Pocit mi hovoril klikni, pravidlo hovorilo čakaj. Poslúchla som pravidlo.',en:'My gut said click, my rule said wait. I followed the rule.'},a:0,d:0,mine:null},
+    {id:3,type:'saw',who:'Tomáš',when:{sk:'dnes',en:'today'},
+     title:{sk:'Nudný deň',en:'A boring day'},
+     text:{sk:'EUR/USD sa celý deň držalo v úzkom pásme. Pozeral som a nič som nerobil. Aj nuda je informácia.',en:'EUR/USD stayed in a tight range all day. I watched and did nothing. Boredom is information too.'},a:0,d:0,mine:null},
+    {id:4,type:'thought',who:'Šimon',when:{sk:'včera',en:'yesterday'},
+     title:{sk:'Séria je viac',en:'The series is more'},
+     text:{sk:'Jeden obchod nič neznamená. Séria znamená všetko.',en:'One trade means nothing. The series means everything.'},a:0,d:0,mine:null},
+    {id:5,type:'learned',who:'Petra',when:{sk:'včera',en:'yesterday'},
+     title:{sk:'Čo som sa naučila',en:'What I learned'},
+     text:{sk:'Obchod, čo som neurobila, ma naučil viac ako obchod, čo som urobila.',en:'The trade I didn’t take taught me more than the trade I did.'},a:0,d:0,mine:null}
+  ];
+  var L=(function(){ try { return localStorage.getItem('tm-lang') === 'en' ? 'en' : 'sk'; } catch(e){ return 'sk'; } })(), filter='all', ctype='thought', nextId=100;
 
-  function $(id){return document.getElementById(id);}
-  function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
-  function rd(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
-  function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
-  function two(n){return (n<10?'0':'')+n;}
-  function dayOf(ts){var d=new Date(ts);return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());}
-  function dayKey(off){var d=new Date();if(off)d.setDate(d.getDate()+off);return dayOf(d.getTime());}
-  function tx(k){return T[L][k];}
-  function newId(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
-  function norm(s){return String(s).trim().toLowerCase();}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function cnt(n){return n>0?'<i>'+n+'</i>':''}
 
-  /* ---------- čistenie dát ---------- */
-  function str(v){return typeof v==='string'?v.replace(/[\u0000-\u001f]/g,' ').trim().slice(0,MAXLEN):'';}
-  function cleanPost(p){
-    if(!p||typeof p!=='object') return null;
-    var o={id:(typeof p.id==='string'&&p.id)?p.id.slice(0,40):newId(), meno:str(p.meno).slice(0,24), ts:(typeof p.ts==='number'&&isFinite(p.ts))?p.ts:NaN,
-      saw:str(p.saw),thought:str(p.thought),did:str(p.did),learned:str(p.learned),
-      r:(typeof p.r==='number'&&isFinite(p.r)&&Math.abs(p.r)<=100)?p.r:null, mood:MOODS.indexOf(p.mood)>=0?p.mood:'', own:p.own===true};
-    if(!o.meno||isNaN(o.ts)||!(o.saw||o.thought||o.did||o.learned)) return null;
-    if(p.en&&typeof p.en==='object') o.en={saw:str(p.en.saw),thought:str(p.en.thought),did:str(p.en.did),learned:str(p.en.learned)};
-    return o;
-  }
-  function parseR(s){            // vráti číslo, null (prázdne) alebo undefined (zlé)
-    s=String(s).trim(); if(!s) return null;
-    s=s.replace(/[−–—]/g,'-');
-    var m=/^([+-]?)\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*R?$/i.exec(s);
-    if(!m) return undefined;
-    var v=parseFloat(m[2].replace(',','.')); if(v>100) return undefined;
-    if(!m[1]&&v!==0) return undefined;     // bez znamienka len 0
-    return m[1]==='-'?-v:v;
-  }
-  function fmtNum(v){var s=String(Number(Math.abs(v).toFixed(2))); return L==='sk'?s.replace('.',','):s;}
-  function fmtR(v){return (v>0?'+':v<0?'−':'')+fmtNum(v)+' R';}
-
-  /* ---------- ukážky ---------- */
-  function fromSample(j){
-    var out=[];
-    (j&&Array.isArray(j.prispevky)?j.prispevky:[]).slice(0,10).forEach(function(s,i){
-      if(!s||typeof s!=='object') return;
-      var d=new Date(); d.setDate(d.getDate()-(typeof s.dni_dozadu==='number'?s.dni_dozadu:1));
-      var hm=/^(\d{1,2}):(\d{2})$/.exec(typeof s.hodina==='string'?s.hodina:'18:00')||[0,'18','00'];
-      d.setHours(Math.min(23,+hm[1]),Math.min(59,+hm[2]),0,0);
-      var r=typeof s.r==='string'?parseR(s.r):s.r; if(r===undefined) r=null;
-      var p=cleanPost({id:'s'+i,meno:s.meno,ts:d.getTime(),saw:s.videl,thought:s.myslel,did:s.urobil,learned:s.naucil,r:r,mood:s.nalada,own:false,
-        en:{saw:s.videl_en,thought:s.myslel_en,did:s.urobil_en,learned:s.naucil_en}});
-      if(p) out.push(p);
-    });
-    return out;
-  }
-  function loadPosts(){
-    var raw=rd(KEY_POSTS), list=[];
-    if(Array.isArray(raw)) raw.forEach(function(p){var c=cleanPost(p); if(c) list.push(c);});
-    if(list.length){ posts=list; persisted=true; }
-    else { posts=fromSample(EMBEDDED); persisted=false; }
-  }
-  function save(){ persisted=true; wr(KEY_POSTS,posts); }
-
-  /* ---------- meno, tichý stolík, Ostrov ---------- */
-  function getName(){var n=rd(KEY_NAME); return (typeof n==='string'&&n.trim())?n.trim().slice(0,24):'';}
-  function quietToday(){var q=rd(KEY_QUIET); return (q&&q.d===dayKey()&&typeof q.meno==='string'&&q.meno.trim())?q.meno.trim():'';}
-  function todays(){var k=dayKey(); return posts.filter(function(p){return dayOf(p.ts)===k;});}
-  function atFire(){
-    var seen={}, names=[];
-    function add(n){var k=norm(n); if(k&&!seen[k]){seen[k]=1;names.push(n);}}
-    todays().sort(function(a,b){return a.ts-b.ts;}).forEach(function(p){add(p.meno);});
-    var q=quietToday(); if(q) add(q);
-    return names;
-  }
-  function islandToday(){
-    var d=rd(KEY_ISLAND); if(!d||!Array.isArray(d.log)) return 0;
-    var k=dayKey(), n=0; d.log.forEach(function(t){ if(typeof t==='number'&&isFinite(t)&&dayOf(t)===k) n++; }); return n;
-  }
-
-  /* ---------- kontrola vstupu ---------- */
-  function check(v){
-    var any=false, i, k;
-    for(i=0;i<FIELDS.length;i++){ k=FIELDS[i]; if(v[k].trim()) any=true; }
-    if(!any) return {err:'empty',field:'saw'};
-    for(i=0;i<FIELDS.length;i++){ k=FIELDS[i]; if(FLEX.test(v[k])) return {err:'flex',field:k}; }
-    var r=null, rt=v.rText.trim();
-    if(rt){ if(FLEX.test(rt)) return {err:'flex',field:'r'}; r=parseR(rt); if(r===undefined) return {err:'rErr',field:'r'}; }
-    return {ok:true,r:r};
-  }
-
-  /* ---------- formulár (nový aj úprava) ---------- */
-  function buildForm(idp,init,submitKey,onSubmit,onCancel){
-    var f=el('form','pform'); f.noValidate=true; var refs={mood:init.mood||''};
-    FIELDS.forEach(function(k){
-      var w=el('div','fld'), lab=el('label'); lab.htmlFor=idp+k; lab.setAttribute('data-i18n','f_'+k);
-      var ta=document.createElement('textarea'); ta.id=idp+k; ta.maxLength=MAXLEN; ta.rows=2; ta.value=init[k]||'';
-      w.appendChild(lab); w.appendChild(ta); f.appendChild(w); refs[k]=ta;
-    });
-    var wr1=el('div','fld'), lr=el('label'); lr.htmlFor=idp+'r'; lr.setAttribute('data-i18n','fR');
-    var ri=document.createElement('input'); ri.type='text'; ri.id=idp+'r'; ri.maxLength=12; ri.setAttribute('data-i18n-ph','rPh'); ri.value=(typeof init.r==='number')?fmtR(init.r):'';
-    wr1.appendChild(lr); wr1.appendChild(ri); f.appendChild(wr1); refs.r=ri;
-    var wm=el('div','fld'), lm=el('span','lab'); lm.setAttribute('data-i18n','fMood'); var mg=el('div','moods'); mg.setAttribute('role','group');
-    MOODS.forEach(function(m){
-      var b=el('button','chip'); b.type='button'; b.setAttribute('data-i18n','m_'+m); b.setAttribute('aria-pressed',refs.mood===m?'true':'false');
-      b.addEventListener('click',function(){ refs.mood=(refs.mood===m)?'':m; [].forEach.call(mg.children,function(x,i){x.setAttribute('aria-pressed',MOODS[i]===refs.mood?'true':'false');}); });
-      mg.appendChild(b);
-    });
-    wm.appendChild(lm); wm.appendChild(mg); f.appendChild(wm);
-    var row=el('div','row'), sb=el('button','put'); sb.type='submit'; sb.setAttribute('data-i18n',submitKey);
-    var note=el('p','pnote'); note.setAttribute('role','status'); note.setAttribute('aria-live','polite');
-    row.appendChild(sb);
-    if(onCancel){ var cb=el('button','mini'); cb.type='button'; cb.setAttribute('data-i18n','cancel'); cb.addEventListener('click',onCancel); row.appendChild(cb); }
-    row.appendChild(note); f.appendChild(row);
-    function vals(){return {saw:refs.saw.value,thought:refs.thought.value,did:refs.did.value,learned:refs.learned.value,rText:refs.r.value,mood:refs.mood};}
-    f.addEventListener('submit',function(e){
-      e.preventDefault();
-      var v=vals(), c=check(v);
-      if(!c.ok){ note.className='pnote'; note.textContent=tx(c.err); (refs[c.field]||refs.saw).focus(); return; }
-      note.textContent=''; onSubmit(v,c,note,refs);
-    });
-    return {form:f,refs:refs,note:note,reset:function(){FIELDS.forEach(function(k){refs[k].value='';}); refs.r.value=''; refs.mood=''; [].forEach.call(mg.children,function(x){x.setAttribute('aria-pressed','false');});}};
-  }
-
-  /* ---------- karty ---------- */
-  function isFull(p){return !!(p.saw&&p.thought&&p.did&&p.learned&&p.r!==null);}
-  function ptext(p,k){return (L==='en'&&p.en&&p.en[k])?p.en[k]:p[k];}
-  function whenStr(ts){
-    var k=dayOf(ts), t=new Date(ts).toLocaleTimeString(tx('locale'),{hour:'2-digit',minute:'2-digit'}), d;
-    if(k===dayKey()) d=tx('today'); else if(k===dayKey(-1)) d=tx('yesterday'); else d=new Intl.DateTimeFormat(tx('locale'),{day:'numeric',month:'numeric',year:'numeric'}).format(new Date(ts));
-    return d+' · '+t;
-  }
-  function card(p){
-    var a=el('article','card'+(isFull(p)?' full':'')); a.setAttribute('data-id',p.id);
-    if(editId===p.id){
-      var fb=buildForm('e'+p.id.replace(/\W/g,'')+'-',p,'save',function(v,c){
-        FIELDS.forEach(function(k){p[k]=str(v[k]);}); p.r=c.r; p.mood=v.mood; p.en=undefined; save(); editId=null; render();
-      },function(){editId=null;render();});
-      a.appendChild(fb.form); return a;
-    }
-    var meta=el('div','meta'); meta.appendChild(el('b','',p.meno));
-    if(p.mood) meta.appendChild(el('span','tag',tx('m_'+p.mood)));
-    if(p.r!==null) meta.appendChild(el('span','rchip '+(p.r>0?'pos':p.r<0?'neg':'zero'),fmtR(p.r)));
-    if(isFull(p)) meta.appendChild(el('span','badge',tx('full')));
-    meta.appendChild(el('span','when',whenStr(p.ts)));
-    a.appendChild(meta);
-    FIELDS.forEach(function(k){ var v=ptext(p,k); if(!v) return; var q=el('p'); q.appendChild(el('b','',tx('f_'+k)+': ')); q.appendChild(document.createTextNode(v)); a.appendChild(q); });
-    if(p.own){
-      var acts=el('div','acts');
-      if(askId===p.id){
-        acts.appendChild(el('span','ask',tx('delAsk')));
-        var y=el('button','mini danger',tx('delYes')); y.type='button'; y.addEventListener('click',function(){posts=posts.filter(function(x){return x.id!==p.id;}); askId=null; save(); render();});
-        var n=el('button','mini',tx('delNo')); n.type='button'; n.addEventListener('click',function(){askId=null;render();});
-        acts.appendChild(y); acts.appendChild(n);
-      } else {
-        var e1=el('button','mini',tx('edit')); e1.type='button'; e1.addEventListener('click',function(){editId=p.id;askId=null;render();});
-        var d1=el('button','mini',tx('del')); d1.type='button'; d1.addEventListener('click',function(){askId=p.id;editId=null;render();});
-        acts.appendChild(e1); acts.appendChild(d1);
-      }
-      a.appendChild(acts);
-    }
-    return a;
-  }
-  function matches(p){return filter==='all'||!!p[filter];}
-
-  /* ---------- vykresľovanie ---------- */
-  function applyI18n(){
-    document.documentElement.lang=L;
-    document.querySelectorAll('[data-i18n]').forEach(function(e){var v=T[L][e.getAttribute('data-i18n')]; if(typeof v==='string') e.textContent=v;});
-    document.querySelectorAll('[data-i18n-ph]').forEach(function(e){var v=T[L][e.getAttribute('data-i18n-ph')]; if(typeof v==='string') e.placeholder=v;});
-    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===L);});
-  }
-  function peopleStr(n){
-    if(L==='en') return n+' '+(n===1?'person':'people');
-    return n+' '+(n===1?'človek':(n>=2&&n<=4)?'ľudia':'ľudí');
-  }
-  var PAL=['#7A4E28','#4B6B3F','#A9493E','#5A3718','#6B4A22','#3F5F73'];
-  function colorOf(n){var s=norm(n),h=0,i; for(i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return PAL[h%PAL.length];}
-  function renderLive(){
-    var t=tx.bind(null), box=$('live'), names=atFire(), td=todays(), lit=names.length>0;
-    var taken=0, added=0, cnt=0;
-    td.forEach(function(p){ if(p.r===null) return; cnt++; if(p.r>0) taken+=p.r; else if(p.r<0) added+=-p.r; });
-    taken=Math.round(taken*100)/100; added=Math.round(added*100)/100; var total=Math.round((taken-added)*100)/100;
-    box.innerHTML='';
-    box.appendChild(el('h2','',t('liveH')));
-    var fr=el('div','fire-row'); fr.appendChild(el('span','fire-ico',lit?'🔥':'🪵')); fr.lastChild.setAttribute('aria-hidden','true');
-    fr.appendChild(el('p','fire-text',t(lit?'fireTextOn':'fireTextOff'))); box.appendChild(fr);
-    var g=el('div','stats');
-    function stat(label,big,cls){var s=el('div','stat'+(cls?' '+cls:'')); s.appendChild(el('b','',big)); s.appendChild(el('span','',label)); g.appendChild(s); return s;}
-    var s1=stat(t('liveFire'),peopleStr(names.length));
-    if(names.length){ var ini=el('div','initials'); names.slice(0,12).forEach(function(n){var c=el('span','ini',Array.from(n)[0].toUpperCase()); c.style.background=colorOf(n); c.setAttribute('aria-hidden','true'); ini.appendChild(c);}); s1.appendChild(ini); }
-    stat(t('livePosts'),String(td.length));
-    stat(t('liveFireS'),t(lit?'fireOn':'fireOff'),lit?'fire-lit':'');
-    stat(t('liveIsland'),String(islandToday()));
-    var rs=stat(t('liveR'),'+'+fmtNum(taken)+' R '+t('rTaken')+' / −'+fmtNum(added)+' R '+t('rAdded')+' / '+t('rTotal')+' '+(total>0?'+':total<0?'−':'')+fmtNum(total)+' R','wide');
-    rs.appendChild(el('span','',t('rNote')));
-    box.appendChild(g);
-    if(!names.length) box.appendChild(el('p','small',t('nobody')));
-    var fire=$('fire'); if(fire) fire.setAttribute('data-state',lit?'lit':'low');
-  }
-  function renderFeed(){
-    var k=dayKey(), feed=$('feed'), pin=$('pinned'), ar=$('archive'), al=$('archiveList'), desc=function(a,b){return b.ts-a.ts;};
-    feed.innerHTML=''; pin.innerHTML=''; al.innerHTML='';
-    var today=posts.filter(function(p){return dayOf(p.ts)===k;}).sort(desc);
-    var pinP=today.filter(isFull)[0]||null;
-    if(pinP){ var w=el('section','pinned'); w.appendChild(el('h2','sec',tx('pinned'))); w.appendChild(card(pinP)); pin.appendChild(w); }
-    var list=today.filter(function(p){return p!==pinP&&matches(p);});
-    list.forEach(function(p){feed.appendChild(card(p));});
-    if(!list.length&&!pinP) feed.appendChild(el('p','emptyday',today.length?tx('noMatch'):tx('quietDay')));
-    var others=posts.filter(function(p){return dayOf(p.ts)!==k&&matches(p);}).sort(desc), groups=[], idx={};
-    others.forEach(function(p){var d=dayOf(p.ts); if(!(d in idx)){idx[d]=groups.length; groups.push({d:d,items:[]});} groups[idx[d]].items.push(p);});
-    groups.forEach(function(gp,i){
-      var det=document.createElement('details'); if(i===0) det.open=true;
-      var sm=document.createElement('summary'), dt=new Date(gp.d+'T12:00:00'), s=new Intl.DateTimeFormat(tx('locale'),{weekday:'long',day:'numeric',month:'numeric'}).format(dt);
-      sm.textContent=(gp.d===dayKey(-1)?tx('yesterday')+' · ':'')+s+' · '+gp.items.length;
-      det.appendChild(sm); gp.items.forEach(function(p){det.appendChild(card(p));}); al.appendChild(det);
-    });
-    ar.hidden=!groups.length;
-  }
-  function renderGate(){
-    var n=getName(), gate=!n||renaming;
-    $('nameGate').hidden=!gate; $('userArea').hidden=gate;
-    $('whoName').textContent=n; $('nameCancel').hidden=!renaming;
-    $('nameBtn').textContent=tx(renaming?'nameSave':'nameBtn');
-    var qb=$('quietBtn'), on=!!quietToday(); qb.setAttribute('aria-pressed',on?'true':'false'); qb.textContent=tx(on?'quietOn':'quiet');
-  }
   function render(){
-    applyI18n();
-    $('dq').textContent=tx('dq')[new Date().getDay()];
-    renderGate(); renderLive(); renderFeed();
-    applyI18n();
-    document.body.classList.add('ready');
+    var h='';
+    posts.forEach(function(p){
+      if(filter!=='all'&&p.type!==filter)return;
+      h+='<article class="card"><div class="meta"><b>'+esc(p.who[L]||p.who)+'</b><span class="tag">'+T[L][p.type]+'</span><span class="when">'+esc(p.when[L])+'</span></div>'
+        +(p.title?'<h3>'+esc(p.title[L])+'</h3>':'')
+        +'<p>'+esc(p.text[L])+'</p>'
+        +'<div class="react">'
+        +'<button type="button" data-id="'+p.id+'" data-act="a" aria-pressed="'+(p.mine==='a')+'">'+T[L].agree+cnt(p.a)+'</button>'
+        +'<button type="button" data-id="'+p.id+'" data-act="d" aria-pressed="'+(p.mine==='d')+'">'+T[L].differ+cnt(p.d)+'</button>'
+        +'</div></article>';
+    });
+    document.getElementById('feed').innerHTML=h;
   }
 
-  /* ---------- ovládanie ---------- */
-  $('filters').addEventListener('click',function(e){
-    var b=e.target.closest('[data-filter]'); if(!b) return; filter=b.getAttribute('data-filter');
-    [].forEach.call(this.querySelectorAll('[data-filter]'),function(x){x.setAttribute('aria-pressed',x===b);}); renderFeed();
+  function applyLang(){
+    document.documentElement.lang=L;
+    document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=T[L][e.getAttribute('data-i18n')]});
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(e){e.placeholder=T[L][e.getAttribute('data-i18n-ph')]});
+    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===L)});
+    document.getElementById('note').textContent='';
+    render();
+  }
+
+  document.addEventListener('tm-lang',function(e){L=e.detail==='en'?'en':'sk';applyLang()});
+  document.getElementById('ctypes').addEventListener('click',function(e){
+    var b=e.target.closest('[data-ctype]'); if(!b)return; ctype=b.getAttribute('data-ctype');
+    this.querySelectorAll('[data-ctype]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
   });
-  $('nameForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=str($('nameIn').value).replace(/\s+/g,' ').slice(0,24), note=$('nameNote');
-    if(!v||!/[\p{L}\p{N}]/u.test(v)){note.textContent=tx('nameErr');$('nameIn').focus();return;}
-    if(FLEX.test(v)){note.textContent=tx('flex');$('nameIn').focus();return;}
-    note.textContent='';
-    var old=getName();
-    wr(KEY_NAME,v);
-    if(old&&norm(old)!==norm(v)){ posts.forEach(function(p){if(p.own) p.meno=v;}); if(persisted) save(); var q=rd(KEY_QUIET); if(q&&q.d===dayKey()) wr(KEY_QUIET,{d:q.d,meno:v}); }
-    renaming=false; $('nameIn').value=''; render();
-  });
-  $('nameCancel').addEventListener('click',function(){renaming=false;render();});
-  $('renameBtn').addEventListener('click',function(){renaming=true;render();$('nameIn').value=getName();$('nameIn').focus();});
-  $('quietBtn').addEventListener('click',function(){
-    var n=getName(); if(!n) return;
-    if(quietToday()) wr(KEY_QUIET,{d:'',meno:''}); else wr(KEY_QUIET,{d:dayKey(),meno:n});
+  document.getElementById('filters').addEventListener('click',function(e){
+    var b=e.target.closest('[data-filter]'); if(!b)return; filter=b.getAttribute('data-filter');
+    this.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
     render();
   });
-  $('nookForm').addEventListener('submit',function(e){
+  document.getElementById('feed').addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]'); if(!b)return;
+    var id=+b.getAttribute('data-id'), act=b.getAttribute('data-act'), p=posts.filter(function(x){return x.id===id})[0];
+    if(p.mine===act){p[act]--;p.mine=null}
+    else{if(p.mine)p[p.mine]--;p.mine=act;p[act]++}
+    render();
+    var f=document.querySelector('[data-id="'+id+'"][data-act="'+act+'"]'); if(f)f.focus();
+  });
+
+  var FLEX=/\d[\d\s.,]*\s?(€|eur\b|\$|usd\b)|[€$]\s?\d|lambo|ferrari|porsche|rolex|zarobil|zárobok|zarobila|earned|my car|moje auto|nové auto/i;
+  document.getElementById('form').addEventListener('submit',function(e){
     e.preventDefault();
-    var ta=$('nookIn'), note=$('nookNote'), v=str(ta.value);
-    if(FLEX.test(v)){note.className='pnote';note.textContent=tx('flex');ta.focus();return;}
-    wr(KEY_NOOK,v); note.className='pnote ok'; note.textContent=tx('nookSaved');
-    clearTimeout(noteTimer); noteTimer=setTimeout(function(){note.textContent='';},4000);
+    var ta=document.getElementById('ctext'), note=document.getElementById('note'), v=ta.value.trim();
+    if(!v){note.textContent=T[L].empty;ta.focus();return}
+    if(FLEX.test(v)){note.textContent=T[L].flex;ta.focus();return}
+    note.textContent='';
+    posts.unshift({id:nextId++,type:ctype,who:{sk:T.sk.you,en:T.en.you},when:{sk:T.sk.now,en:T.en.now},title:null,text:{sk:v,en:v},a:0,d:0,mine:null});
+    ta.value=''; filter='all';
+    document.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-filter')==='all')});
+    render();
   });
-  function buildComposer(){
-    var host=$('formHost'); host.innerHTML='';
-    formRef=buildForm('c-',{},'add',function(v,c,note){
-      var name=getName(); if(!name) return;
-      var p={id:newId(),meno:name,ts:Date.now(),r:c.r,mood:v.mood,own:true};
-      FIELDS.forEach(function(k){p[k]=str(v[k]);});
-      posts.unshift(p); save(); formRef.reset(); render();
-      note.className='pnote ok'; note.textContent=tx('added');
-      clearTimeout(noteTimer); noteTimer=setTimeout(function(){note.textContent='';},4000);
-    });
-    host.appendChild(formRef.form);
-  }
-  function loadNook(){ var v=rd(KEY_NOOK); if(typeof v==='string') $('nookIn').value=v.slice(0,MAXLEN); }
 
-  /* ---------- čas beží sám: polnoc, ďalšie karty, druhé okno ---------- */
-  function tick(){ if(dayKey()!==curDay){ curDay=dayKey(); editId=null; askId=null; render(); } else { renderLive(); } }
-  setInterval(tick,20000);
-  document.addEventListener('visibilitychange',function(){ if(!document.hidden) tick(); });
-  window.addEventListener('storage',function(e){
-    if(e.key===KEY_ISLAND||e.key===KEY_QUIET||e.key===KEY_NAME){ renderLive(); if(e.key!==KEY_ISLAND) render(); }
-    if(e.key===KEY_POSTS){ loadPosts(); render(); }
-  });
-  document.addEventListener('tm-lang',function(e){ L=e.detail==='en'?'en':'sk'; $('nameNote').textContent=''; render(); });
-
-  /* ---------- štart ---------- */
-  curDay=dayKey();
-  loadPosts(); buildComposer(); loadNook(); render();
-  fetch('trhovisko-data.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }).then(function(j){
-    if(persisted) return; var list=fromSample(j); if(list.length){ posts=list; render(); }
-  }).catch(function(){});
+  applyLang();
 })();
 </script>
 <script id="tm-walk-js">
@@ -861,11 +513,6 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   /* ---------- /NASTAVENIA ---------- */
 
   var root = document.documentElement;
-  var ISL = {};
-  function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
-    var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
-    return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
-  }
   var PAGE = root.getAttribute('data-tm-page') || '';
   var TOP = root.getAttribute('data-tm-top') || 'over';   // over | pad | own
   var busy = false, ov = null;
@@ -949,8 +596,8 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       '<button type="button" data-tmlang="sk">SK</button><button type="button" data-tmlang="en">EN</button></div>' +
       '<span class="tm-brand">TRADERMAKER</span></div>' +
       (toIndex
-        ? '<a class="tm-home" href="' + U('index') + '" data-walk data-sk="DOMOV" data-en="HOME">DOMOV</a>'
-        : '<a class="tm-home" href="' + U('ostrov') + '" data-walk>OSTROV</a>');
+        ? '<a class="tm-home" href="index.html" data-walk data-sk="DOMOV" data-en="HOME">DOMOV</a>'
+        : '<a class="tm-home" href="ostrov.html" data-walk>OSTROV</a>');
     document.body.insertBefore(h, document.body.firstChild);
     h.querySelectorAll('[data-tmlang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-tmlang')); });
@@ -962,7 +609,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     n.className = 'tm-pill';
     n.setAttribute('aria-label', 'TraderMaker');
     n.innerHTML = PILL.map(function (p) {
-      return '<a href="' + U(p[0]) + '" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
+      return '<a href="' + p[0] + '.html" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
     }).join('');
     document.body.appendChild(n);
     var on = n.querySelector('a.on');
@@ -973,8 +620,8 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (!f || !slot) return;
     slot.className = 'tm-walknav';
     slot.innerHTML =
-      '<a href="' + U(f.back) + '" data-walk data-sk="SPÄŤ" data-en="BACK">SPÄŤ</a>' +
-      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">POKRAČOVAŤ V PRECHÁDZKE</a>';
+      '<a href="' + f.back + '.html" data-walk data-sk="SPÄŤ" data-en="BACK">SPÄŤ</a>' +
+      '<a class="primary" href="' + f.next + '.html" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">POKRAČOVAŤ V PRECHÁDZKE</a>';
   }
 
   /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */

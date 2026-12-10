@@ -20,7 +20,7 @@ name: daily-market
 #              MARKET_STATE_PUBLIC (voliteľné, default false)
 # ---------------------------------------------------------------------------
 
-on:
+"on":
   schedule:
     - cron: "0 4 * * *"
     - cron: "0 5 * * *"

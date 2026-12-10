@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-tm-page="stanica" data-tm-top="own"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Station | Island | TraderMaker</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box} html,body{background:#070E1A;color:#E8E0C8;font-family:Georgia,serif;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:absolute;top:0;left:0;right:0;z-index:40}
+header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size:13px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.back{color:#fff;text-decoration:none;font:600 12px Arial,sans-serif;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;background:rgba(7,14,26,.45);backdrop-filter:blur(10px)}
+.live{position:absolute;top:56px;right:18px;z-index:40;display:flex;gap:8px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(7,14,26,.6);border:1px solid rgba(232,185,35,.35);backdrop-filter:blur(10px);font:9px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:rgba(255,255,255,.9)}
+.live i{width:7px;height:7px;border-radius:50%;background:#E8B923;box-shadow:0 0 10px #E8B923} .live b{color:#E8B923}
+.hero{width:100vw;position:relative;left:50%;transform:translateX(-50%);margin:0;padding:0;line-height:0;overflow:hidden;background:#070E1A;height:min(88vh,820px)}
+.hero img{width:100vw;height:min(88vh,820px);object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,14,26,.52) 0%,transparent 26%,transparent 60%,rgba(7,14,26,.92) 100%);pointer-events:none}
+.hero-text{position:absolute;top:78px;left:18px;text-align:left;z-index:20;pointer-events:none;line-height:1.25;padding:0 18px;max-width:560px}
+.hero-text .k{font:700 10px Arial,sans-serif;letter-spacing:.28em;color:#E8B923;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.hero-text h1{font-size:clamp(44px,7vw,72px);font-weight:400;text-shadow:0 4px 24px rgba(0,0,0,.9);margin-top:8px}
+.hero-text p{color:#fff;font-style:italic;font-size:15px;margin-top:10px;text-shadow:0 2px 12px rgba(0,0,0,.9);max-width:480px;line-height:1.6}
+.content{max-width:920px;margin:-38px auto 0;position:relative;z-index:30;background:#0A1422;border:1px solid rgba(232,185,35,.32);border-radius:14px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.content .label{font:800 10px Arial,sans-serif;letter-spacing:.22em;color:#E8B923} .content h2{font-size:26px;font-weight:400;margin-top:8px;line-height:1.2} .content p{font-size:14px;line-height:1.7;color:#D1D5DB;margin-top:10px} .content p b{color:#E8B923}
+.quote{margin-top:16px;border-left:3px solid #E8B923;padding-left:14px;font-style:italic;color:#E8E0C8;font-size:15px;line-height:1.6}
+.rules{display:grid;gap:10px;margin-top:16px} .rules div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px} .rules b{display:block;font:800 13px Arial,sans-serif;color:#F3F4F6} .rules span{font-size:13px;color:#D1D5DB;display:block;margin-top:4px;line-height:1.6}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap} .nav a{border:1px solid rgba(255,255,255,.3);color:#fff;padding:11px 16px;border-radius:999px;text-decoration:none;font:700 12px Arial,sans-serif} .nav a.primary{background:#E8B923;border-color:#E8B923;color:#070E1A}
+.mantra{max-width:720px;margin:22px auto 0;text-align:center;border-top:1px dashed rgba(232,185,35,.45);border-bottom:1px dashed rgba(232,185,35,.45);padding:20px;font-style:italic;color:#E8B923;font-size:15px;line-height:1.65}
+.foot{max-width:920px;margin:0 auto;padding:20px;text-align:center;color:#6B7280;font:12px Arial,sans-serif;line-height:1.65}
+.pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(10,14,26,.9);border:1px solid rgba(232,185,35,.3);backdrop-filter:blur(14px);white-space:nowrap} .pill a{color:rgba(255,255,255,.6);padding:10px 12px;border-radius:999px;font:600 10px Arial,sans-serif;letter-spacing:.08em;text-decoration:none} .pill a.on{color:#070E1A;background:#E8B923}
+@media(max-width:640px){.hero,.hero img{height:76vh}.pill a{padding:10px 8px;font-size:9px}.hero-text{top:72px}}
+</style><style id="tm-ostrov-stanica-css">
+/* --- Living Station: the whole scene changes (step 3) --- */
+.stnscene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stnscene.ready{transition:filter .8s ease}
+.stn-tr{opacity:0}
+.stnscene.ready .stn-tr,.stnscene.ready #stnWarm{transition:opacity .8s ease}
+#stnWarm{opacity:0}
+@keyframes stnDrift{0%{transform:translateX(0)}50%{transform:translateX(130px)}100%{transform:translateX(0)}}
+#stnCmove.drift{animation:stnDrift 60s ease-in-out infinite}
+.stn-say{font-style:italic!important;color:#E8B923!important;font-size:15px!important;line-height:1.65!important}
+.stn-board{display:none;margin-top:14px;border:1px solid rgba(232,185,35,.4);border-radius:10px;background:#E8E0C8;color:#1b130d;padding:12px 14px;font:13px ui-monospace,Menlo,monospace}
+.stn-board h3{font:800 11px Arial,sans-serif;letter-spacing:.2em;color:#7a5a1e;margin-bottom:8px}
+.stn-board div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dotted rgba(27,19,13,.3)}
+.stn-board em{display:block;font:italic 13px Georgia,serif;color:#5a4a30;padding:4px 0}
+@media(max-width:700px){.stn-board{display:block}}
+.gwrite{margin-top:22px;text-align:center}
+.gbtn{min-height:44px;padding:0 22px;border:1px solid #E8B923;border-radius:999px;background:#E8B923;color:#070E1A;font:700 13px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
+.gbtn:hover{filter:brightness(1.08)}
+.gnote{margin-top:8px!important;font:12px Arial,sans-serif!important;color:#9aa1b5!important;line-height:1.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.stnscene.ready,.stnscene.ready .stn-tr,.stnscene.ready #stnWarm{transition:none}#stnCmove.drift{animation:none}}
+</style>
+<style id="tm-walk-css">
+/* ===== TM-WALK: shared transition + navigation ===== */
+html{background:#070E1A}
+#tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
+#tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s ease}
+#tm-walk .tm-w-t{font:600 clamp(18px,4vw,26px) Georgia,serif;letter-spacing:.32em;padding-left:.32em;color:#E8E0C8}
+#tm-walk .tm-w-bar{width:min(320px,70vw);height:4px;border-radius:4px;overflow:hidden;background:rgba(232,185,35,.18)}
+#tm-walk .tm-w-bar i{display:block;height:100%;background:#E8B923;transform:scaleX(0);transform-origin:left center}
+#tm-walk.on .tm-w-bar i{transform:scaleX(1);transition:transform 1.45s linear}
+#tm-walk.tm-rm{transition:opacity .2s ease}
+#tm-walk.tm-rm .tm-w-bar{display:none}
+#tm-walk.tm-rm.on .tm-w-bar i{transition:none}
+
+.tm-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:rgba(10,14,26,.92);border:1px solid rgba(232,185,35,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tm-pill::-webkit-scrollbar{display:none}
+.tm-pill a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.68);text-decoration:none;font:600 10px Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.tm-pill a:hover{color:#fff}
+.tm-pill a.on{background:#E8B923;color:#070E1A}
+
+.tm-walknav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:920px;margin:20px auto 0;padding:0 18px}
+.tm-walknav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.08em}
+.tm-walknav a.primary{background:#E8B923;border-color:#E8B923;color:#070E1A}
+.content .tm-walknav{padding:0;margin-top:20px}
+
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html[data-tm-top="pad"] body{padding-top:62px}
+html:not([data-tm-top="own"]) .live{top:68px!important}
+html[data-tm-top="over"] .hero-text{top:88px!important}
+@media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
+/* ===== /TM-WALK ===== */
+</style>
+<meta name="description" content="Station on the ground floor of the pagoda: you are already on the train. The entry was a decision, now finish it calmly and do not jump off a moving train.">
+<meta property="og:title" content="Station | Island | TraderMaker">
+<meta property="og:description" content="Station on the ground floor of the pagoda: you are already on the train. The entry was a decision, now finish it calmly and do not jump off a moving train.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tradermaker.app/en/stanica.html">
+<meta property="og:image" content="https://www.tradermaker.app/assets/img/tm-og-0e386028aa46.jpg">
+<style id="tm-top-css">
+/* ===== TM-TOP: jednotný horný bar SK/EN (rovnaký vo všetkých súboroch) ===== */
+.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
+.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
+.tm-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;text-decoration:none}
+.tm-lang a[aria-current="true"]{background:#E8B923;color:#070E1A}
+.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
+.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
+.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
+@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
+/* ===== /TM-TOP ===== */
+</style>
+<style id="tm-top-offset">
+/* odsadenie pre pevný bar (zachováva pôvodné rozloženie stránky) */
+.live{top:68px!important}
+.hero-text{top:88px!important}
+</style>
+</head><body>
+<header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Language"><a href="/ostrov/stanica.html" hreflang="sk" lang="sk">SK</a><a href="/en/ostrov/stanica.html" hreflang="en" lang="en" aria-current="true">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/en/">HOME</a></header>
+<header><div class="live"><i></i><span>LIVE • LOCKED</span><b>ISLAND • Station</b></div></header>
+<section class="hero"><svg class="stnscene" id="stnScene" data-tm-hero viewBox="0 0 1920 1280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Station - a waiting room with a view of the sea">
+<defs><symbol id="stnTrain" viewBox="0 0 560 70">
+<g fill="#1b1521" stroke="#0b0810" stroke-width="2">
+<rect x="0" y="12" width="124" height="46" rx="9"/><rect x="132" y="12" width="124" height="46" rx="9"/><rect x="264" y="12" width="124" height="46" rx="9"/>
+<path d="M396 58 L396 22 Q396 10 410 10 L470 10 L470 2 L486 2 L486 10 L500 10 Q548 18 556 58 Z"/>
+</g>
+<g fill="#E8B923" opacity=".85"><rect x="0" y="50" width="124" height="4"/><rect x="132" y="50" width="124" height="4"/><rect x="264" y="50" width="124" height="4"/><rect x="396" y="50" width="160" height="4"/></g>
+<g fill="#FFD27A">
+<rect x="12" y="22" width="22" height="16" rx="3"/><rect x="42" y="22" width="22" height="16" rx="3"/><rect x="72" y="22" width="22" height="16" rx="3"/><rect x="100" y="22" width="14" height="16" rx="3"/>
+<rect x="144" y="22" width="22" height="16" rx="3"/><rect x="174" y="22" width="22" height="16" rx="3"/><rect x="204" y="22" width="22" height="16" rx="3"/><rect x="232" y="22" width="14" height="16" rx="3"/>
+<rect x="276" y="22" width="22" height="16" rx="3"/><rect x="306" y="22" width="22" height="16" rx="3"/><rect x="336" y="22" width="22" height="16" rx="3"/><rect x="364" y="22" width="14" height="16" rx="3"/>
+<rect x="412" y="20" width="30" height="18" rx="3"/><rect x="520" y="26" width="14" height="10" rx="3" fill="#FFF1C4"/>
+</g>
+<g fill="#0b0810"><circle cx="30" cy="64" r="6"/><circle cx="100" cy="64" r="6"/><circle cx="162" cy="64" r="6"/><circle cx="232" cy="64" r="6"/><circle cx="294" cy="64" r="6"/><circle cx="364" cy="64" r="6"/><circle cx="430" cy="64" r="7"/><circle cx="500" cy="64" r="7"/></g>
+</symbol>
+<radialGradient id="stnG"><stop offset="0" stop-color="#FFB454" stop-opacity=".95"/><stop offset=".45" stop-color="#FF9A3C" stop-opacity=".35"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></radialGradient>
+<linearGradient id="stnRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC36A" stop-opacity=".30"/><stop offset="1" stop-color="#FFC36A" stop-opacity="0"/></linearGradient>
+</defs>
+<image href="../assets/img/tm-0e386028aa46.webp" width="1920" height="1280" preserveAspectRatio="none"/>
+<g id="stnC" class="stn-tr"><g id="stnCmove"><path d="M860 826 H1250" stroke="#0d0a12" stroke-width="5"/><path d="M876 826 V856" stroke="#0d0a12" stroke-width="5"/><path d="M936 826 V856" stroke="#0d0a12" stroke-width="5"/><path d="M996 826 V856" stroke="#0d0a12" stroke-width="5"/><path d="M1056 826 V856" stroke="#0d0a12" stroke-width="5"/><path d="M1116 826 V856" stroke="#0d0a12" stroke-width="5"/><path d="M1176 826 V856" stroke="#0d0a12" stroke-width="5"/><path d="M1236 826 V856" stroke="#0d0a12" stroke-width="5"/><rect x="900" y="830" width="270" height="26" fill="url(#stnRefl)"/><use href="#stnTrain" x="900" y="784" width="270" height="34"/></g></g>
+<g id="stnA" class="stn-tr"><path d="M680 906 H1070" stroke="#0d0a12" stroke-width="5"/><path d="M696 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M756 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M816 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M876 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M936 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M996 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M1056 906 V936" stroke="#0d0a12" stroke-width="5"/><rect x="690" y="910" width="360" height="36" fill="url(#stnRefl)"/><use href="#stnTrain" x="690" y="858" width="360" height="45"/></g>
+<g id="stnB" class="stn-tr"><path d="M1070 906 H1470" stroke="#0d0a12" stroke-width="5"/><path d="M1086 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M1146 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M1206 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M1266 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M1326 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M1386 906 V936" stroke="#0d0a12" stroke-width="5"/><path d="M1446 906 V936" stroke="#0d0a12" stroke-width="5"/><rect x="1090" y="910" width="360" height="36" fill="url(#stnRefl)"/><use href="#stnTrain" x="1090" y="858" width="360" height="45"/></g>
+<g id="stnWarm" style="mix-blend-mode:screen"><circle cx="120" cy="180" r="230" fill="url(#stnG)"/><circle cx="194" cy="270" r="210" fill="url(#stnG)"/><circle cx="444" cy="370" r="250" fill="url(#stnG)"/><circle cx="1890" cy="280" r="230" fill="url(#stnG)"/><circle cx="1754" cy="724" r="220" fill="url(#stnG)"/><circle cx="1300" cy="880" r="300" fill="url(#stnG)"/></g>
+<g id="stnBoard"></g>
+</svg><div class="hero-text"><p class="k">Station • PAGODA • 1 • GROUND FLOOR</p><h1>Station</h1><p>You're already on the train. On the ground floor of the pagoda. The train is moving. Don't jump off a moving train. You screwed this one up — and you will be the one to finish it. Calmly.</p></div></section>
+<div class="content"><span class="label">Station • PAGODA GROUND FLOOR • 島</span><h2>Station — pagoda ground floor</h2><p>You're already on the train. On the ground floor of the pagoda. The train is moving. Don't jump off a moving train. You screwed this one up — and you will be the one to finish it. Calmly.</p><p class="stn-say" id="stnSay"></p><div class="stn-board" id="stnBoardHtml"></div>
+<div class="quote">“You’re already on the train. The entry was a decision. Now finish it.”</div><div class="rules"><div><b>You're already on the train.</b><span>The entry was a decision. Now finish it. This is no time for a new trade.</span></div><div><b>Don't jump off.</b><span>Every intervention in a moving train is a new trade without a plan.</span></div><div><b>Wait for the Station.</b><span>The exit is a Station, not panic. That is where you get off.</span></div></div><div class="gwrite"><button type="button" class="gbtn" id="stnAdd">I wrote the truth, even when it was a loss</button><p class="gnote">It is not a streak. It is the truth. When you do not write, nothing happens. The train just waits.</p><p class="sr" id="stnLive" aria-live="polite"></p></div>
+<div class="tm-walknav" data-tm-walknav><a href="/en/sud.html" data-walk>BACK</a><a class="primary" href="/en/majak.html" data-walk>CONTINUE THE WALK</a></div></div>
+<div class="mantra">“Dark, not grim. A little dark, not gloomy. Less brightly lit.<br>You come back here gladly.”</div>
+<div class="foot">TraderMaker • Island • Station — infinity, without limits<br>Information only, not a recommendation. You decide.</div>
+<script>
+/* ============================================================
+   LIVING Station: the whole scene changes with the number of truthful journal entries.
+   One truthful entry = one train that arrived on plan.
+   Same key and same count as Garden and Court (localStorage tm-ostrov-zahrada).
+   No streak, no punishment, no pressure. If you do not write, nothing happens, the train just waits.
+   Change the thresholds HERE:
+   ============================================================ */
+(function(){
+  var SHARED_KEY = 'tm-ostrov-zahrada';      // {v:1, leaves:N, log:[write times]}
+  var FIRST_FROM = 1, MORE_FROM = 11, ALIVE_FROM = 31;
+  var MAX_ROWS = 7;                          // how many rows the timetable shows
+  var NS = 'http://www.w3.org/2000/svg';
+  var scene = document.getElementById('stnScene'), board = document.getElementById('stnBoard'),
+      boardHtml = document.getElementById('stnBoardHtml'), say = document.getElementById('stnSay'),
+      btn = document.getElementById('stnAdd'), live = document.getElementById('stnLive'),
+      warm = document.getElementById('stnWarm'), move = document.getElementById('stnCmove'),
+      A = document.getElementById('stnA'), B = document.getElementById('stnB'), C = document.getElementById('stnC');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var T = {
+    en: {s0:'The Station is waiting. No train has arrived on plan yet. That is fine.',
+         s1:'The first train has arrived. Whether you jumped off or arrived, you are here.',
+         s2:'You can wait for the Station now. Not every train is yours, but the ones you finished stay here.',
+         s3:'This is your Station. The trains you finished on plan stay here. You do not have to jump.',
+         head:'TIMETABLE', sub:'FINISHED TRAINS', none:'No train yet.', more:' more', changed:'The Station changed.'}
+  };
+  function L(){ return 'en'; }
+  function read(){
+    try {
+      var d = JSON.parse(localStorage.getItem(SHARED_KEY));
+      if(d && typeof d.leaves === 'number' && d.leaves >= 0) return {v:1, leaves: Math.floor(d.leaves), log: Array.isArray(d.log) ? d.log : []};
+    } catch(e){}
+    return {v:1, leaves:0, log:[]};
+  }
+  function write(d){ try { localStorage.setItem(SHARED_KEY, JSON.stringify(d)); } catch(e){} }
+  function lerp(a, b, t){ return a + (b - a) * t; }
+  function clamp(x){ return Math.max(0, Math.min(1, x)); }
+  function two(x){ return (x < 10 ? '0' : '') + x; }
+  function hhmm(ts){ var t = new Date(ts); return isNaN(t) ? '--:--' : two(t.getHours()) + ':' + two(t.getMinutes()); }
+  function rows(d){                           // latest finished trains, newest on top
+    var n = d.leaves, out = [], from = Math.max(0, n - MAX_ROWS);
+    for(var i = n - 1; i >= from; i--){
+      var j = i - (n - d.log.length);
+      out.push({no: i + 1, time: (j >= 0 && j < d.log.length) ? hhmm(d.log[j]) : '--:--'});
+    }
+    return {list: out, extra: Math.max(0, n - MAX_ROWS)};
+  }
+  function el(name, attrs, text){
+    var e = document.createElementNS(NS, name);
+    for(var k in attrs) e.setAttribute(k, attrs[k]);
+    if(text != null) e.textContent = text;
+    return e;
+  }
+  function renderBoard(d){
+    var t = T[L()], r = rows(d), n = d.leaves;
+    while(board.firstChild) board.removeChild(board.firstChild);
+    board.appendChild(el('rect', {x:112, y:350, width:288, height:392, rx:10, fill:'#1b130d', stroke:'#8a6a3a', 'stroke-width':4}));
+    board.appendChild(el('text', {x:256, y:394, 'text-anchor':'middle', fill:'#E8B923', 'font-size':30, 'letter-spacing':5, 'font-family':'Georgia,serif'}, 'Station'));
+    board.appendChild(el('text', {x:256, y:420, 'text-anchor':'middle', fill:'#E8E0C8', 'font-size':13, 'letter-spacing':3, 'font-family':'Arial,sans-serif'}, t.head));
+    board.appendChild(el('rect', {x:134, y:436, width:244, height:284, fill:'#E8E0C8'}));
+    board.appendChild(el('text', {x:146, y:460, fill:'#7a5a1e', 'font-size':12, 'letter-spacing':2, 'font-family':'Arial,sans-serif'}, t.sub));
+    if(!n){
+      for(var k = 0; k < 3; k++) board.appendChild(el('text', {x:146, y:500 + k * 30, fill:'rgba(27,19,13,.28)', 'font-size':19, 'font-family':'ui-monospace,Menlo,monospace'}, '\u2116 --   --:--'));
+      board.appendChild(el('text', {x:256, y:620, 'text-anchor':'middle', fill:'#5a4a30', 'font-size':18, 'font-style':'italic', 'font-family':'Georgia,serif'}, t.none));
+    } else {
+      r.list.forEach(function(row, i){
+        board.appendChild(el('text', {x:146, y:496 + i * 30, fill:'#1b130d', 'font-size':19, 'font-family':'ui-monospace,Menlo,monospace'}, '\u2116 ' + row.no));
+        board.appendChild(el('text', {x:236, y:496 + i * 30, fill:'#1b130d', 'font-size':19, 'font-family':'ui-monospace,Menlo,monospace'}, row.time));
+        board.appendChild(el('text', {x:344, y:496 + i * 30, fill:'#3b7a3b', 'font-size':19, 'font-family':'Arial,sans-serif'}, '\u2713'));
+      });
+      if(r.extra) board.appendChild(el('text', {x:146, y:708, fill:'#5a4a30', 'font-size':15, 'font-style':'italic', 'font-family':'Georgia,serif'}, '+ ' + r.extra + t.more));
+    }
+    // same timetable for mobile (HTML)
+    var h = '<h3>' + t.head + ' • ' + t.sub + '</h3>';
+    if(!n) h += '<em>' + t.none + '</em>';
+    else {
+      r.list.forEach(function(row){ h += '<div><span>\u2116 ' + row.no + '</span><span>' + row.time + '</span><span>\u2713</span></div>'; });
+      if(r.extra) h += '<em>+ ' + r.extra + t.more + '</em>';
+    }
+    boardHtml.innerHTML = h;
+  }
+  function stateOf(n){ return n >= ALIVE_FROM ? 's3' : n >= MORE_FROM ? 's2' : n >= FIRST_FROM ? 's1' : 's0'; }
+  function draw(d){
+    var n = d.leaves;
+    var bright = n >= ALIVE_FROM ? 1.04 : n >= MORE_FROM ? lerp(0.92, 1.0, clamp((n - 11) / 19)) : n >= 1 ? lerp(0.84, 0.90, clamp(n / 10)) : 0.78;
+    var sat = n >= 1 ? 1 : 0.9;
+    scene.style.filter = 'brightness(' + bright.toFixed(3) + ') saturate(' + sat + ')';
+    warm.style.opacity = n >= ALIVE_FROM ? 0.9 : n >= MORE_FROM ? lerp(0.6, 0.8, clamp((n - 11) / 19)) : n >= 1 ? lerp(0.35, 0.55, clamp(n / 10)) : 0;
+    A.style.opacity = n >= FIRST_FROM ? 1 : 0;
+    B.style.opacity = n >= MORE_FROM ? 1 : 0;
+    C.style.opacity = n >= ALIVE_FROM ? 1 : 0;
+    move.classList.toggle('drift', n >= ALIVE_FROM && !reduce);
+    say.textContent = T[L()][stateOf(n)];
+    renderBoard(d);
+  }
+  var d = read();
+  draw(d);
+  void scene.offsetWidth;
+  scene.classList.add('ready');
+  btn.addEventListener('click', function(){
+    d = read();
+    d.leaves++; d.log.push(Date.now()); if(d.log.length > 200) d.log = d.log.slice(-200);
+    write(d);
+    draw(d);
+    live.textContent = T[L()].changed;
+  });
+  window.addEventListener('storage', function(e){ if(e.key === SHARED_KEY){ d = read(); draw(d); } });
+})();
+</script>
+<nav class="tm-pill" aria-label="TraderMaker"><a href="/en/ostrov.html" data-walk>ISLAND</a><a href="/en/sud.html" data-walk>COURT</a><a href="/en/zahrada.html" data-walk>GARDEN</a><a href="/en/stanica.html" data-walk class="on" aria-current="page">Station</a><a href="/en/majak.html" data-walk>LIGHTHOUSE</a><a href="/en/pivnica.html" data-walk>CELLAR</a><a href="/en/weather.html" data-walk>WEATHER</a><a href="/en/marketplace.html" data-walk>MARKET</a><a href="/en/robbery.html" data-walk>HEIST</a><a href="/en/fortune-teller.html" data-walk>WITCH</a></nav>
+<script id="tm-walk-js">
+/* ===== TM-WALK (EN): shared transition. The language switch is plain links in the header, no JS toggle. ===== */
+(function () {
+  'use strict';
+  if (window.TM && window.TM.ready) return;
+
+  var WALK_MS = 1450;                       // transition duration in ms
+  var busy = false, ov = null;
+
+  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  /* ---------- is the link a page of the English version of TraderMaker? ---------- */
+  function internal(a) {
+    if (!a || !a.getAttribute) return false;
+    if (a.closest && a.closest('.tm-lang')) return false;            // prepínač jazyka: nikdy walk
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
+    if (a.hasAttribute('download') || a.target === '_blank') return false;
+    if (a.protocol !== location.protocol || a.host !== location.host) return false;
+    if (!/^\/en\//.test(a.pathname)) return false;                  // only English pages get the transition
+    if (!/(\.html?|\/)$/.test(a.pathname)) return false;
+    if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
+    return true;
+  }
+  function mark(scope) {
+    (scope || document).querySelectorAll('a[href]:not([data-walk])').forEach(function (a) {
+      if (internal(a)) a.setAttribute('data-walk', '');
+    });
+  }
+
+  /* ---------- WALKING... transition ---------- */
+  function makeOverlay() {
+    ov = document.createElement('div');
+    ov.id = 'tm-walk';
+    ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<div class="tm-w-t">WALKING…</div><div class="tm-w-bar"><i></i></div>';
+    document.body.appendChild(ov);
+  }
+  function walk(url) {
+    if (busy) return;
+    busy = true;
+    var r = reduced();
+    ov.classList.toggle('tm-rm', r);
+    void ov.offsetWidth;                    // fixes the initial state of the bar (0 %)
+    ov.classList.add('on');
+    setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('.tm-lang')) return;   // prepínač jazyka = obyčajná linka, nikdy bez prechodu
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !(a.hasAttribute('data-walk') || internal(a)) || !internal(a)) return;
+    e.preventDefault();
+    if (a.pathname === location.pathname && a.search === location.search) { window.scrollTo(0, 0); return; }
+    walk(a.href);
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
+  });
+
+  /* ---------- keep the active pill item centered ---------- */
+  function centerPill() {
+    var n = document.querySelector('.tm-pill');
+    var on = n && n.querySelector('a.on');
+    if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
+  }
+
+  /* ---------- arriving on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */
+  function arrive() {
+    if (!document.body.animate) return;
+    if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
+    var hero = document.querySelector('[data-tm-hero]') || document.querySelector('.stage') ||
+      document.querySelector('.hero > img') || document.querySelector('.hero') ||
+      document.querySelector('main section') || document.querySelector('.gate') || document.querySelector('.card');
+    if (hero) hero.animate([{ scale: 1.08 }, { scale: 1 }], { duration: 2400, easing: 'cubic-bezier(.22,1,.36,1)' });
+    var sel = '[data-tm-fade],.hero-text>*,.hero h1,.hero .en,.hero .line,.hero .slip,.hero .what,.content,.truth,.gate,.card,.tm-walknav';
+    var list = [].slice.call(document.querySelectorAll(sel)).filter(function (el, i, all) {
+      var r = el.getBoundingClientRect();
+      if (r.top > innerHeight * 1.2) return false;
+      return !all.some(function (o) { return o !== el && o.contains(el); });
+    }).slice(0, 10);
+    list.forEach(function (el, i) {
+      el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 600, delay: i * 80, easing: 'ease-out', fill: 'backwards' });
+    });
+  }
+
+  /* ---------- start ---------- */
+  makeOverlay();
+  centerPill();
+  mark();
+  var t = 0;
+  if (window.MutationObserver) {
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(mark, 150); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  requestAnimationFrame(arrive);
+
+  window.TM = { ready: true, walk: walk };
+})();
+/* ===== /TM-WALK ===== */
+</script>
+</body></html>

@@ -1,4 +1,24 @@
 {
+  "updatedAt": "2026-12-10T23:27:50.861Z",
+  "zdroj": "Gemini + Twelve Data",
+  "model": "gemini-3.6-flash",
+  "fallback": false,
+  "denna": {
+    "datum": "2026-12-11",
+    "text": {
+      "sk": "Keď záhradou zúri divoká víchrica, múdry záhradník nesadí nové semená, ale v pokoji čaká v závetrí. Aj tá najtemnejšia búrka napokon utíchne a odhalí, čo malo naozaj pevné korene. Toto nie je odporúčanie, len metafora na učenie.",
+      "en": "When a wild storm rages through the garden, a wise gardener does not plant new seeds, but waits calmly in the shelter. Even the darkest storm eventually subsides and reveals what truly had firm roots. This is not a recommendation, just a metaphor for learning."
+    },
+    "metafora": {
+      "sk": "Keď záhradou zúri divoká víchrica, múdry záhradník nesadí nové semená, ale v pokoji čaká v závetrí. Aj tá najtemnejšia búrka napokon utíchne a odhalí, čo malo naozaj pevné korene.",
+      "en": "When a wild storm rages through the garden, a wise gardener does not plant new seeds, but waits calmly in the shelter. Even the darkest storm eventually subsides and reveals what truly had firm roots."
+    },
+    "pocit": {
+      "sk": "STRACH",
+      "en": "FEAR"
+    },
+    "marketStateRef": "2026-12-11"
+  },
   "updated": "2026-12-07",
   "maxFreshDays": 45,
   "staleDays": 120,

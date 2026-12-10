@@ -1,24 +1,4 @@
 {
-  "updatedAt": "2026-12-10T23:27:50.861Z",
-  "zdroj": "Gemini + Twelve Data",
-  "model": "gemini-3.6-flash",
-  "fallback": false,
-  "denna": {
-    "datum": "2026-12-11",
-    "text": {
-      "sk": "Keď záhradou zúri divoká víchrica, múdry záhradník nesadí nové semená, ale v pokoji čaká v závetrí. Aj tá najtemnejšia búrka napokon utíchne a odhalí, čo malo naozaj pevné korene. Toto nie je odporúčanie, len metafora na učenie.",
-      "en": "When a wild storm rages through the garden, a wise gardener does not plant new seeds, but waits calmly in the shelter. Even the darkest storm eventually subsides and reveals what truly had firm roots. This is not a recommendation, just a metaphor for learning."
-    },
-    "metafora": {
-      "sk": "Keď záhradou zúri divoká víchrica, múdry záhradník nesadí nové semená, ale v pokoji čaká v závetrí. Aj tá najtemnejšia búrka napokon utíchne a odhalí, čo malo naozaj pevné korene.",
-      "en": "When a wild storm rages through the garden, a wise gardener does not plant new seeds, but waits calmly in the shelter. Even the darkest storm eventually subsides and reveals what truly had firm roots."
-    },
-    "pocit": {
-      "sk": "STRACH",
-      "en": "FEAR"
-    },
-    "marketStateRef": "2026-12-11"
-  },
   "updated": "2026-12-07",
   "maxFreshDays": 45,
   "staleDays": 120,
@@ -242,8 +222,8 @@
         "en": "JPMorgan and Standard Chartered expected gains via ETF inflows, while Fidelity called 2026 a consolidation year. All of these are December 2025 predictions. Summaries were carried by CoinGecko, Yahoo Finance and Seeking Alpha."
       },
       "catch": {
-        "sk": "Zastarané. Nenašiel som čerstvé predikcie od týchto bánk, tak ich nevydávam za aktuálne. Porovnaj ich s cenou naživo a rozhodni sa sám.",
-        "en": "Out of date. I found no fresh predictions from these banks, so I do not pass them off as current. Compare them with the live price and decide yourself."
+        "sk": "Zastarané. Nenašiel som čerstvé predikcie od týchto bánk, tak ich nevydávam za aktuálne. Ber ich len ako archív a rozhodni sa sám.",
+        "en": "Out of date. I found no fresh predictions from these banks, so I do not pass them off as current. Treat them only as an archive and decide yourself."
       },
       "forecasts": [
         {
@@ -308,8 +288,8 @@
         "en": "MUFG sees the euro at 1.20 by 2027 as the ECB nears its rate peak. ING expected 1.22 to 1.25 by end-2026 on Fed cuts and German spending. Summaries were carried by Reuters, Investing.com and Yahoo Finance."
       },
       "catch": {
-        "sk": "Zastarané. MUFG je z júla 2026 a ING z augusta 2025. Porovnaj s kurzom naživo.",
-        "en": "Out of date. MUFG is from July 2026 and ING from August 2025. Compare with the live rate."
+        "sk": "Zastarané. MUFG je z júla 2026 a ING z augusta 2025. Ber to len ako archív.",
+        "en": "Out of date. MUFG is from July 2026 and ING from August 2025. Treat it only as an archive."
       },
       "forecasts": [
         {

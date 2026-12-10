@@ -240,6 +240,34 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
 body{padding-top:62px}
 .live{top:68px!important}
 </style>
+<style id="tm-market-css">
+/* ===== STAV TRHU (Fáza 2, číta data/market-state.json) ===== */
+.mkt{position:relative;z-index:3;max-width:720px;margin:0 auto 36px;padding:20px;border:1px solid rgba(232,185,35,.45);border-radius:18px;background:rgba(10,14,26,.88);color:#EDE8DC;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.mkt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mkt-head h2{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--gold)}
+.mkt-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font:700 12px var(--sans);letter-spacing:.08em;white-space:nowrap}
+.mkt-msg{margin-top:14px;font-size:15px;color:#b9bdcb}
+.mkt-msg.err{color:#F59E0B}
+.mkt-date{margin-top:10px;font-size:14px;color:#b9bdcb}
+.mkt-date b{color:#EDE8DC}
+.mkt-fb{margin-top:12px;padding:10px 14px;border:1px dashed #F59E0B;border-radius:12px;font-size:14px}
+.mkt-fb b{color:#F59E0B}
+.mkt-fb p+p{margin-top:4px}
+.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.mkt-tile{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 12px;background:rgba(255,255,255,.04)}
+.mkt-tile h3{font:700 12px var(--sans);letter-spacing:.1em;color:var(--gold)}
+.mkt-big{margin-top:8px;font:700 20px var(--serif);color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mkt-sm{margin-top:6px;font-size:13px;color:#b9bdcb}
+.mkt-meter{margin-top:8px;height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.mkt-meter i{display:block;height:100%;border-radius:6px;background:var(--mc,#E8B923)}
+.mkt-row{margin-top:8px;font-size:14px}
+.mkt-row span{display:flex;justify-content:space-between;gap:8px}
+.mkt-row b{color:#fff}
+.mkt-meta{margin-top:14px;font-size:13px;color:#9aa1b5}
+.mkt-disc{margin-top:6px;font-size:13px;font-weight:600;color:#EDE8DC}
+@media(max-width:560px){.mkt{margin:0 14px 30px}.mkt-grid{grid-template-columns:1fr}}
+/* ===== /STAV TRHU ===== */
+</style>
 </head>
 <body>
 <header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Language"><a href="/pocasie.html" hreflang="sk" lang="sk">SK</a><a href="/en/pocasie.html" hreflang="en" lang="en" aria-current="true">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/en/">HOME</a></header>
@@ -259,6 +287,14 @@ body{padding-top:62px}
   <h2 data-sk="Skutočné počasie teraz" data-en="Real weather now">Real weather now</h2>
   <div class="wxgrid" id="wxGrid" hidden></div>
   <p class="wxstat" id="wxStat">Loading weather…</p>
+</section>
+
+<section class="mkt" id="mktBox" aria-labelledby="mkt-h">
+  <div class="mkt-head">
+    <h2 id="mkt-h">Market state today</h2>
+    <span class="mkt-badge">LEARNING MODE - 15 min</span>
+  </div>
+  <div id="mktBody" aria-live="polite"><p class="mkt-msg">Loading market state…</p></div>
 </section>
 
 <main>
@@ -553,7 +589,7 @@ for(let i=0;i<14;i++){
 const btn=document.getElementById('rainToggle');
 btn.addEventListener('click',()=>{
   const off=document.body.classList.toggle('no-rain');
-  btn.textContent=off ? '☀️ No rain — turn on rain' : '🌧️ It's raining — turn off rain';
+  btn.textContent=off ? '☀️ No rain — turn on rain' : '🌧️ It’s raining — turn off rain';
 });
 </script>
 <script>
@@ -619,6 +655,136 @@ btn.addEventListener('click',()=>{
   }
   render();
   load();
+})();
+</script>
+<script id="tm-market-js">
+/* ============================================================
+   STAV TRHU (Fáza 2). Číta LEN data/market-state.json (generuje backend).
+   Žiadne kľúče, žiadne ceny, žiadne vlastné čísla: každé číslo na stránke je z json.
+   verejne !== true  -> len "Stav trhu sa pripravuje." + badge
+   fallback === true -> poznamka + "Zobrazené sú včerajšie dáta." + fallbackDatum
+   ============================================================ */
+(function(){
+  'use strict';
+  var EN = document.documentElement.lang === 'en';
+  var SRC = EN ? '../data/market-state.json' : 'data/market-state.json';
+  var LOC = EN ? 'en-GB' : 'sk-SK';
+  var T = EN ? {
+    prep:'Market state is being prepared.', err:'Market state cannot be loaded right now.',
+    bad:'Market state data is incomplete, so it is not shown.',
+    dataFor:'Data for: ', fb:"Showing yesterday's data.", fbFrom:'Last successful update: ',
+    volH:'VOLATILITY AS WEATHER', volLvl:'Level (0–100): ', volHint:'The higher the number, the wilder the market.',
+    prH:'BUYING AND SELLING PRESSURE', buy:'Buying pressure', sell:'Selling pressure', noPr:'No clear pressure.',
+    emH:'MARKET EMOTION',
+    src:'Source: ', delay:'delayed ', min:' min', upd:'updated ',
+    disc:'A learning view of market mood, not a recommendation. You decide.'
+  } : {
+    prep:'Stav trhu sa pripravuje.', err:'Stav trhu sa práve nedá načítať.',
+    bad:'Dáta o stave trhu sú neúplné, preto ich nezobrazujem.',
+    dataFor:'Dáta za: ', fb:'Zobrazené sú včerajšie dáta.', fbFrom:'Posledná úspešná aktualizácia: ',
+    volH:'VOLATILITA AKO POČASIE', volLvl:'Úroveň (0–100): ', volHint:'Čím vyššie číslo, tým divokejší trh.',
+    prH:'NÁKUPNÝ A PREDAJNÝ TLAK', buy:'Nákupný tlak', sell:'Predajný tlak', noPr:'Bez jasného tlaku.',
+    emH:'EMÓCIA TRHU',
+    src:'Zdroj: ', delay:'oneskorenie ', min:' min', upd:'aktualizované ',
+    disc:'Učebný pohľad na náladu trhu, nie odporúčanie. Rozhoduješ sa sám.'
+  };
+  var ICON = {'KĽUD':'🍃','OBLAK':'☁','DÁŽĎ':'🌧','BÚRKA':'⛈'};
+  var body = document.getElementById('mktBody');
+
+  function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
+  function str(v){return typeof v==='string'&&v.trim()?v:'';}
+  function pct(v){return typeof v==='number'&&isFinite(v)&&v>=0&&v<=100;}
+  function num(v){var s=String(v); return EN?s:s.replace('.',',');}          // len formát, hodnota ostáva z json
+  function isoDay(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);}
+  function day(v){
+    if(!isoDay(v)) return '';
+    var p=v.split('-');
+    try{return new Intl.DateTimeFormat(LOC,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(+p[0],+p[1]-1,+p[2])));}catch(e){return v;}
+  }
+  function stamp(v){
+    var t=typeof v==='string'?Date.parse(v):NaN; if(!isFinite(t)) return '';
+    try{return new Date(t).toLocaleString(LOC,{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){return '';}
+  }
+  function msg(text,cls){body.innerHTML=''; body.appendChild(el('p','mkt-msg'+(cls?' '+cls:''),text));}
+  function meter(v,color){var m=el('div','mkt-meter'); var i=el('i'); i.style.width=v+'%'; i.style.setProperty('--mc',color); m.appendChild(i); return m;}
+
+  /* kontrola tvaru: ak čokoľvek chýba, nezobrazíme nič (radšej nič ako vymyslené) */
+  function check(j){
+    var miss=[];
+    if(!isoDay(j.datum)) miss.push('datum');
+    if(!j.volatilita||!pct(j.volatilita.uroven)) miss.push('volatilita.uroven');
+    if(!j.volatilita||!ICON[j.volatilita.stav]) miss.push('volatilita.stav');
+    if(!j.sellBuy||!pct(j.sellBuy.buyPercent)) miss.push('sellBuy.buyPercent');
+    if(!j.sellBuy||!pct(j.sellBuy.sellPercent)) miss.push('sellBuy.sellPercent');
+    if(!j.emocia||!str(EN?j.emocia.en:j.emocia.sk)) miss.push(EN?'emocia.en':'emocia.sk');
+    return miss;
+  }
+
+  function render(j){
+    body.innerHTML='';
+    var v=j.volatilita, sb=j.sellBuy, em=j.emocia;
+
+    var d=el('p','mkt-date'); d.appendChild(document.createTextNode(T.dataFor)); d.appendChild(el('b','',day(j.datum))); body.appendChild(d);
+
+    if(j.fallback===true){
+      var fb=el('div','mkt-fb');
+      var note=str(EN?j.poznamka_en:j.poznamka)||(EN?'':str(j.poznamka));
+      if(note) fb.appendChild(el('p','',note));
+      fb.appendChild(el('p')).appendChild(el('b','',T.fb));
+      if(isoDay(j.fallbackDatum)) fb.appendChild(el('p','',T.fbFrom+day(j.fallbackDatum)));
+      body.appendChild(fb);
+    }
+
+    var g=el('div','mkt-grid');
+
+    var t1=el('div','mkt-tile'); t1.appendChild(el('h3','',T.volH));
+    var b1=el('div','mkt-big'); b1.appendChild(document.createTextNode(ICON[v.stav]));
+    var pill=el('span','st',EN?(str(v.stav_en)||v.stav):v.stav); pill.setAttribute('data-st',v.stav); b1.appendChild(pill);
+    t1.appendChild(b1);
+    t1.appendChild(el('p','mkt-sm',T.volLvl+num(v.uroven)));
+    t1.appendChild(meter(v.uroven,'#E8B923'));
+    t1.appendChild(el('p','mkt-sm',T.volHint));
+    g.appendChild(t1);
+
+    var t2=el('div','mkt-tile'); t2.appendChild(el('h3','',T.prH));
+    [[T.buy,sb.buyPercent,'#34D399'],[T.sell,sb.sellPercent,'#F43F5E']].forEach(function(r){
+      var row=el('div','mkt-row'), s=el('span'); s.appendChild(document.createTextNode(r[0])); s.appendChild(el('b','',num(r[1])+' %'));
+      row.appendChild(s); row.appendChild(meter(r[1],r[2])); t2.appendChild(row);
+    });
+    if(sb.bezJasnehoTlaku===true) t2.appendChild(el('p','mkt-sm',T.noPr));
+    g.appendChild(t2);
+
+    var t3=el('div','mkt-tile'); t3.appendChild(el('h3','',T.emH));
+    t3.appendChild(el('div','mkt-big',EN?em.en:em.sk));
+    var why=str(EN?em.dovod_en:em.dovod); if(why) t3.appendChild(el('p','mkt-sm',why));
+    g.appendChild(t3);
+
+    body.appendChild(g);
+
+    var meta=[];
+    if(str(j.zdroj)) meta.push(T.src+j.zdroj);
+    if(typeof j.oneskorenieMinut==='number'&&isFinite(j.oneskorenieMinut)) meta.push(T.delay+num(j.oneskorenieMinut)+T.min);
+    var up=stamp(j.aktualizovane); if(up) meta.push(T.upd+up);
+    if(meta.length) body.appendChild(el('p','mkt-meta',meta.join(' · ')));
+    body.appendChild(el('p','mkt-disc',T.disc));
+  }
+
+  function load(){
+    return fetch(SRC,{cache:'no-store'})
+      .then(function(r){if(!r.ok) throw new Error('HTTP '+r.status); return r.json();})
+      .then(function(j){
+        if(!j||typeof j!=='object') throw new Error('json nie je objekt');
+        console.info('[TM trh] načítané '+SRC+': datum='+j.datum+' verejne='+j.verejne+' fallback='+(j.fallback===true));
+        if(j.verejne!==true){ console.info('[TM trh] verejne != true, dáta sú skryté'); msg(T.prep); return; }
+        var miss=check(j);
+        if(miss.length){ console.warn('[TM trh] chýbajú alebo sú zlé polia: '+miss.join(', ')); msg(T.bad,'err'); return; }
+        render(j);
+        console.info('[TM trh] zobrazené'+(j.fallback===true?' (fallback, fallbackDatum='+j.fallbackDatum+')':''));
+      })
+      .catch(function(e){ console.warn('[TM trh] chyba načítania '+SRC+': '+e.message); msg(T.err,'err'); });
+  }
+  load();
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) load(); });
 })();
 </script>
 <script id="tm-walk-js">

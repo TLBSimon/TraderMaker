@@ -12,7 +12,12 @@
  *   do vestica-data.json (root), blok "denna". Fixný prompt je konštanta v kóde.
  *   EN je preklad toho istého SK textu. Zakázané slová a čísla v texte kontroluje kód.
  *   Ak zlyhá, vestica-data.json sa nezmení (fallback na včerajšok pridá KROK 4).
- * - KROK 4 (fallback na včerajšok) sa pripojí do main().
+ * - KROK 4: FALLBACK NA VČERAJŠOK. Ak sa dnes nepodarí obnoviť market-state.json (Twelve Data)
+ *   alebo vestica-data.json (Gemini), skript ponechá posledné platné dáta, pridá do súboru
+ *   fallback:true, poznamka, poznamka_en a fallbackDatum (dnešný dátum) a nikdy nezapíše prázdny
+ *   súbor ani nespadne. Fallback sa rieši po súboroch: ak Twelve Data prešlo a zlyhal len Gemini,
+ *   market-state.json ostáva čerstvý a fallback dostane len vestica-data.json.
+ *   Pri ďalšom úspešnom behu sa príznaky fallbacku samy zmažú.
  *
  * ZDROJ DÁT
  *   Symboly: BTC/USD, EUR/USD, XAU/USD, SPY, QQQ
@@ -315,6 +320,10 @@ const PREKLAD_PROMPT =
 const CLOSING_SK = 'Toto nie je odporúčanie, len metafora na učenie.';
 const CLOSING_EN = 'This is not a recommendation, just a metaphor for learning.';
 
+// KROK 4: text fallbacku (SK presne podľa zadania, EN je preklad tej istej vety)
+const FALLBACK_NOTE_SK = 'Dnes sa neaktualizovalo, použité včerajšie dáta.';
+const FALLBACK_NOTE_EN = 'Not updated today, yesterday\'s data is used.';
+
 const MAX_BODY_SENTENCES = 3;
 const MAX_BODY_CHARS = 450;
 const GEMINI_PACE_MS = 6000;
@@ -452,7 +461,7 @@ function writeVestica(file, denna, model, nowMs) {
   catch (e) { throw new Error('vestica-data.json sa nedá prečítať, nezapisujem (' + e.message + ')'); }
   if (!existing || typeof existing !== 'object' || Array.isArray(existing)) throw new Error('vestica-data.json má neočakávaný tvar, nezapisujem.');
   const rest = Object.assign({}, existing);
-  ['updatedAt', 'zdroj', 'model', 'fallback', 'poznamka', 'denna'].forEach((k) => { delete rest[k]; });
+  ['updatedAt', 'zdroj', 'model', 'fallback', 'poznamka', 'poznamka_en', 'fallbackDatum', 'denna'].forEach((k) => { delete rest[k]; });
   const out = Object.assign({
     updatedAt: new Date(nowMs).toISOString(),
     zdroj: 'Gemini + Twelve Data',
@@ -471,6 +480,53 @@ function geminiHint(e, model) {
   if (st === 429) return ' Free tier pre model "' + model + '" je vyčerpaný alebo nedostupný (429). Napíš mi to, iný model natvrdo nedávam.';
   if (st === 400) return ' Požiadavka bola zamietnutá (400). Skontroluj názov modelu "' + model + '" a kľúč.';
   return '';
+}
+
+// ---- KROK 4: fallback na včerajšok ------------------------------------------
+// Vloží príznaky fallbacku do objektu. Ak tam už sú, zostanú na svojom mieste (menší diff v Gite),
+// inak sa vložia na začiatok. Ostatné kľúče ostávajú nedotknuté.
+function withFallbackFlags(existing, flags) {
+  const NEW = ['fallback', 'poznamka', 'poznamka_en', 'fallbackDatum'];
+  const out = {};
+  let placed = false;
+  for (const k of Object.keys(existing)) {
+    if (NEW.indexOf(k) !== -1) { if (!placed) { Object.assign(out, flags); placed = true; } continue; }
+    out[k] = existing[k];
+  }
+  return placed ? out : Object.assign({}, flags, out);
+}
+
+// Ponechá posledné platné dáta a označí ich ako fallback. Nikdy nevyhodí chybu, nikdy nevytvorí prázdny súbor.
+function applyFallback(file, label, nowMs) {
+  try {
+    if (!fs.existsSync(file)) {
+      console.log('::warning::Fallback ' + label + ': súbor neexistuje, nie je čo kopírovať, nič sa nezapisuje.');
+      return false;
+    }
+    const existing = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!existing || typeof existing !== 'object' || Array.isArray(existing) || Object.keys(existing).length === 0) {
+      console.log('::warning::Fallback ' + label + ': súbor má neočakávaný tvar, nechávam ho tak.');
+      return false;
+    }
+    const out = withFallbackFlags(existing, {
+      fallback: true,
+      poznamka: FALLBACK_NOTE_SK,
+      poznamka_en: FALLBACK_NOTE_EN,
+      fallbackDatum: bratislavaDate(new Date(nowMs)),
+    });
+    writeJsonAtomic(file, out);
+    const ref = existing.datum || (existing.denna && existing.denna.datum) || existing.updated || 'neznámy';
+    console.log('::warning::Fallback ' + label + ': dnes sa neaktualizovalo, ponechané posledné dáta (z ' + ref + '), fallback:true.');
+    return true;
+  } catch (e) {
+    console.log('::warning::Fallback ' + label + ' sa nepodaril: ' + (e && e.message) + '. Súbor ostáva bez zmeny.');
+    return false;
+  }
+}
+
+function applyFallbacks(status, nowMs) {
+  if (!status.market) applyFallback(OUT_FILE, 'market-state.json', nowMs);
+  if (!status.vestica) applyFallback(VESTICA_FILE, 'vestica-data.json', nowMs);
 }
 
 // ---- Hlavný beh -------------------------------------------------------------
@@ -495,43 +551,58 @@ async function runMarketState(key, opts) {
   return { ok: true, state: buildMarketState(analysed, failed, Date.now()), failed };
 }
 
+function redactAll(text) {
+  let m = String(text == null ? '' : text);
+  [process.env.TWELVE_DATA_API_KEY, process.env.GEMINI_API_KEY].filter(Boolean).forEach((x) => { m = redact(m, x); });
+  return m;
+}
+
 async function main() {
-  // --- KROK 2: stav trhu ---
+  const status = { market: false, vestica: false };   // true = dnes sa súbor naozaj obnovil
   let state = null;
-  const tdKey = process.env.TWELVE_DATA_API_KEY;
-  if (!tdKey) {
-    console.log('::warning::TWELVE_DATA_API_KEY chýba, market-state.json sa nezapísal. Fallback na včerajšok pribudne v KROKU 4.');
-  } else {
-    const r = await runMarketState(tdKey);
-    if (!r.ok) {
-      console.log('::warning::' + r.dovod + ' market-state.json sa nezapísal. Fallback na včerajšok pribudne v KROKU 4.');
+
+  // --- KROK 2: stav trhu ---
+  try {
+    const tdKey = process.env.TWELVE_DATA_API_KEY;
+    if (!tdKey) {
+      console.log('::warning::TWELVE_DATA_API_KEY chýba, market-state.json sa dnes neobnovil.');
     } else {
-      writeJsonAtomic(OUT_FILE, r.state);
-      state = r.state;
-      console.log('market-state.json zapísaný: volatilita ' + state.volatilita.uroven + ' (' + state.volatilita.stav + '), nákup ' +
-        state.sellBuy.buyPercent + ' % / predaj ' + state.sellBuy.sellPercent + ' %, emócia ' + state.emocia.sk +
-        ', použité symboly ' + state.sellBuy.pouziteSymboly + '/' + SYMBOLS.length + '.');
+      const r = await runMarketState(tdKey);
+      if (!r.ok) {
+        console.log('::warning::' + r.dovod + ' market-state.json sa dnes neobnovil.');
+      } else {
+        writeJsonAtomic(OUT_FILE, r.state);
+        state = r.state;
+        status.market = true;
+        console.log('market-state.json zapísaný: volatilita ' + state.volatilita.uroven + ' (' + state.volatilita.stav + '), nákup ' +
+          state.sellBuy.buyPercent + ' % / predaj ' + state.sellBuy.sellPercent + ' %, emócia ' + state.emocia.sk +
+          ', použité symboly ' + state.sellBuy.pouziteSymboly + '/' + SYMBOLS.length + '.');
+      }
     }
+  } catch (e) {
+    console.log('::warning::Stav trhu zlyhal: ' + redactAll(e && e.message));
   }
 
   // --- KROK 3: Veštica ---
   const gKey = process.env.GEMINI_API_KEY;
   const model = (process.env.GEMINI_MODEL || '').trim() || DEFAULT_GEMINI_MODEL;
   if (!state) {
-    console.log('::warning::Veštica sa dnes negeneruje, chýba dnešný stav trhu. vestica-data.json sa nezmenil.');
+    console.log('::warning::Veštica sa dnes negeneruje, chýba dnešný stav trhu.');
   } else if (!gKey) {
-    console.log('::warning::GEMINI_API_KEY chýba, Veštica sa negeneruje. vestica-data.json sa nezmenil.');
+    console.log('::warning::GEMINI_API_KEY chýba, Veštica sa dnes negeneruje.');
   } else {
     try {
       const denna = await generateVestica(state, gKey, model);
       writeVestica(VESTICA_FILE, denna, model, Date.now());
+      status.vestica = true;
       console.log('vestica-data.json aktualizovaný: blok denna z ' + denna.datum + ', model ' + model + ', cards[] bez zmeny.');
     } catch (e) {
-      console.log('::warning::Veštica sa nezapísala: ' + redact(e && e.message, gKey) + geminiHint(e, model) +
-        ' vestica-data.json sa nezmenil. Fallback na včerajšok pribudne v KROKU 4.');
+      console.log('::warning::Veštica sa nezapísala: ' + redactAll(e && e.message) + geminiHint(e, model));
     }
   }
-  // KROK 4: sem príde fallback na včerajšok (kopírovanie + fallback:true + poznamka).
+
+  // --- KROK 4: fallback pre všetko, čo sa dnes neobnovilo ---
+  applyFallbacks(status, Date.now());
   return 0;
 }
 
@@ -539,7 +610,7 @@ module.exports = {
   SYMBOLS, parseCandles, applyDelay, rsiWilder, smaLast, volatilityScore, volatilityState,
   pressureOf, analyseSymbol, decideEmotion, buildMarketState, runMarketState, writeJsonAtomic,
   VESTICA_PROMPT, PREKLAD_PROMPT, CLOSING_SK, CLOSING_EN, fillPrompt, callGemini, cleanModelText, stripClosingSk,
-  validateBody, generateVestica, writeVestica,
+  validateBody, generateVestica, writeVestica, withFallbackFlags, applyFallback, applyFallbacks, FALLBACK_NOTE_SK, FALLBACK_NOTE_EN,
 };
 
 if (require.main === module) {

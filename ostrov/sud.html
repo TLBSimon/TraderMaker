@@ -288,6 +288,14 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   var PAGE = root.getAttribute('data-tm-page') || '';
   var busy = false, ov = null;
 
+  var ISL = { ostrov: 1, zahrada: 1, sud: 1, stanica: 1, majak: 1, pivnica: 1 };
+  function U(n) {
+    var here = !!ISL[PAGE], there = !!ISL[n];
+    if (here === there) return n + '.html';
+    if (here && !there) return '../' + n + '.html';
+    return 'ostrov/' + n + '.html';
+  }
+
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
 
@@ -299,7 +307,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
+    if (/^\/en(\/|$)/.test(a.pathname)) return false;                // SK stránka: walk len pre SK linky, EN linky bez prechodu
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;
@@ -347,7 +355,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     n.className = 'tm-pill';
     n.setAttribute('aria-label', 'TraderMaker');
     n.innerHTML = PILL.map(function (p) {
-      return '<a href="' + p[0] + '.html" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
+      return '<a href="' + U(p[0]) + '" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
     }).join('');
     document.body.appendChild(n);
     var on = n.querySelector('a.on');
@@ -358,8 +366,8 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (!f || !slot) return;
     slot.className = 'tm-walknav';
     slot.innerHTML =
-      '<a href="' + f.back + '.html" data-walk data-sk="SPÄŤ" data-en="BACK">SPÄŤ</a>' +
-      '<a class="primary" href="' + f.next + '.html" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">POKRAČOVAŤ V PRECHÁDZKE</a>';
+      '<a href="' + U(f.back) + '" data-walk data-sk="SPÄŤ" data-en="BACK">SPÄŤ</a>' +
+      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">POKRAČOVAŤ V PRECHÁDZKE</a>';
   }
 
   /* ---------- príchod na novú stránku: hero zoom 1.08 → 1.0 (2,4 s) + fade-up (0,6 s, stagger 80 ms) ---------- */

@@ -131,14 +131,14 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   'use strict';
   if (window.TM && window.TM.ready) return;
   var WALK_MS = 1450;
-  var PILL = [
+  var PILL = [                              // bottom pill: [file without .html, name]
     ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
     ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
     ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
   ];
   var FLOW = {
     brana: { back: 'index', next: 'specialna_ponuka' },
-    specialna_ponuka: { back: 'index', next: 'weather' },
+    specialna_ponuka: { back: 'index', next: 'pocasie' },
     ostrov: { back: 'index', next: 'zahrada' },
     zahrada: { back: 'pivnica', next: 'sud' },
     sud: { back: 'zahrada', next: 'stanica' },
@@ -151,7 +151,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     vestica: { back: 'lupez', next: 'ostrov' }
   };
   var root = document.documentElement;
-  var ISL = {};
+  var ISL = { ostrov: 1, zahrada: 1, sud: 1, stanica: 1, majak: 1, pivnica: 1 };
   function U(n) {
     var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
     return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
@@ -166,7 +166,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;
+    if (!/^\/en\//.test(a.pathname)) return false;
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;

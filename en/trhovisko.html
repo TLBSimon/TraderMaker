@@ -166,6 +166,35 @@ footer a{display:inline-block;margin-top:16px;color:var(--gold);padding:8px 4px}
 /* odsadenie pre pevný bar (zachováva pôvodné rozloženie stránky) */
 body{padding-top:62px}
 </style>
+<style id="tm-walk-css">
+/* ===== TM-WALK: shared transition + navigation ===== */
+html{background:#070E1A}
+#tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease,visibility 0s linear .65s}
+#tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s ease}
+#tm-walk .tm-w-t{font:600 clamp(18px,4vw,26px) Georgia,serif;letter-spacing:.32em;padding-left:.32em;color:#E8E0C8}
+#tm-walk .tm-w-bar{width:min(320px,70vw);height:4px;border-radius:4px;overflow:hidden;background:rgba(232,185,35,.18)}
+#tm-walk .tm-w-bar i{display:block;height:100%;background:#E8B923;transform:scaleX(0);transform-origin:left center}
+#tm-walk.on .tm-w-bar i{transform:scaleX(1);transition:transform 1.45s linear}
+#tm-walk.tm-rm{transition:opacity .2s ease}
+#tm-walk.tm-rm .tm-w-bar{display:none}
+#tm-walk.tm-rm.on .tm-w-bar i{transition:none}
+.tm-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:rgba(10,14,26,.92);border:1px solid rgba(232,185,35,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tm-pill::-webkit-scrollbar{display:none}
+.tm-pill a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.68);text-decoration:none;font:600 10px Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.tm-pill a:hover{color:#fff}
+.tm-pill a.on{background:#E8B923;color:#070E1A}
+.tm-walknav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:920px;margin:20px auto 0;padding:0 18px}
+.tm-walknav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.08em}
+.tm-walknav a.primary{background:#E8B923;border-color:#E8B923;color:#070E1A}
+.content .tm-walknav{padding:0;margin-top:20px}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html[data-tm-top="pad"] body{padding-top:62px}
+html:not([data-tm-top="own"]) .live{top:68px!important}
+html[data-tm-top="over"] .hero-text{top:88px!important}
+@media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
+/* ===== /TM-WALK ===== */
+</style>
+</head>
 </head>
 <body>
 <header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Language"><a href="/trhovisko.html" hreflang="sk" lang="sk">SK</a><a href="/en/trhovisko.html" hreflang="en" lang="en" aria-current="true">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/en/">HOME</a></header>
@@ -306,6 +335,9 @@ body{padding-top:62px}
   <p class="legal">Šimon Čierťaský - TradeMaker, IČO 57 992 291, Bratislava, tradermaker.app</p>
   <a href="/" data-i18n="back">Back to TraderMaker</a>
 </footer>
+
+<div class="tm-walknav" data-tm-walknav><a href="/en/pocasie.html" data-walk>BACK</a><a class="primary" href="/en/lupez.html" data-walk>CONTINUE THE WALK</a></div>
+<nav class="tm-pill" aria-label="TraderMaker"><a href="/en/ostrov.html" data-walk>ISLAND</a><a href="/en/sud.html" data-walk>COURT</a><a href="/en/zahrada.html" data-walk>GARDEN</a><a href="/en/stanica.html" data-walk>STATION</a><a href="/en/majak.html" data-walk>LIGHTHOUSE</a><a href="/en/pivnica.html" data-walk>CELLAR</a><a href="/en/pocasie.html" data-walk>WEATHER</a><a href="/en/trhovisko.html" data-walk class="on" aria-current="page">MARKET</a><a href="/en/lupez.html" data-walk>HEIST</a><a href="/en/vestica.html" data-walk>WITCH</a></nav>
 
 <script>
 (function(){
@@ -452,6 +484,108 @@ body{padding-top:62px}
 
   applyLang();
 })();
+</script>
+<script id="tm-walk-js">
+/* ===== TM-WALK (EN): shared transition. The language switch is plain links in the header, no JS toggle. ===== */
+(function () {
+  'use strict';
+  if (window.TM && window.TM.ready) return;
+
+  var WALK_MS = 1450;                       // transition duration in ms
+  var busy = false, ov = null;
+
+  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  /* ---------- is the link a page of the English version of TraderMaker? ---------- */
+  function internal(a) {
+    if (!a || !a.getAttribute) return false;
+    if (a.closest && a.closest('.tm-lang')) return false;
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
+    if (a.hasAttribute('download') || a.target === '_blank') return false;
+    if (a.protocol !== location.protocol || a.host !== location.host) return false;
+    if (!/^\/en\//.test(a.pathname)) return false;
+    if (!/(\.html?|\/)$/.test(a.pathname)) return false;
+    if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
+    return true;
+  }
+  function mark(scope) {
+    (scope || document).querySelectorAll('a[href]:not([data-walk])').forEach(function (a) {
+      if (internal(a)) a.setAttribute('data-walk', '');
+    });
+  }
+
+  /* ---------- WALKING... transition ---------- */
+  function makeOverlay() {
+    ov = document.createElement('div');
+    ov.id = 'tm-walk';
+    ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<div class="tm-w-t">WALKING…</div><div class="tm-w-bar"><i></i></div>';
+    document.body.appendChild(ov);
+  }
+  function walk(url) {
+    if (busy) return;
+    busy = true;
+    var r = reduced();
+    ov.classList.toggle('tm-rm', r);
+    void ov.offsetWidth;
+    ov.classList.add('on');
+    setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('.tm-lang')) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !(a.hasAttribute('data-walk') || internal(a)) || !internal(a)) return;
+    e.preventDefault();
+    if (a.pathname === location.pathname && a.search === location.search) { window.scrollTo(0, 0); return; }
+    walk(a.href);
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
+  });
+
+  /* ---------- keep the active pill item centered ---------- */
+  function centerPill() {
+    var n = document.querySelector('.tm-pill');
+    var on = n && n.querySelector('a.on');
+    if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
+  }
+
+  /* ---------- arriving on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.65 s, stagger 120 ms) ---------- */
+  function arrive() {
+    if (!document.body.animate) return;
+    if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
+    var hero = document.querySelector('[data-tm-hero]') || document.querySelector('.stage') ||
+      document.querySelector('.hero > img') || document.querySelector('.hero') ||
+      document.querySelector('main section') || document.querySelector('.gate') || document.querySelector('.card');
+    if (hero) hero.animate([{ scale: 1.08 }, { scale: 1 }], { duration: 2400, easing: 'cubic-bezier(.22,1,.36,1)' });
+    var sel = '[data-tm-fade],.hero-text>*,.hero h1,.hero .en,.hero .line,.hero .slip,.hero .what,.content,.truth,.gate,.card,.tm-walknav';
+    var list = [].slice.call(document.querySelectorAll(sel)).filter(function (el, i, all) {
+      var r = el.getBoundingClientRect();
+      if (r.top > innerHeight * 1.2) return false;
+      return !all.some(function (o) { return o !== el && o.contains(el); });
+    }).slice(0, 10);
+    list.forEach(function (el, i) {
+      el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 650, delay: i * 120, easing: 'ease-out', fill: 'backwards' });
+    });
+  }
+
+  /* ---------- start ---------- */
+  makeOverlay();
+  centerPill();
+  mark();
+  var t = 0;
+  if (window.MutationObserver) {
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(mark, 150); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  requestAnimationFrame(arrive);
+
+  window.TM = { ready: true, walk: walk };
+})();
+/* ===== /TM-WALK ===== */
 </script>
 </body>
 </html>

@@ -48,11 +48,11 @@ header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size
 /* ===== TM-WALK: shared transition + navigation (same in all files) ===== */
 html{background:#070E1A}
 #tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
-#tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s ease}
+#tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s ease}
 #tm-walk .tm-w-t{font:600 clamp(18px,4vw,26px) Georgia,serif;letter-spacing:.32em;padding-left:.32em;color:#E8E0C8}
 #tm-walk .tm-w-bar{width:min(320px,70vw);height:4px;border-radius:4px;overflow:hidden;background:rgba(232,185,35,.18)}
 #tm-walk .tm-w-bar i{display:block;height:100%;background:#E8B923;transform:scaleX(0);transform-origin:left center}
-#tm-walk.on .tm-w-bar i{transform:scaleX(1);transition:transform 1.1s linear}
+#tm-walk.on .tm-w-bar i{transform:scaleX(1);transition:transform 1.45s linear}
 #tm-walk.tm-rm{transition:opacity .2s ease}
 #tm-walk.tm-rm .tm-w-bar{display:none}
 #tm-walk.tm-rm.on .tm-w-bar i{transition:none}
@@ -262,7 +262,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   if (window.TM && window.TM.ready) return;
 
   /* ---------- SETTINGS (change here) ---------- */
-  var WALK_MS = 1100;                       // transition duration in ms
+  var WALK_MS = 1450;                       // transition duration in ms
   var PILL = [                              // bottom pill: [file without .html, name]
     ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
     ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
@@ -362,7 +362,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
       '<a class="primary" href="' + f.next + '.html" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
   }
 
-  /* ---------- arrival on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */
+  /* ---------- arrival on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.65 s, stagger 120 ms) ---------- */
   function arrive() {
     if (!document.body.animate) return;
     if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }

@@ -1,0 +1,116 @@
+name: daily-market
+
+# ---------------------------------------------------------------------------
+# TraderMaker – denná aktualizácia o 6:00 Europe/Bratislava
+#
+# GitHub cron beží len v UTC, preto sú tu 2 riadky:
+#   04:00 UTC = 06:00 v lete (CEST, UTC+2)
+#   05:00 UTC = 06:00 v zime (CET,  UTC+1)
+# Skutočnú hodinu v Bratislave kontroluje krok "Brána" nižšie.
+# Naplánované spustenia môže GitHub oneskoriť o niekoľko minút, preto
+# brána pustí beh pri lokálnej hodine 06 aj 07. Druhý beh v ten istý deň
+# sa preskočí, ak už existuje commit "daily-market YYYY-MM-DD".
+#
+# Ručný test: záložka Actions -> daily-market -> Run workflow
+# (ručný beh obchádza hodinovú bránu).
+#
+# Kľúče a nastavenia (nič z toho nie je v repo):
+#   Secrets:   TWELVE_DATA_API_KEY, GEMINI_API_KEY
+#   Variables: GEMINI_MODEL (voliteľné, default gemini-3.6-flash)
+#              MARKET_STATE_PUBLIC (voliteľné, default false)
+# ---------------------------------------------------------------------------
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-market
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 60
+
+      - name: Brána (je v Bratislave 6:00?)
+        id: gate
+        shell: bash
+        run: |
+          set -u
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            echo "Ručný beh, hodinová brána sa preskakuje."
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          HOUR="$(TZ=Europe/Bratislava date +%H)"
+          TODAY="$(TZ=Europe/Bratislava date +%F)"
+          echo "Bratislava: ${TODAY} hodina ${HOUR}"
+          if [ "${HOUR}" != "06" ] && [ "${HOUR}" != "07" ]; then
+            echo "Nie je 6:00 v Bratislave, preskakujem."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git log --format=%s -n 60 | grep -qx "daily-market ${TODAY}"; then
+            echo "Dnešný beh už prebehol, preskakujem."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - name: Node
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Aktualizácia (scripts/update-market.js)
+        if: steps.gate.outputs.run == 'true' && hashFiles('scripts/update-market.js') != ''
+        shell: bash
+        env:
+          TZ: Europe/Bratislava
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
+          MARKET_STATE_PUBLIC: ${{ vars.MARKET_STATE_PUBLIC || 'false' }}
+        run: node scripts/update-market.js
+
+      - name: Skript ešte neexistuje
+        if: steps.gate.outputs.run == 'true' && hashFiles('scripts/update-market.js') == ''
+        run: echo "scripts/update-market.js ešte neexistuje (príde v KROKU 2). Nič sa nezapisuje."
+
+      - name: Commit a push (len ak sa niečo zmenilo)
+        if: steps.gate.outputs.run == 'true'
+        shell: bash
+        run: |
+          set -eu
+          TODAY="$(TZ=Europe/Bratislava date +%F)"
+          PATHS=""
+          for p in data pocasie-data.json vestica-data.json; do
+            [ -e "$p" ] && PATHS="$PATHS $p"
+          done
+          if [ -z "$PATHS" ]; then
+            echo "Nie je čo commitovať."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # shellcheck disable=SC2086
+          git add -A -- $PATHS
+          if git diff --cached --quiet; then
+            echo "Žiadna zmena, commit sa nerobí."
+            exit 0
+          fi
+          git commit -m "daily-market ${TODAY}"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

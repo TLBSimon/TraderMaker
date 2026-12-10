@@ -407,8 +407,8 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   var WALK_MS = 1450;                       // transition duration in ms
   var PILL = [                              // bottom pill: [file without .html, name]
     ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
-    ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['weather', 'WEATHER'],
-    ['marketplace', 'MARKETPLACE'], ['robbery', 'ROBBERY'], ['fortune-teller', 'FORTUNE TELLER']
+    ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
+    ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
   ];
   var FLOW = {                              // BACK / CONTINUE THE WALK for every page
     brana: { back: 'index', next: 'specialna_ponuka' },
@@ -430,6 +430,14 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
   var PAGE = root.getAttribute('data-tm-page') || '';
   var busy = false, ov = null;
 
+  var ISL = { ostrov: 1, zahrada: 1, sud: 1, stanica: 1, majak: 1, pivnica: 1 };
+  function U(n) {
+    var here = !!ISL[PAGE], there = !!ISL[n];
+    if (here === there) return n + '.html';
+    if (here && !there) return '../' + n + '.html';
+    return 'ostrov/' + n + '.html';
+  }
+
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
 
@@ -441,7 +449,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // leave the English version of the site without transition
+    if (!/^\/en(\/|$)/.test(a.pathname)) return false;               // EN stránka: walk len pre /en/ linky, SK linky bez prechodu
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;
@@ -489,7 +497,7 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     n.className = 'tm-pill';
     n.setAttribute('aria-label', 'TraderMaker');
     n.innerHTML = PILL.map(function (p) {
-      return '<a href="' + p[0] + '.html" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
+      return '<a href="' + U(p[0]) + '" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
     }).join('');
     document.body.appendChild(n);
     var on = n.querySelector('a.on');
@@ -500,8 +508,8 @@ html[data-tm-top="over"] .hero-text{top:88px!important}
     if (!f || !slot) return;
     slot.className = 'tm-walknav';
     slot.innerHTML =
-      '<a href="' + f.back + '.html" data-walk data-sk="SPÄŤ" data-en="BACK">BACK</a>' +
-      '<a class="primary" href="' + f.next + '.html" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
+      '<a href="' + U(f.back) + '" data-walk data-sk="SPÄŤ" data-en="BACK">BACK</a>' +
+      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
   }
 
   /* ---------- arrival on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.6 s, stagger 80 ms) ---------- */

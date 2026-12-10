@@ -630,9 +630,9 @@ btn.addEventListener('click',()=>{
   /* ---------- NASTAVENIA (tu meň) ---------- */
   var WALK_MS = 1450;                       // trvanie prechodu v ms
   var PILL = [                              // spodný pill: [súbor bez .html, názov]
-    ['ostrov', 'OSTROV'], ['sud', 'SÚD'], ['zahrada', 'ZÁHRADA'], ['stanica', 'STANICA'],
-    ['majak', 'MAJÁK'], ['pivnica', 'PIVNICA'], ['pocasie', 'POČASIE'],
-    ['trhovisko', 'TRHOVISKO'], ['lupez', 'LÚPEŽ'], ['vestica', 'VEŠTICA']
+    ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
+    ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
+    ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
   ];
   var FLOW = {                              // SPÄŤ / POKRAČOVAŤ V PRECHÁDZKE pre každú stránku
     brana: { back: 'index', next: 'specialna_ponuka' },
@@ -670,7 +670,7 @@ btn.addEventListener('click',()=>{
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
     if (a.hasAttribute('download') || a.target === '_blank') return false;
     if (a.protocol !== location.protocol || a.host !== location.host) return false;
-    if (/\/en\//.test(a.pathname)) return false;                     // anglická verzia webu nechávame bez prechodu
+    if (!/^\/en(\/|$)/.test(a.pathname)) return false;               // EN stránka: walk len pre /en/ linky, SK linky bez prechodu
     if (!/(\.html?|\/)$/.test(a.pathname)) return false;
     if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
     return true;

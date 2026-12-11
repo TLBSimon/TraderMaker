@@ -703,7 +703,7 @@ module.exports = {
   SYMBOLS, parseCandles, applyDelay, rsiWilder, smaLast, volatilityScore, volatilityState,
   pressureOf, analyseSymbol, decideEmotion, buildMarketState, runMarketState, writeJsonAtomic,
   VESTICA_PROMPT, PREKLAD_PROMPT, CLOSING_SK, CLOSING_EN, fillPrompt, callGemini, cleanModelText, stripClosingSk,
-  validateBody, generateVestica, writeVestica, loadAnalystCards, writeCompanionData, syncCompanionsFromMarket, generateAiTags, AI_TAGS_PROMPT, withFallbackFlags, applyFallback, applyFallbacks, FALLBACK_NOTE_SK, FALLBACK_NOTE_EN,
+  validateBody, generateVestica, writeVestica, writeCompanionData, syncCompanionsFromMarket, generateAiTags, AI_TAGS_PROMPT, withFallbackFlags, applyFallback, applyFallbacks, FALLBACK_NOTE_SK, FALLBACK_NOTE_EN,
 };
 
 if (require.main === module) {

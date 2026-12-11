@@ -523,6 +523,25 @@ async function generateAiTags(state, key, model, opts) {
   throw new Error('AI značky sa nepodarilo vygenerovať: ' + (lastError && lastError.message));
 }
 
+// Číta karty analytikov z vložených dát v vestica.html (<script id="vesData">).
+// Karty sú zdroj pravdy pre pole "karty" - workflow ich len preberá, neprepisuje ich AI.
+// Ak sa vestica.html nedá prečítať, vezme karty z existujúceho vestica-data.json, inak [].
+function loadAnalystCards(pagePath, nowMs) {
+  try {
+    const html = fs.readFileSync(pagePath, 'utf8');
+    const m = html.match(/<script[^>]*id=["']vesData["'][^>]*>([\s\S]*?)<\/script>/);
+    if (m) {
+      const data = JSON.parse(m[1]);
+      if (data && Array.isArray(data.karty) && data.karty.length) return data.karty;
+    }
+  } catch (_) {}
+  try {
+    const existing = JSON.parse(fs.readFileSync(VESTICA_FILE, 'utf8'));
+    if (existing && Array.isArray(existing.karty) && existing.karty.length) return existing.karty;
+  } catch (_) {}
+  return [];
+}
+
 // Zapíše blok "denna" do vestica-data.json. Všetko ostatné (cards[], updated, ...) ostáva bajt po bajte.
 function writeVestica(file, denna, model, nowMs) {
   let existing = {};

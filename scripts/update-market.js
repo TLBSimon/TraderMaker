@@ -82,10 +82,7 @@ const PACE_MS = 8000;              // odstup medzi volaniami (limit 8 / min)
 const RETRY_WAIT_MS = 61000;       // pri 429 počkať minútu a skúsiť raz znova
 const TZ = 'Europe/Bratislava';
 const OUT_FILE = path.join(__dirname, '..', 'data', 'market-state.json');
-const VESTICA_FILE = path.join(__dirname, '..', 'vestica-data.json');
-const ANALYST_PAGE = path.join(__dirname, '..', 'vestica.html');
-const TAGS_FILE = path.join(__dirname, '..', 'data', 'ai-znacky.json');
-const ALARMS_FILE = path.join(__dirname, '..', 'data', 'lesenie-budiky.json');
+const VESTICA_FILE = path.join(__dirname, '..', 'vestica-data.json');   // zostáva v roote
 
 // ---- Pomocné ----------------------------------------------------------------
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -352,7 +349,7 @@ async function callGemini(prompt, key, model, opts) {
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(name) + ':generateContent';
   const body = {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.8, maxOutputTokens: 4096 },
+    generationConfig: { temperature: 0.8, maxOutputTokens: 1024 },
   };
   for (let attempt = 0; attempt < 2; attempt++) {
     let res, data;
@@ -389,11 +386,7 @@ async function callGemini(prompt, key, model, opts) {
 
 // Pomocné úpravy textu z modelu
 function cleanModelText(t) {
-  const raw = String(t == null ? '' : t);
-  // Model may concatenate a work note and a final answer. Keep only the final segment.
-  const parts = raw.split(/(?:^|\n)\s*(?:Finalizing\s+the\s+Text\s*\(\s*(?:Slovak|English)\s*\)|izing\s+the\s+Text\s*\(\s*(?:Slovak|English)\s*\)|(?:Slovak|English|Translation)\s*:)/i);
-  const last = parts.length > 1 ? parts[parts.length - 1] : raw;
-  return String(last)
+  return String(t)
     .replace(/[*_`#>]/g, '')
     .replace(/["„“”«»]/g, '')
     .replace(/^['\s]+|['\s]+$/g, '')
@@ -468,72 +461,21 @@ async function generateVestica(state, key, model, opts) {
   };
 }
 
-function writeCompanionData(state, generatedTags, nowMs) {
-  const meta = { datum: state.datum, aktualizovane: state.aktualizovane, fallback: state.fallback === true, verejne: state.verejne === true };
-  const symbols = SYMBOLS;
-  const rows = new Map((generatedTags && generatedTags.znacky || []).map((x) => [x.symbol, x]));
-  const tags = Object.assign({}, meta, { fallback: !!(generatedTags && generatedTags.fallback), znacky: symbols.map((symbol) => {
-    const x = rows.get(symbol);
-    if (!x) return { symbol, volatilitaStav: { sk: '', en: '' }, pocit: { sk: '', en: '' }, zdroje: { sk: '', en: '' }, text: { sk: '', en: '' }, metafora: { sk: '', en: '' } };
-    return { symbol, volatilitaStav: x.volatilitaStav, pocit: x.pocit, zdroje: x.zdroje, text: x.text, metafora: x.metafora };
-  }) });
-  const alarms = Object.assign({}, meta, {
-    volatilita: { uroven: state.volatilita.uroven, stav: { sk: state.volatilita.stav, en: state.volatilita.stav_en } },
-    tlak: { buyPercent: state.sellBuy.buyPercent, sellPercent: state.sellBuy.sellPercent }
-  });
-  writeJsonAtomic(TAGS_FILE, tags); writeJsonAtomic(ALARMS_FILE, alarms);
-  return { tags, alarms };
-}
-
-const AI_TAGS_PROMPT = (state) => {
-  const rows = state.sellBuy.rozpisPoSymboloch.map((x) => ({ symbol: x.symbol, volatilityScore: x.volatilita }));
-  return 'Return JSON only with a top-level znacky array, exactly five objects for BTC/USD, EUR/USD, XAU/USD, SPY, QQQ. Each object has only symbol, text:{sk,en}, metafora:{sk,en}. Create a short, neutral educational metaphor in Slovak and English for each symbol using only this input: ' + JSON.stringify(rows) + '. Do not invent observations for a missing symbol. Do not include numbers, prices, calls to action, trading advice, entry or exit language. No headings or prose outside the JSON.';
-};
-
-async function generateAiTags(state, key, model, opts) {
-  const seen = new Set((state.sellBuy.rozpisPoSymboloch || []).map((x) => x.symbol));
-  if (SYMBOLS.some((x) => !seen.has(x))) throw new Error('Nie je čerstvý vstup pre všetkých päť symbolov; značky ostávajú fallback.');
-  const callOpts = { retryWaitMs: opts && opts.retryWaitMs };
-  let lastError;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const raw = String(await callGemini(AI_TAGS_PROMPT(state), key, model, callOpts));
-      const noFences = raw.replace(/```(?:json)?/gi, '').trim();
-      const matches = [...noFences.matchAll(/\{\s*"znacky"\s*:/g)];
-      if (!matches.length) throw new Error('odpoveď neobsahuje JSON značiek');
-      const parsed = JSON.parse(noFences.slice(matches[matches.length - 1].index));
-      if (!parsed || !Array.isArray(parsed.znacky) || parsed.znacky.length !== SYMBOLS.length) throw new Error('nesprávny počet značiek');
-      const sourceBySymbol = new Map(state.sellBuy.rozpisPoSymboloch.map((x) => [x.symbol, x]));
-      const expected = new Set(SYMBOLS);
-      const znacky = parsed.znacky.map((x) => {
-        if (!expected.delete(x.symbol)) throw new Error('symbol chýba alebo sa opakuje');
-        for (const field of ['text','metafora']) if (!x[field] || typeof x[field].sk !== 'string' || typeof x[field].en !== 'string' || !x[field].sk.trim() || !x[field].en.trim()) throw new Error('chýba ' + field + ' pre ' + x.symbol);
-        const prose = ['text','metafora'].flatMap((f) => [x[f].sk,x[f].en]).join(' ');
-        if (/[0-9$€£¥%]|[:()\[\]{}]/.test(prose) || /\b(buy|buying|sell|selling|long|short|signal|recommend\w*|advice|slovak|translation|finalizing)\b/i.test(prose) || /\b(kúp|kup|predaj|odporúč|signál|vstup|výstup|cenový cieľ)\w*/i.test(prose)) throw new Error('značka obsahuje nepovolený text');
-        const level = sourceBySymbol.get(x.symbol).volatilita;
-        const state = level <= 25 ? ['KĽUD','CALM'] : level <= 50 ? ['OBLAK','CLOUD'] : level <= 75 ? ['DÁŽĎ','RAIN'] : ['BÚRKA','STORM'];
-        return { symbol: x.symbol, volatilitaStav: { sk: state[0], en: state[1] }, pocit: { sk: '', en: '' }, zdroje: { sk: 'Zdroj: Twelve Data; vzdelávací text vytvorila AI.', en: 'Source: Twelve Data; educational text generated by AI.' }, text: x.text, metafora: x.metafora };
-      });
-      if (expected.size) throw new Error('chýbajú symboly');
-      // Market mood is the same deterministic mood for every symbol.
-      znacky.forEach((x) => { x.pocit = { sk: state.emocia.sk, en: state.emocia.en }; });
-      return { znacky, fallback: false };
-    } catch (e) { lastError = e; console.log('::warning::AI značky zamietnuté (' + e.message + '), pokus ' + (attempt + 1) + ' z 2.'); }
-  }
-  throw new Error('AI značky sa nepodarilo vygenerovať: ' + (lastError && lastError.message));
-}
-
 // Zapíše blok "denna" do vestica-data.json. Všetko ostatné (cards[], updated, ...) ostáva bajt po bajte.
 function writeVestica(file, denna, model, nowMs) {
-  let existing = {};
-  try { existing = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (_) {}
-  const archive = Array.isArray(existing.cards) ? existing.cards : [];
-  const karty = loadAnalystCards(ANALYST_PAGE, nowMs);
-  const out = {
-    updatedAt: new Date(nowMs).toISOString(), datum: denna.datum, zdroj: 'Gemini + Twelve Data',
-    model: String(model).replace(/^models\//, ''), fallback: false, kartyDatum: denna.datum, denna,
-    karty, cards: archive, maxFreshDays: 2, staleDays: 3, updated: denna.datum
-  };
+  let existing;
+  try { existing = JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch (e) { throw new Error('vestica-data.json sa nedá prečítať, nezapisujem (' + e.message + ')'); }
+  if (!existing || typeof existing !== 'object' || Array.isArray(existing)) throw new Error('vestica-data.json má neočakávaný tvar, nezapisujem.');
+  const rest = Object.assign({}, existing);
+  ['updatedAt', 'zdroj', 'model', 'fallback', 'poznamka', 'poznamka_en', 'fallbackDatum', 'denna'].forEach((k) => { delete rest[k]; });
+  const out = Object.assign({
+    updatedAt: new Date(nowMs).toISOString(),
+    zdroj: 'Gemini + Twelve Data',
+    model: String(model).replace(/^models\//, ''),
+    fallback: false,
+    denna,
+  }, rest);
   writeJsonAtomic(file, out);
   return out;
 }
@@ -589,23 +531,9 @@ function applyFallback(file, label, nowMs) {
   }
 }
 
-function syncCompanionsFromMarket() {
-  try {
-    const state = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
-    let previous = {}; try { previous = JSON.parse(fs.readFileSync(TAGS_FILE, 'utf8')); } catch (_) {}
-    writeCompanionData(state, { znacky: Array.isArray(previous.znacky) ? previous.znacky : [], fallback: true }, Date.now());
-  } catch (e) { console.log('::warning::Budíky sa nesynchronizovali so stavom fallbacku: ' + (e && e.message)); }
-}
-
 function applyFallbacks(status, nowMs) {
   if (!status.market) applyFallback(OUT_FILE, 'market-state.json', nowMs);
-  if (!status.vestica) {
-    try {
-      const old = JSON.parse(fs.readFileSync(VESTICA_FILE, 'utf8'));
-      if (old && old.denna) writeVestica(VESTICA_FILE, old.denna, old.model || DEFAULT_GEMINI_MODEL, nowMs);
-    } catch (e) { console.log('::warning::Analytické karty sa nepodarilo obnoviť: ' + (e && e.message)); }
-    applyFallback(VESTICA_FILE, 'vestica-data.json', nowMs);
-  }
+  if (!status.vestica) applyFallback(VESTICA_FILE, 'vestica-data.json', nowMs);
 }
 
 // ---- Hlavný beh -------------------------------------------------------------
@@ -650,21 +578,8 @@ async function main() {
       if (!r.ok) {
         console.log('::warning::' + r.dovod + ' market-state.json sa dnes neobnovil.');
       } else {
+        writeJsonAtomic(OUT_FILE, r.state);
         state = r.state;
-        let generatedTags;
-        const tagsKey = process.env.GEMINI_API_KEY;
-        const tagsModel = (process.env.GEMINI_MODEL || '').trim() || DEFAULT_GEMINI_MODEL;
-        if (tagsKey) {
-          try { generatedTags = await generateAiTags(state, tagsKey, tagsModel); }
-          catch (e) { console.log('::warning::' + redactAll(e && e.message)); }
-        }
-        if (!generatedTags) {
-          let prior = [];
-          try { const old = JSON.parse(fs.readFileSync(TAGS_FILE, 'utf8')); if (Array.isArray(old.znacky)) prior = old.znacky; } catch (_) {}
-          generatedTags = { znacky: prior, fallback: true };
-        }
-        writeJsonAtomic(OUT_FILE, state);
-        writeCompanionData(state, generatedTags, Date.now());
         status.market = true;
         console.log('market-state.json zapísaný: volatilita ' + state.volatilita.uroven + ' (' + state.volatilita.stav + '), nákup ' +
           state.sellBuy.buyPercent + ' % / predaj ' + state.sellBuy.sellPercent + ' %, emócia ' + state.emocia.sk +
@@ -695,7 +610,6 @@ async function main() {
 
   // --- KROK 4: fallback pre všetko, čo sa dnes neobnovilo ---
   applyFallbacks(status, Date.now());
-  if (!status.market) syncCompanionsFromMarket();
   return 0;
 }
 
@@ -703,7 +617,7 @@ module.exports = {
   SYMBOLS, parseCandles, applyDelay, rsiWilder, smaLast, volatilityScore, volatilityState,
   pressureOf, analyseSymbol, decideEmotion, buildMarketState, runMarketState, writeJsonAtomic,
   VESTICA_PROMPT, PREKLAD_PROMPT, CLOSING_SK, CLOSING_EN, fillPrompt, callGemini, cleanModelText, stripClosingSk,
-  validateBody, generateVestica, writeVestica, loadAnalystCards, writeCompanionData, syncCompanionsFromMarket, generateAiTags, AI_TAGS_PROMPT, withFallbackFlags, applyFallback, applyFallbacks, FALLBACK_NOTE_SK, FALLBACK_NOTE_EN,
+  validateBody, generateVestica, writeVestica, withFallbackFlags, applyFallback, applyFallbacks, FALLBACK_NOTE_SK, FALLBACK_NOTE_EN,
 };
 
 if (require.main === module) {

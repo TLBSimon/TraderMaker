@@ -1,11 +1,11 @@
 {
   "datum": "2026-12-11",
-  "aktualizovane": "2026-12-10T23:27:07.725Z",
+  "aktualizovane": "2026-12-11T00:25:30.076Z",
   "zdroj": "Twelve Data",
   "oneskorenieMinut": 15,
   "verejne": false,
   "volatilita": {
-    "uroven": 78,
+    "uroven": 79,
     "stav": "BÚRKA",
     "stav_en": "STORM"
   },
@@ -19,28 +19,28 @@
         "symbol": "BTC/USD",
         "tlak": "predajný",
         "tlak_en": "selling",
-        "rsi14": 32.8,
+        "rsi14": 32.3,
         "nadSMA20": false,
-        "volatilita": 52,
-        "poslednaSviecka": "2026-12-10T23:00:00.000Z"
+        "volatilita": 54,
+        "poslednaSviecka": "2026-12-11T00:00:00.000Z"
       },
       {
         "symbol": "EUR/USD",
         "tlak": "predajný",
         "tlak_en": "selling",
-        "rsi14": 27.3,
+        "rsi14": 26.6,
         "nadSMA20": false,
         "volatilita": 93,
-        "poslednaSviecka": "2026-12-10T23:00:00.000Z"
+        "poslednaSviecka": "2026-12-11T00:00:00.000Z"
       },
       {
         "symbol": "XAU/USD",
         "tlak": "predajný",
         "tlak_en": "selling",
-        "rsi14": 26.5,
+        "rsi14": 23.3,
         "nadSMA20": false,
-        "volatilita": 91,
-        "poslednaSviecka": "2026-12-10T23:00:00.000Z"
+        "volatilita": 90,
+        "poslednaSviecka": "2026-12-11T00:00:00.000Z"
       },
       {
         "symbol": "SPY",
@@ -66,8 +66,8 @@
   "emocia": {
     "sk": "STRACH",
     "en": "FEAR",
-    "dovod": "Volatilita 78 (BÚRKA), nákupný tlak 0 % / predajný 100 %. Pravidlo 1: vysoká volatilita a prevláda predajný tlak.",
-    "dovod_en": "Volatility 78 (STORM), buying pressure 0% / selling 100%. Rule 1: high volatility and selling pressure prevails."
+    "dovod": "Volatilita 79 (BÚRKA), nákupný tlak 0 % / predajný 100 %. Pravidlo 1: vysoká volatilita a prevláda predajný tlak.",
+    "dovod_en": "Volatility 79 (STORM), buying pressure 0% / selling 100%. Rule 1: high volatility and selling pressure prevails."
   },
   "fallback": false
 }

@@ -1,144 +1,144 @@
 {
-  "updatedAt": "2026-12-11T06:00:00.000Z",
+  "updatedAt": "2026-12-11T00:26:15.175Z",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
   "fallback": false,
   "kartyDatum": "2026-12-11",
   "denna": {
     "datum": "2026-12-11",
-    "marketStateRef": "2026-12-11",
+    "text": {
+      "sk": "Keď záhradu zasiahne divoká búrka a silný vietor zohýba aj tie najpevnejšie stromy, nie je čas pracovať v Toto nie je odporúčanie, len metafora na učenie.",
+      "en": "When a wild storm hits the garden and a strong wind bends even the strongest trees, it is not the time to work in This is not a recommendation, just a metaphor for learning."
+    },
     "metafora": {
-      "en": "Today is like a cloud over a garden. Nothing is in a hurry, everything is just drifting. Just watch and let it breathe.",
-      "sk": "Dnešný deň je ako oblak nad záhradou. Nič sa neponáhľa, všetko sa len prevaľuje. Stačí pozorovať a nechať to dýchať."
+      "sk": "Keď záhradu zasiahne divoká búrka a silný vietor zohýba aj tie najpevnejšie stromy, nie je čas pracovať v",
+      "en": "When a wild storm hits the garden and a strong wind bends even the strongest trees, it is not the time to work in"
     },
     "pocit": {
-      "en": "UNCERTAINTY",
-      "sk": "NEISTOTA"
+      "sk": "STRACH",
+      "en": "FEAR"
     },
-    "text": {
-      "en": "Today is like a cloud over a garden. Nothing is in a hurry, everything is just drifting. Just watch and let it breathe. This is not a recommendation, just a metaphor for learning.",
-      "sk": "Dnešný deň je ako oblak nad záhradou. Nič sa neponáhľa, všetko sa len prevaľuje. Stačí pozorovať a nechať to dýchať. Toto nie je odporúčanie, len metafora na učenie."
-    }
+    "marketStateRef": "2026-12-11"
   },
   "karty": [
     {
       "symbol": "BTC/USD",
-      "cas": "2026-12-11T05:00:00.000Z",
+      "cas": "2026-12-11T00:26:15.172Z",
       "zdroje": {
         "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
         "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
       },
       "volatilitaStav": {
-        "sk": "OBLAK",
-        "en": "CLOUD"
+        "sk": "DÁŽĎ",
+        "en": "RAIN"
       },
       "text": {
-        "sk": "Dnes to pripomína loď na nepokojnej hladine. Paluba sa kolíše a pohľad hľadá pevný bod. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "Today it resembles a boat on restless water. The deck sways and the eye looks for a steady point. This is not a recommendation, just a metaphor for learning."
+        "sk": "Štúdium tohto priestoru pripomína kormidlovanie v noci počas divokej morskej búrky. Každý náraz vlny preveruje vašu sústredenosť a núti vás neustále držať pevne kormidlo. Rýchle premeny vodného živlu vyžadujú absolútnu bdelosť. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Studying this space resembles steering at night during a wild sea storm. Each impact of a wave tests your concentration and forces you to keep a firm grip on the helm. Rapid transformations of the water element require absolute vigilance. This is not a recommendation, just a metaphor for learning."
       },
       "metafora": {
-        "sk": "Dnes to pripomína loď na nepokojnej hladine. Paluba sa kolíše a pohľad hľadá pevný bod.",
-        "en": "Today it resembles a boat on restless water. The deck sways and the eye looks for a steady point."
+        "sk": "Štúdium tohto priestoru pripomína kormidlovanie v noci počas divokej morskej búrky. Každý náraz vlny preveruje vašu sústredenosť a núti vás neustále držať pevne kormidlo. Rýchle premeny vodného živlu vyžadujú absolútnu bdelosť.",
+        "en": "Studying this space resembles steering at night during a wild sea storm. Each impact of a wave tests your concentration and forces you to keep a firm grip on the helm. Rapid transformations of the water element require absolute vigilance."
       },
       "pocit": {
-        "sk": "NEISTOTA",
-        "en": "UNCERTAINTY"
+        "sk": "STRACH",
+        "en": "FEAR"
       }
     },
     {
       "symbol": "EUR/USD",
-      "cas": "2026-12-11T05:00:00.000Z",
+      "cas": "2026-12-11T00:26:15.172Z",
       "zdroje": {
         "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
         "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
       },
       "volatilitaStav": {
-        "sk": "OBLAK",
-        "en": "CLOUD"
+        "sk": "BÚRKA",
+        "en": "STORM"
       },
       "text": {
-        "sk": "Je to ako chodník v hmle. Kroky počuť, ale zákruta ešte nie je vidieť. Pomalá chôdza pomáha vnímať. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "It is like a path in the fog. You can hear footsteps, but the bend is not yet visible. Walking slowly helps you notice. This is not a recommendation, just a metaphor for learning."
+        "sk": "Učenie sa v tomto prostredí je ako chôdza po úzkej cestičke cez veterný hmlistý les. Hlučné praskanie konárov okolo vás vyvoláva neustále napätie a nepokoj. Každý krok si vyžaduje plnú pozornosť pre rozbúrené živly. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Learning in this environment is like walking along a narrow path through a windy, foggy forest. Loud cracking of branches around you creates constant tension and restlessness. Every step requires full attention to the turbulent elements. This is not a recommendation, just a metaphor for learning."
       },
       "metafora": {
-        "sk": "Je to ako chodník v hmle. Kroky počuť, ale zákruta ešte nie je vidieť. Pomalá chôdza pomáha vnímať.",
-        "en": "It is like a path in the fog. You can hear footsteps, but the bend is not yet visible. Walking slowly helps you notice."
+        "sk": "Učenie sa v tomto prostredí je ako chôdza po úzkej cestičke cez veterný hmlistý les. Hlučné praskanie konárov okolo vás vyvoláva neustále napätie a nepokoj. Každý krok si vyžaduje plnú pozornosť pre rozbúrené živly.",
+        "en": "Learning in this environment is like walking along a narrow path through a windy, foggy forest. Loud cracking of branches around you creates constant tension and restlessness. Every step requires full attention to the turbulent elements."
       },
       "pocit": {
-        "sk": "NEISTOTA",
-        "en": "UNCERTAINTY"
+        "sk": "STRACH",
+        "en": "FEAR"
       }
     },
     {
       "symbol": "XAU/USD",
-      "cas": "2026-12-11T05:00:00.000Z",
+      "cas": "2026-12-11T00:26:15.172Z",
       "zdroje": {
         "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
         "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
       },
       "volatilitaStav": {
-        "sk": "OBLAK",
-        "en": "CLOUD"
+        "sk": "BÚRKA",
+        "en": "STORM"
       },
       "text": {
-        "sk": "Pripomína to plamienok v prievane. Mihá sa sem a tam. Chce to trpezlivé oko. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "It is like a small flame in a draught. It flickers this way and that. It takes a patient eye. This is not a recommendation, just a metaphor for learning."
+        "sk": "Pozorovanie tohto trhu pripomína výcvik v strede snehovej víchrice na vysokom hrebeni. Ostrý vietor neustále mení svoj smer a víri sneh všade okolo. V takomto chaose sa človek učí zachovať chladnú hlavu napriek mrazivému nebezpečenstvu. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Observing this market resembles training in the middle of a snow blizzard on a high ridge. Sharp wind constantly changes its direction and swirls snow all around. In such chaos, one learns to keep a cool head despite the freezing danger. This is not a recommendation, just a metaphor for learning."
       },
       "metafora": {
-        "sk": "Pripomína to plamienok v prievane. Mihá sa sem a tam. Chce to trpezlivé oko.",
-        "en": "It is like a small flame in a draught. It flickers this way and that. It takes a patient eye."
+        "sk": "Pozorovanie tohto trhu pripomína výcvik v strede snehovej víchrice na vysokom hrebeni. Ostrý vietor neustále mení svoj smer a víri sneh všade okolo. V takomto chaose sa človek učí zachovať chladnú hlavu napriek mrazivému nebezpečenstvu.",
+        "en": "Observing this market resembles training in the middle of a snow blizzard on a high ridge. Sharp wind constantly changes its direction and swirls snow all around. In such chaos, one learns to keep a cool head despite the freezing danger."
       },
       "pocit": {
-        "sk": "NEISTOTA",
-        "en": "UNCERTAINTY"
+        "sk": "STRACH",
+        "en": "FEAR"
       }
     },
     {
       "symbol": "SPY",
-      "cas": "2026-12-11T05:00:00.000Z",
+      "cas": "2026-12-11T00:26:15.172Z",
       "zdroje": {
         "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
         "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
       },
       "volatilitaStav": {
-        "sk": "OBLAK",
-        "en": "CLOUD"
+        "sk": "BÚRKA",
+        "en": "STORM"
       },
       "text": {
-        "sk": "Podobá sa to na záhradu s premenlivým vánkom. Listy sa hýbu a vtáky ešte váhajú. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "It resembles a garden in a shifting breeze. The leaves move and the birds are still hesitating. This is not a recommendation, just a metaphor for learning."
+        "sk": "Pochopenie tohto rytmu je ako tréning rovnováhy na nepokojnej vulkanickej pôde. Nepredvídateľné otrasy zeme neustále preverujú pevnosť vašich postojov. Naučíte sa vnímať drobné chvenie skôr, než sa premení na divoký otras. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Understanding this rhythm is like balance training on restless volcanic ground. Unpredictable ground tremors constantly test the firmness of your stance. You learn to perceive subtle vibrations before they turn into a violent shock. This is not a recommendation, just a metaphor for learning."
       },
       "metafora": {
-        "sk": "Podobá sa to na záhradu s premenlivým vánkom. Listy sa hýbu a vtáky ešte váhajú.",
-        "en": "It resembles a garden in a shifting breeze. The leaves move and the birds are still hesitating."
+        "sk": "Pochopenie tohto rytmu je ako tréning rovnováhy na nepokojnej vulkanickej pôde. Nepredvídateľné otrasy zeme neustále preverujú pevnosť vašich postojov. Naučíte sa vnímať drobné chvenie skôr, než sa premení na divoký otras.",
+        "en": "Understanding this rhythm is like balance training on restless volcanic ground. Unpredictable ground tremors constantly test the firmness of your stance. You learn to perceive subtle vibrations before they turn into a violent shock."
       },
       "pocit": {
-        "sk": "NEISTOTA",
-        "en": "UNCERTAINTY"
+        "sk": "STRACH",
+        "en": "FEAR"
       }
     },
     {
       "symbol": "QQQ",
-      "cas": "2026-12-11T05:00:00.000Z",
+      "cas": "2026-12-11T00:26:15.172Z",
       "zdroje": {
         "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
         "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
       },
       "volatilitaStav": {
-        "sk": "OBLAK",
-        "en": "CLOUD"
+        "sk": "DÁŽĎ",
+        "en": "RAIN"
       },
       "text": {
-        "sk": "Je to ako jazero, na ktorom sa krížia drobné vlnky. Obraz na hladine sa skladá a rozpadá. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "It is like a lake where small ripples cross. The reflection forms and breaks apart. This is not a recommendation, just a metaphor for learning."
+        "sk": "Sledovanie tohto dychu pripomína štúdium oblohy počas nepretržitej elektrickej búrky. Blesky nesúvisle ozarujú tmavý obzor a vytvárajú atmosféru neustáleho napätia. Bleskové zmeny v okolí vás učia reagovať bez zaváhania. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Watching this breath resembles studying the sky during a continuous electrical storm. Lightning incoherently illuminates the dark horizon, creating an atmosphere of constant tension. Sudden shifts in the surroundings teach you to react without hesitation. This is not a recommendation, just a metaphor for learning."
       },
       "metafora": {
-        "sk": "Je to ako jazero, na ktorom sa krížia drobné vlnky. Obraz na hladine sa skladá a rozpadá.",
-        "en": "It is like a lake where small ripples cross. The reflection forms and breaks apart."
+        "sk": "Sledovanie tohto dychu pripomína štúdium oblohy počas nepretržitej elektrickej búrky. Blesky nesúvisle ozarujú tmavý obzor a vytvárajú atmosféru neustáleho napätia. Bleskové zmeny v okolí vás učia reagovať bez zaváhania.",
+        "en": "Watching this breath resembles studying the sky during a continuous electrical storm. Lightning incoherently illuminates the dark horizon, creating an atmosphere of constant tension. Sudden shifts in the surroundings teach you to react without hesitation."
       },
       "pocit": {
-        "sk": "NEISTOTA",
-        "en": "UNCERTAINTY"
+        "sk": "STRACH",
+        "en": "FEAR"
       }
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T14:03:57.509Z",
+  "updatedAt": "2026-12-11T14:15:44.052Z",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
   "fallback": true,
@@ -10,12 +10,12 @@
   "denna": {
     "datum": "2026-12-11",
     "text": {
-      "sk": "Keď divoký víchor ohýba konáre a krajinu zovrie chladný strach, múdry záhradník netlačí na rast a Toto nie je odporúčanie, len metafora na učenie.",
-      "en": "When a wild gale bends the branches and cold fear grips the landscape, the wise gardener does not force growth and This is not a recommendation, just a metaphor for learning."
+      "sk": "izing the Text (Slovak): Keď záhradou bičuje divoký víchor, múdry záhradník nesadí nové semená, Toto nie je odporúčanie, len metafora na učenie.",
+      "en": "When a wild gale whips through the garden, a wise gardener does not plant new seeds, This is not a recommendation, just a metaphor for learning."
     },
     "metafora": {
-      "sk": "Keď divoký víchor ohýba konáre a krajinu zovrie chladný strach, múdry záhradník netlačí na rast a",
-      "en": "When a wild gale bends the branches and cold fear grips the landscape, the wise gardener does not force growth and"
+      "sk": "izing the Text (Slovak): Keď záhradou bičuje divoký víchor, múdry záhradník nesadí nové semená,",
+      "en": "When a wild gale whips through the garden, a wise gardener does not plant new seeds,"
     },
     "pocit": {
       "sk": "STRACH",
@@ -69,21 +69,11 @@
       "symbol": "SPX",
       "nazov": "S&P 500",
       "nazov_en": "S&P 500",
-      "vestba": "hore",
+      "vestba": "dole",
       "nadpis": "7 800 až 9 000 do konca 2027",
       "nadpis_en": "7,800 to 9,000 by end-2027",
       "najnovsiZdrojDni": 4,
       "analytici": [
-        {
-          "meno": "Morgan Stanley",
-          "ciel": "8 700",
-          "koniec": "2027",
-          "datum": "2026-12-07",
-          "zdrojUrl": "https://www.aol.com/articles/wall-street-2027-stock-market-110702000.html",
-          "ciel_en": "8,700",
-          "staryCiel": "8 000",
-          "staryCiel_en": "8,000"
-        },
         {
           "meno": "Barclays",
           "ciel": "8 700",
@@ -125,18 +115,25 @@
           "datum": "2026-12-07",
           "zdrojUrl": "https://www.aol.com/articles/wall-street-2027-stock-market-110702000.html",
           "ciel_en": "7,800"
+        },
+        {
+          "meno": "Goldman Sachs",
+          "ciel": "8 700",
+          "koniec": "2027",
+          "datum": "2026-12-07",
+          "zdrojUrl": "https://www.aol.com/articles/wall-street-2027-stock-market-110702000.html",
+          "ciel_en": "8,700"
         }
       ],
       "dovod": {
-        "sk": "Analytici očakávajú pokračovanie býčieho trhu v roku 2027 vďaka rastu ziskov spoločností a priaznivejším oceneniam indexu S&P 500. Sprísňujúce sa finančné podmienky by navyše mohli znížiť potrebu radikálneho zvyšovania úrokových sadzieb zo strany Fed-u.",
-        "en": "Analysts expect the bull market rally to continue into 2027 driven by earnings growth and cheaper S&P 500 valuations. Additionally, tightening financial conditions could reduce the need for aggressive Fed interest rate hikes."
+        "sk": "Analytici očakávajú pokračujúci rast ziskov firiem, pričom Goldman Sachs predpovedá rast ziskov indexu S&P 500 o 11 % v roku 2027 a Morgan Stanley očakáva rast zisku na akciu o 14 % na 420 USD. Okrem toho sa poukazuje na výhodnejšie valácie a sprísnené finančné podmienky, ktoré by mohli znížiť potrebu Fed-u zvyšovať úrokové sadzby.",
+        "en": "Analysts expect continued corporate earnings growth, with Goldman Sachs forecasting S&P 500 earnings growth of 11% in 2027 and Morgan Stanley seeing earnings per share rise 14% to $420. Additionally, cheaper valuations and tightening financial conditions are highlighted, which could reduce the need for Fed rate hikes."
       },
       "hacik": {
-        "sk": "Hlavným rizikom sú vyššie úrokové sadzby, pričom výnos 10-ročných Treasury dlhopisov už prekročil 5 %. Ročné predpovede z Wall Street navyše historicky často výrazne netrafia cieľ a zaostávajú za výkonom trhu.",
-        "en": "The main risk is higher interest rates, with the 10-year Treasury yield climbing above 5%. Furthermore, annual Wall Street forecasts historically often miss the mark by a wide margin and lag actual market performance."
+        "sk": "Hlavným rizikom sú vyššie úrokové sadzby, najmä keď výnosy 10-ročných dlhopisov vzrástli nad 5 % až k 5,25 %. Problémom môže byť aj prípadný pokles korporátnych ziskov či taktické riziká vedúce k 5 % až 10 % korekcii na trhu. Ročné prognózy Wall Street navyše historicky často výrazne netrafia cieľ.",
+        "en": "The main risk is higher interest rates, especially as 10-year Treasury yields climbed above 5% up to 5.25%. A potential decline in corporate profits or tactical risks leading to a 5% to 10% market pullback could also be an issue. Furthermore, annual Wall Street forecasts historically have a long track record of missing the mark by a wide margin."
       },
-      "overene": "2026-12-11",
-      "fallback": true
+      "overene": "2026-12-11"
     },
     {
       "symbol": "BRENT",

@@ -1,25 +1,25 @@
 {
-  "updatedAt": "2026-12-11T06:00:00.000Z",
+  "updatedAt": "2026-12-11T19:25:37.920Z",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
   "fallback": false,
-  "kartyDatum": "2026-12-11",
   "denna": {
     "datum": "2026-12-11",
-    "marketStateRef": "2026-12-11",
+    "text": {
+      "sk": "V hustom daždi a divokom vetre nezrelé lístie v strachu padá, no hlboké korene stromu ostávajú nepohn Toto nie je odporúčanie, len metafora na učenie.",
+      "en": "In heavy rain and wild wind, immature leaves fall in fear, but the deep roots of the tree remain unmoved. This is not a recommendation, just a metaphor for learning."
+    },
     "metafora": {
-      "en": "Today is like a cloud over a garden. Nothing is in a hurry, everything is just drifting. Just watch and let it breathe.",
-      "sk": "Dnešný deň je ako oblak nad záhradou. Nič sa neponáhľa, všetko sa len prevaľuje. Stačí pozorovať a nechať to dýchať."
+      "sk": "V hustom daždi a divokom vetre nezrelé lístie v strachu padá, no hlboké korene stromu ostávajú nepohn",
+      "en": "In heavy rain and wild wind, immature leaves fall in fear, but the deep roots of the tree remain unmoved."
     },
     "pocit": {
-      "en": "UNCERTAINTY",
-      "sk": "NEISTOTA"
+      "sk": "STRACH",
+      "en": "FEAR"
     },
-    "text": {
-      "en": "Today is like a cloud over a garden. Nothing is in a hurry, everything is just drifting. Just watch and let it breathe. This is not a recommendation, just a metaphor for learning.",
-      "sk": "Dnešný deň je ako oblak nad záhradou. Nič sa neponáhľa, všetko sa len prevaľuje. Stačí pozorovať a nechať to dýchať. Toto nie je odporúčanie, len metafora na učenie."
-    }
+    "marketStateRef": "2026-12-11"
   },
+  "kartyDatum": "2026-12-11",
   "karty": [
     {
       "symbol": "BTC/USD",

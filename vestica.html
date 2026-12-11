@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0A0E1A">
 <style>
 :root{
-  --bg:#0A0E1A;
+  --bg:#070E1A;
   --ink:#EDE9FA;
   --muted:#B3A8D3;
   --gold:#E8B923;
@@ -303,21 +303,10 @@ body{padding-top:62px}
 .varch-in{padding:0 14px 16px}
 .varch-note{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
 .varch .card .tag{background:#8B8FA3}
-/* --- denné karty --- */
-.vkarty{margin:0 0 26px;color:#E8E0C8}
-.vkarty>h2{font-family:var(--serif);font-size:clamp(22px,5vw,28px);color:#E8B923}
-.vk-info{margin:4px 0 0;font-size:13.5px;color:#E8E0C8}
-.dcards{display:grid;gap:18px;margin-top:14px;grid-template-columns:1fr}
-@media(min-width:720px){.dcards{grid-template-columns:1fr 1fr}}
-.dcards .card{background:#070E1A;color:#E8E0C8;border-color:rgba(232,185,35,.55);border-left-color:#E8B923;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:cardIn .7s ease both}
-.dcards .card:hover{border-color:#E8B923;box-shadow:0 14px 32px rgba(0,0,0,.5)}
-.dcards .card h2{color:#E8E0C8}
-.dcards .card .tag{background:#E8B923;color:#070E1A;animation:none}
-.dcards .card p{font-size:15.5px;line-height:1.6}
-.dcards .card .vage{margin:-4px 0 12px;font-size:12.5px;line-height:1.5;color:rgba(232,224,200,.75)}
-@media(min-width:720px){.dcards .feature{grid-column:1/-1}}
-.dcards .card.feature{background:linear-gradient(135deg,rgba(232,185,35,.1),#070E1A 55%);border-color:#E8B923}
-@media(prefers-reduced-motion:reduce){.dcards .card{animation:none}}
+/* --- analytické karty --- */
+.vkarty{margin:0 0 26px}
+.vk-info{margin:0 0 14px;text-align:center;font-size:12.5px;color:var(--muted)}
+.vkarty .card:hover,.vkarty .card.feature:hover{border-color:var(--ac)}
 /* ===== /DENNÁ VEŠTBA ===== */
 </style>
 </head>
@@ -370,7 +359,7 @@ body{padding-top:62px}
 
 <div class="stage">
   <aside class="wall" aria-hidden="true">
-    <div class="poster p1"><b data-sk="Zlato hore? Dole?" data-en="Gold up? Down?">Zlato hore? Dole?</b><span data-sk="Kto veští? Banky. A čo ty?" data-en="Who says so? Banks. And you?">Kto veští? Banky. A čo ty?</span></div>
+    <div class="poster p1"><b data-sk="Zlato na 4 800 $?" data-en="Gold at $4,800?">Zlato na 4 800 $?</b><span data-sk="Kto veští? Goldman Sachs. A čo ty?" data-en="Who says so? Goldman Sachs. And you?">Kto veští? Goldman Sachs. A čo ty?</span></div>
     <div class="poster p2"><b data-sk="Nikomu neverím." data-en="I trust no one.">Nikomu neverím.</b><span data-sk="Ani tejto stránke. Over si to." data-en="Not even this page. Check it yourself.">Ani tejto stránke. Over si to.</span></div>
   </aside>
 
@@ -380,10 +369,9 @@ body{padding-top:62px}
       <div id="vesDennaBody" aria-live="polite"><p class="vd-msg">Načítavam dnešnú veštbu…</p></div>
     </section>
 
-    <section class="vkarty" id="vesKarty" aria-labelledby="vk-h">
-      <h2 id="vk-h">Dnešné karty</h2>
-      <p class="vk-info" id="vesKartyInfo" aria-live="polite">Načítavam dnešné karty…</p>
-      <div class="dcards" id="vesKartyBox"></div>
+    <section class="vkarty" id="vesKarty" aria-label="Karty analytikov">
+      <p class="vk-info" id="vesKartyInfo" aria-live="polite">Načítavam karty…</p>
+      <div class="cards" id="vesKartyBox"></div>
     </section>
 
     <details class="varch" id="vesArch">
@@ -540,7 +528,7 @@ setInterval(()=>{
   render();
 })();
 </script>
-<script type="application/json" id="vesData">{"updated": "2026-12-11", "kartyDatum": "2026-12-11", "karty": [{"symbol": "BTC/USD", "cas": "2026-12-11T05:00:00.000Z", "zdroje": {"sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)", "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"}, "volatilitaStav": {"sk": "OBLAK", "en": "CLOUD"}, "text": {"sk": "Dnes to pripomína loď na nepokojnej hladine. Paluba sa kolíše a pohľad hľadá pevný bod. Toto nie je odporúčanie, len metafora na učenie.", "en": "Today it resembles a boat on restless water. The deck sways and the eye looks for a steady point. This is not a recommendation, just a metaphor for learning."}, "metafora": {"sk": "Dnes to pripomína loď na nepokojnej hladine. Paluba sa kolíše a pohľad hľadá pevný bod.", "en": "Today it resembles a boat on restless water. The deck sways and the eye looks for a steady point."}, "pocit": {"sk": "NEISTOTA", "en": "UNCERTAINTY"}}, {"symbol": "EUR/USD", "cas": "2026-12-11T05:00:00.000Z", "zdroje": {"sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)", "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"}, "volatilitaStav": {"sk": "OBLAK", "en": "CLOUD"}, "text": {"sk": "Je to ako chodník v hmle. Kroky počuť, ale zákruta ešte nie je vidieť. Pomalá chôdza pomáha vnímať. Toto nie je odporúčanie, len metafora na učenie.", "en": "It is like a path in the fog. You can hear footsteps, but the bend is not yet visible. Walking slowly helps you notice. This is not a recommendation, just a metaphor for learning."}, "metafora": {"sk": "Je to ako chodník v hmle. Kroky počuť, ale zákruta ešte nie je vidieť. Pomalá chôdza pomáha vnímať.", "en": "It is like a path in the fog. You can hear footsteps, but the bend is not yet visible. Walking slowly helps you notice."}, "pocit": {"sk": "NEISTOTA", "en": "UNCERTAINTY"}}, {"symbol": "XAU/USD", "cas": "2026-12-11T05:00:00.000Z", "zdroje": {"sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)", "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"}, "volatilitaStav": {"sk": "OBLAK", "en": "CLOUD"}, "text": {"sk": "Pripomína to plamienok v prievane. Mihá sa sem a tam. Chce to trpezlivé oko. Toto nie je odporúčanie, len metafora na učenie.", "en": "It is like a small flame in a draught. It flickers this way and that. It takes a patient eye. This is not a recommendation, just a metaphor for learning."}, "metafora": {"sk": "Pripomína to plamienok v prievane. Mihá sa sem a tam. Chce to trpezlivé oko.", "en": "It is like a small flame in a draught. It flickers this way and that. It takes a patient eye."}, "pocit": {"sk": "NEISTOTA", "en": "UNCERTAINTY"}}, {"symbol": "SPY", "cas": "2026-12-11T05:00:00.000Z", "zdroje": {"sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)", "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"}, "volatilitaStav": {"sk": "OBLAK", "en": "CLOUD"}, "text": {"sk": "Podobá sa to na záhradu s premenlivým vánkom. Listy sa hýbu a vtáky ešte váhajú. Toto nie je odporúčanie, len metafora na učenie.", "en": "It resembles a garden in a shifting breeze. The leaves move and the birds are still hesitating. This is not a recommendation, just a metaphor for learning."}, "metafora": {"sk": "Podobá sa to na záhradu s premenlivým vánkom. Listy sa hýbu a vtáky ešte váhajú.", "en": "It resembles a garden in a shifting breeze. The leaves move and the birds are still hesitating."}, "pocit": {"sk": "NEISTOTA", "en": "UNCERTAINTY"}}, {"symbol": "QQQ", "cas": "2026-12-11T05:00:00.000Z", "zdroje": {"sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)", "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"}, "volatilitaStav": {"sk": "OBLAK", "en": "CLOUD"}, "text": {"sk": "Je to ako jazero, na ktorom sa krížia drobné vlnky. Obraz na hladine sa skladá a rozpadá. Toto nie je odporúčanie, len metafora na učenie.", "en": "It is like a lake where small ripples cross. The reflection forms and breaks apart. This is not a recommendation, just a metaphor for learning."}, "metafora": {"sk": "Je to ako jazero, na ktorom sa krížia drobné vlnky. Obraz na hladine sa skladá a rozpadá.", "en": "It is like a lake where small ripples cross. The reflection forms and breaks apart."}, "pocit": {"sk": "NEISTOTA", "en": "UNCERTAINTY"}}], "cards": [{"datum": "2026-12-10", "metafora": {"en": "Yesterday was like still water. It was enough to wait until it settles.", "sk": "Včerajší deň bol ako tichá voda. Stačilo počkať, kým sa usadí."}, "pocit": {"en": "CALM", "sk": "KĽUD"}, "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.", "text": {"en": "Yesterday was like still water. It was enough to wait until it settles. This is not a recommendation, just a metaphor for learning.", "sk": "Včerajší deň bol ako tichá voda. Stačilo počkať, kým sa usadí. Toto nie je odporúčanie, len metafora na učenie."}}, {"datum": "2026-12-09", "metafora": {"en": "The day was like wind in the treetops. It moved, but broke nothing. It was enough to stay grounded.", "sk": "Deň bol ako vietor v korunách stromov. Hýbal sa, ale nič nezlomil. Stačilo zostať pri zemi."}, "pocit": {"en": "UNCERTAINTY", "sk": "NEISTOTA"}, "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.", "text": {"en": "The day was like wind in the treetops. It moved, but broke nothing. It was enough to stay grounded. This is not a recommendation, just a metaphor for learning.", "sk": "Deň bol ako vietor v korunách stromov. Hýbal sa, ale nič nezlomil. Stačilo zostať pri zemi. Toto nie je odporúčanie, len metafora na učenie."}}, {"datum": "2026-12-08", "metafora": {"en": "The morning was foggy, the afternoon clearer. Not every day has to be clear from the morning. Just wait for a moment of clarity.", "sk": "Ráno bolo hmlisté, popoludnie jasnejšie. Nie každý deň musí byť jasný od rána. Stačí počkať na chvíľu jasu."}, "pocit": {"en": "CALM", "sk": "KĽUD"}, "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.", "text": {"en": "The morning was foggy, the afternoon clearer. Not every day has to be clear from the morning. Just wait for a moment of clarity. This is not a recommendation, just a metaphor for learning.", "sk": "Ráno bolo hmlisté, popoludnie jasnejšie. Nie každý deň musí byť jasný od rána. Stačí počkať na chvíľu jasu. Toto nie je odporúčanie, len metafora na učenie."}}, {"datum": "2026-12-07", "metafora": {"en": "The day was like rain on a roof. It pounded, but the house stayed dry. It was enough not to open the door wide.", "sk": "Deň bol ako dážď na streche. Búchal, ale dom ostal suchý. Stačilo neotvárať dvere dokorán."}, "pocit": {"en": "FEAR", "sk": "STRACH"}, "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.", "text": {"en": "The day was like rain on a roof. It pounded, but the house stayed dry. It was enough not to open the door wide. This is not a recommendation, just a metaphor for learning.", "sk": "Deň bol ako dážď na streche. Búchal, ale dom ostal suchý. Stačilo neotvárať dvere dokorán. Toto nie je odporúčanie, len metafora na učenie."}}, {"datum": "2026-12-06", "metafora": {"en": "The day was like sun after rain. Everything shone, but nothing hurried. It was enough to look outside.", "sk": "Deň bol ako slnko po daždi. Všetko sa lesklo, ale nič sa neponáhľalo. Stačilo sa pozrieť von."}, "pocit": {"en": "CALM", "sk": "KĽUD"}, "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.", "text": {"en": "The day was like sun after rain. Everything shone, but nothing hurried. It was enough to look outside. This is not a recommendation, just a metaphor for learning.", "sk": "Deň bol ako slnko po daždi. Všetko sa lesklo, ale nič sa neponáhľalo. Stačilo sa pozrieť von. Toto nie je odporúčanie, len metafora na učenie."}}]}</script>
+<script type="application/json" id="vesData">{"kartyDatum": "2026-12-11", "karty": [{"symbol": "XAU", "nazov": "Zlato (XAU)", "nazov_en": "Gold (XAU)", "vestba": "dole", "nadpis": "4 150 $ do konca 2026, 4 800 $ do konca 2027", "nadpis_en": "$4,150 by end-2026, $4,800 by end-2027", "najnovsiZdrojDni": 28, "analytici": [{"meno": "Goldman Sachs", "ciel": "4 150 $", "koniec": "2026", "datum": "2026-11-13", "zdrojUrl": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz", "ciel_en": "$4,150", "staryCiel": "4 650 $", "staryCiel_en": "$4,650"}, {"meno": "Goldman Sachs", "ciel": "4 800 $", "koniec": "2027", "datum": "2026-11-13", "zdrojUrl": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz", "ciel_en": "$4,800", "staryCiel": "5 400 $", "staryCiel_en": "$5,400"}], "dovod": {"sk": "Jastrabí Fed (Goldman v základnom scenári čaká ďalšie zvýšenie sadzieb v decembri) tlačí na pozície investorov a dopyt po call opciách klesá. Centrálne banky ale stále nakupujú, okolo 60 ton mesačne.", "en": "A hawkish Fed (Goldman's base case has another hike in December) hurts investor positioning and call-option demand fades. Central banks keep buying, around 60 tonnes a month."}, "hacik": {"sk": "Goldman znížil oba ciele. Podporu čaká až keď Fed začne znižovať sadzby v druhej polovici 2027. Ak banky prestanú nakupovať, veštba padá.", "en": "Goldman cut both targets. It expects support only once the Fed starts cutting in the second half of 2027. If banks stop buying, the prediction falls."}}, {"symbol": "SPX", "nazov": "S&P 500", "nazov_en": "S&P 500", "vestba": "hore", "nadpis": "8 000 až 9 000 do konca 2027", "nadpis_en": "8,000 to 9,000 by end-2027", "najnovsiZdrojDni": 21, "analytici": [{"meno": "Yardeni Research", "ciel": "9 000", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"meno": "Goldman Sachs", "ciel": "8 700", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"meno": "Morgan Stanley", "ciel": "8 700", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026", "staryCiel": "8 000", "staryCiel_en": "8,000"}, {"meno": "Barclays", "ciel": "8 700", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026", "staryCiel": "8 800", "staryCiel_en": "8,800"}, {"meno": "UBS Global Wealth Management", "ciel": "8 200", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"meno": "Ned Davis Research", "ciel": "8 000", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}], "dovod": {"sk": "Stratégovia čakajú rast ziskov: 2027 EPS okolo 408 $ (+13 %), ťahajú ho polovodiče a hardvér okolo AI. Pokles z poslednej doby berú ako korekciu, nie kolaps. Priemerný cieľ podľa článku 8 638, zhruba 20 % nad dnešnou úrovňou.", "en": "Strategists expect earnings growth: 2027 EPS near $408 (+13%), driven by semiconductors and AI hardware. They see the recent drop as a correction, not a collapse. The article's average target is 8,638, roughly 20% above current levels."}, "hacik": {"sk": "Názory sa rozchádzajú: UBS GWM je neutrálny pre riziká okolo financovania AI a Ned Davis je najopatrnejší. Mizuho nevidí pred koncom roka jasný dôvod na obnovu technologických akcií.", "en": "Views diverge: UBS GWM is neutral on AI financing risks and Ned Davis is the most cautious. Mizuho sees no clear catalyst for a tech rebound before year-end."}}, {"symbol": "BRENT", "nazov": "Ropa Brent", "nazov_en": "Brent crude", "vestba": "dole", "nadpis": "78 až 80 $ do konca 2027", "nadpis_en": "$78 to $80 by end-2027", "najnovsiZdrojDni": 23, "analytici": [{"meno": "Goldman Sachs", "ciel": "78 $ (priemer 2027: 88 $)", "koniec": "2027", "datum": "2026-11-15", "zdrojUrl": "https://boereport.com/2026/11/15/goldman-sees-brent-easing-to-78-a-barrel-by-end-2027-as-markets-adapt/amp/", "ciel_en": "$78 (2027 average: $88)"}, {"meno": "UBS", "ciel": "80 $", "koniec": "2027", "datum": "2026-11-18", "zdrojUrl": "https://www.newsquawk.com/headlines/ubs-expects-brent-at-usd-80bbl-by-end-2027-assuming-supply-pressures-ease", "ciel_en": "$80"}, {"meno": "UBS", "ciel": "110 $", "koniec": "2026", "datum": "2026-10-28", "zdrojUrl": "https://boereport.com/2026/10/28/ubs-raises-brent-outlook-sees-oil-at-110-bbl-by-end-2026/amp/", "ciel_en": "$110", "poznamka": {"sk": "overené len podľa titulku článku", "en": "verified from the article headline only"}}], "dovod": {"sk": "Goldman čaká návrat k prebytku ponuky (v 2027 okolo 2 mil. barelov denne). UBS predpokladá, že tlak na ponuku povolí a dnešná tesnosť trhu je skôr cyklická.", "en": "Goldman expects a return to surplus (about 2 million barrels a day in 2027). UBS assumes supply pressure eases and today's tightness is cyclical."}, "hacik": {"sk": "Krátkodobo Goldman vidí riziko skoku nahor (útoky na lodnú dopravu, poškodená infraštruktúra). UBS ešte koncom októbra čakal Brent okolo 110 $ do konca 2026.", "en": "In the short run Goldman sees upside risk (shipping attacks, damaged infrastructure). UBS still expected Brent near $110 by end-2026 in late October."}}, {"symbol": "BTC/USD", "nazov": "Bitcoin", "nazov_en": "Bitcoin", "vestba": "bokom", "nadpis": "65 000 až 170 000 $ (predikcie na rok 2026)", "nadpis_en": "$65,000 to $170,000 (2026 predictions)", "najnovsiZdrojDni": 367, "analytici": [{"meno": "JPMorgan", "ciel": "150 000 – 170 000 $", "koniec": "2026", "datum": "2025-12-09", "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts", "ciel_en": "$150,000 – $170,000"}, {"meno": "Standard Chartered", "ciel": "150 000 $", "koniec": "2026", "datum": "2025-12-09", "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts", "ciel_en": "$150,000"}, {"meno": "Citigroup", "ciel": "143 000 $", "koniec": "2026", "datum": "2025-12-09", "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts", "ciel_en": "$143,000"}, {"meno": "Fidelity (J. Timmer)", "ciel": "65 000 – 75 000 $", "koniec": "2026", "datum": "2025-12-09", "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts", "ciel_en": "$65,000 – $75,000"}], "dovod": {"sk": "JPMorgan a Standard Chartered čakali rast cez prítok peňazí do ETF, Fidelity naopak 2026 ako rok konsolidácie. Všetko sú predikcie z decembra 2025.", "en": "JPMorgan and Standard Chartered expected gains via ETF inflows, while Fidelity called 2026 a consolidation year. All of these are December 2025 predictions."}, "hacik": {"sk": "Zastarané. Nenašiel som čerstvé predikcie od týchto bánk, tak ich nevydávam za aktuálne.", "en": "Out of date. I found no fresh predictions from these banks, so I do not pass them off as current."}}, {"symbol": "EUR/USD", "nazov": "EUR/USD", "nazov_en": "EUR/USD", "vestba": "bokom", "nadpis": "1,20 až 1,25", "nadpis_en": "1.20 to 1.25", "najnovsiZdrojDni": 163, "analytici": [{"meno": "MUFG", "ciel": "1,20", "koniec": "2027", "datum": "2026-07-01", "zdrojUrl": "https://investinglive.com/centralbank/mufg-sees-euro-rallying-to-120-against-dollar-by-2027-as-ecb-nears-rate-peak-20260701/", "ciel_en": "1.20", "poznamka": {"sk": "overené len podľa titulku článku", "en": "verified from the article headline only"}}, {"meno": "ING", "ciel": "1,22 – 1,25", "koniec": "2026", "datum": "2025-08-20", "zdrojUrl": "https://think.ing.com/articles/eur-usd-our-latest-views", "ciel_en": "1.22 – 1.25"}], "dovod": {"sk": "MUFG čaká euro k 1,20 do 2027, keď ECB dosiahne vrchol sadzieb. ING čakalo 1,22 až 1,25 do konca 2026 pre znižovanie sadzieb Fedom a nemecké výdavky.", "en": "MUFG sees the euro at 1.20 by 2027 as the ECB nears its rate peak. ING expected 1.22 to 1.25 by end-2026 on Fed cuts and German spending."}, "hacik": {"sk": "Zastarané. MUFG je z júla 2026 a ING z augusta 2025.", "en": "Out of date. MUFG is from July 2026 and ING from August 2025."}}], "cards": [{"datum": "2026-12-10", "metafora": {"en": "Yesterday was like still water. It was enough to wait until it settles.", "sk": "Včerajší deň bol ako tichá voda. Stačilo počkať, kým sa usadí."}, "pocit": {"en": "CALM", "sk": "KĽUD"}, "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.", "text": {"en": "Yesterday was like still water. It was enough to wait until it settles. This is not a recommendation, just a metaphor for learning.", "sk": "Včerajší deň bol ako tichá voda. Stačilo počkať, kým sa usadí. Toto nie je odporúčanie, len metafora na učenie."}}, {"datum": "2026-12-09", "metafora": {"en": "The day was like wind in the treetops. It moved, but broke nothing. It was enough to stay grounded.", "sk": "Deň bol ako vietor v korunách stromov. Hýbal sa, ale nič nezlomil. Stačilo zostať pri zemi."}, "pocit": {"en": "UNCERTAINTY", "sk": "NEISTOTA"}, "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.", "text": {"en": "The day was like wind in the treetops. It moved, but broke nothing. It was enough to stay grounded. This is not a recommendation, just a metaphor for learning.", "sk": "Deň bol ako vietor v korunách stromov. Hýbal sa, ale nič nezlomil. Stačilo zostať pri zemi. Toto nie je odporúčanie, len metafora na učenie."}}, {"datum": "2026-12-08", "metafora": {"en": "The morning was foggy, the afternoon clearer. Not every day has to be clear from the morning. Just wait for a moment of clarity.", "sk": "Ráno bolo hmlisté, popoludnie jasnejšie. Nie každý deň musí byť jasný od rána. Stačí počkať na chvíľu jasu."}, "pocit": {"en": "CALM", "sk": "KĽUD"}, "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.", "text": {"en": "The morning was foggy, the afternoon clearer. Not every day has to be clear from the morning. Just wait for a moment of clarity. This is not a recommendation, just a metaphor for learning.", "sk": "Ráno bolo hmlisté, popoludnie jasnejšie. Nie každý deň musí byť jasný od rána. Stačí počkať na chvíľu jasu. Toto nie je odporúčanie, len metafora na učenie."}}, {"datum": "2026-12-07", "metafora": {"en": "The day was like rain on a roof. It pounded, but the house stayed dry. It was enough not to open the door wide.", "sk": "Deň bol ako dážď na streche. Búchal, ale dom ostal suchý. Stačilo neotvárať dvere dokorán."}, "pocit": {"en": "FEAR", "sk": "STRACH"}, "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.", "text": {"en": "The day was like rain on a roof. It pounded, but the house stayed dry. It was enough not to open the door wide. This is not a recommendation, just a metaphor for learning.", "sk": "Deň bol ako dážď na streche. Búchal, ale dom ostal suchý. Stačilo neotvárať dvere dokorán. Toto nie je odporúčanie, len metafora na učenie."}}, {"datum": "2026-12-06", "metafora": {"en": "The day was like sun after rain. Everything shone, but nothing hurried. It was enough to look outside.", "sk": "Deň bol ako slnko po daždi. Všetko sa lesklo, ale nič sa neponáhľalo. Stačilo sa pozrieť von."}, "pocit": {"en": "CALM", "sk": "KĽUD"}, "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.", "text": {"en": "The day was like sun after rain. Everything shone, but nothing hurried. It was enough to look outside. This is not a recommendation, just a metaphor for learning.", "sk": "Deň bol ako slnko po daždi. Všetko sa lesklo, ale nič sa neponáhľalo. Stačilo sa pozrieť von. Toto nie je odporúčanie, len metafora na učenie."}}]}</script>
 <script id="ves-denna-js">
 /* ============================================================
    VEŠTICA (Fáza 2). Číta vestica-data.json v roote.
@@ -561,17 +549,13 @@ setInterval(()=>{
     bad:"Today's prophecy cannot be shown.",
     dateL:'Prophecy for: ', fb:"Showing yesterday's prophecy.", fbFrom:'Last successful update: ',
     pocit:'MARKET FEELING', src:'Source: ', ref:'market state from ',
-    why:'Reason', ctch:'Catch', link:'source', from:'from', arch:'ARCHIVE · not current', archFrom:'Archive from ',
-    kPrep:"Today's cards are being prepared.", kOld:"Yesterday's cards, today's could not be generated.",
-    kDate:'Cards for: ', kVol:'Volatility: ', kBackH:'Backup cards', kBack:"Backup copy, these are not today's cards"
+    why:'Reason', ctch:'Catch', link:'source', from:'from', arch:'ARCHIVE · not current', archFrom:'Archive from '
   } : {
     prep:'Dnešná veštba sa pripravuje.', err:'Dnešná veštba sa práve nedá načítať.',
     bad:'Dnešnú veštbu nie je možné zobraziť.',
     dateL:'Veštba na: ', fb:'Zobrazená je včerajšia veštba.', fbFrom:'Posledná úspešná aktualizácia: ',
     pocit:'POCIT TRHU', src:'Zdroj: ', ref:'stav trhu z ',
-    why:'Dôvod', ctch:'Háčik', link:'zdroj', from:'z', arch:'ARCHÍV · nie je aktuálne', archFrom:'Archív z ',
-    kPrep:'Dnešné karty sa pripravujú.', kOld:'Včerajšie karty, dnešné sa nepodarilo vygenerovať.',
-    kDate:'Karty na: ', kVol:'Volatilita: ', kBackH:'Záložné karty', kBack:'Záložná kópia, nie sú to dnešné karty'
+    why:'Dôvod', ctch:'Háčik', link:'zdroj', from:'z', arch:'ARCHÍV · nie je aktuálne', archFrom:'Archív z '
   };
 
   function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
@@ -623,40 +607,54 @@ setInterval(()=>{
     console.info('[TM veštica] zobrazená denna: datum='+d.datum+' marketStateRef='+d.marketStateRef+' fallback='+fb+(fb?' fallbackDatum='+fbDay:''));
   }
 
-  // "11.12.2026, 06:00" v bratislavskom čase
-  function stamp(v){
-    var d=new Date(v||''); if(isNaN(d)) return '';
-    var p={};
-    new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bratislava',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
-      .formatToParts(d).forEach(function(x){p[x.type]=x.value;});
-    return p.day+'.'+p.month+'.'+p.year+', '+p.hour+':'+p.minute;
+  /* ---------- KARTY ANALYTIKOV (pole karty) ---------- */
+  var K=EN?{hore:'Prediction: up',dole:'Prediction: down',bokom:'Prediction: sideways',stale:'Out of date, awaiting verification',
+      today:'newest source is from today',ago:function(n){return 'newest source '+n+(n===1?' day':' days')+' old';},
+      from:'from',link:'source',end:'end-',upd:'Data checked ',kept:'Older card kept, no newer source could be verified.',
+      back:'Backup copy of the cards',none:'Cards are being prepared.'}
+    :{hore:'Veštba: hore',dole:'Veštba: dole',bokom:'Veštba: bokom',stale:'Zastarané, čaká na overenie',
+      today:'najnovší zdroj z dneška',ago:function(n){return 'najnovší zdroj spred '+n+(n===1?' dňa':' dní');},
+      from:'z',link:'zdroj',end:'koniec ',upd:'Údaje overené ',kept:'Ponechaná staršia karta, novší zdroj sa nepodarilo overiť.',
+      back:'Záložná kópia kariet',none:'Karty sa pripravujú.'};
+  function shortDay(v){
+    var d=new Date(v+'T12:00:00'); return isNaN(d)?v:d.toLocaleDateString(LOC,{day:'numeric',month:'numeric',year:'numeric'});
   }
-
-  /* ---------- DENNÉ KARTY (len pole karty, nikdy cards[]) ---------- */
+  function loc(o,key){ return (EN&&o[key+'_en'])||o[key]||''; }
+  function analystCard(c,i,backup){
+    var days=c.najnovsiZdrojDni;
+    var mood=days>120?'stale':c.vestba==='hore'?'up':c.vestba==='dole'?'down':'flat';
+    var a=el('article','card'+(i===0?' feature':'')); a.setAttribute('data-mood',mood);
+    a.appendChild(el('span','tag',mood==='stale'?K.stale:K[c.vestba]||K.bokom));
+    var h=el('h2'); h.appendChild(el('span','ar',mood==='up'?'▲':mood==='down'?'▼':mood==='stale'?'◌':'▬'));
+    h.appendChild(document.createTextNode(loc(c,'nazov')+': '+loc(c,'nadpis'))); a.appendChild(h);
+    if(typeof days==='number') a.appendChild(el('p','vage',days===0?K.today:K.ago(days)));
+    var ul=el('ul','vfc');
+    c.analytici.forEach(function(f){
+      if(!f||!okUrl(f.zdrojUrl)||!isoDay(f.datum)) return;
+      var li=el('li'); li.appendChild(el('b','',f.meno));
+      li.appendChild(document.createTextNode(' '+loc(f,'ciel')+' '));
+      li.appendChild(el('span','',K.end+f.koniec+' · '+shortDay(f.datum)+' '));
+      if(f.staryCiel) li.appendChild(el('em','',K.from+' '+loc(f,'staryCiel')+' '));
+      var an=el('a','',K.link); an.href=f.zdrojUrl; an.target='_blank'; an.rel='noopener noreferrer'; li.appendChild(an);
+      if(f.poznamka) li.appendChild(el('span','',' · '+pick(f.poznamka)));
+      ul.appendChild(li);
+    });
+    a.appendChild(ul);
+    var dl=el('dl');
+    dl.appendChild(el('dt','',T.why)); dl.appendChild(el('dd','',pick(c.dovod)));
+    dl.appendChild(el('dt','',T.ctch)); dl.appendChild(el('dd','',pick(c.hacik)));
+    a.appendChild(dl);
+    if(c.fallback&&!backup) a.appendChild(el('p','vmeta',K.kept));
+    return a;
+  }
   function renderKarty(j,backup){
-    var box=document.getElementById('vesKartyBox'), info=document.getElementById('vesKartyInfo');
-    box.innerHTML=''; info.textContent='';
-    var list=(j&&Array.isArray(j.karty)?j.karty:[]).filter(function(c){
-      var t=c&&pick(c.text);
-      return t&&str(c.symbol)&&!/[0-9%$€]/.test(t)&&!/\b(buy|sell)\b/i.test(t);
-    });
-    if(!list.length){ info.textContent=T.kPrep; return; }
-    var date=day(j.kartyDatum);
-    if(backup){ document.getElementById('vk-h').textContent=T.kBackH; info.textContent=T.kBack+(date?' ('+date+')':''); }
-    else if(j.kartyFallback===true){ info.textContent=T.kOld+(date?' ('+date+')':''); }
-    else if(date){ info.textContent=T.kDate+date; }
-    list.forEach(function(c,i){
-      var a=el('article','card'+(i===0?' feature':''));
-      a.appendChild(el('h2','',c.symbol));
-      var meta=[], t=stamp(c.cas), v=pick(c.volatilitaStav);
-      if(t) meta.push(t);
-      if(v) meta.push(T.kVol+v);
-      if(pick(c.zdroje)) meta.push(pick(c.zdroje));
-      if(meta.length) a.appendChild(el('p','vage',meta.join(' · ')));
-      var p=pick(c.pocit); if(p) a.appendChild(el('span','tag',p));
-      a.appendChild(el('p','',pick(c.text)));
-      box.appendChild(a);
-    });
+    var kbox=document.getElementById('vesKartyBox'), info=document.getElementById('vesKartyInfo');
+    kbox.innerHTML='';
+    var list=(j&&Array.isArray(j.karty)?j.karty:[]).filter(function(c){return c&&Array.isArray(c.analytici)&&c.analytici.length;});
+    if(!list.length){ info.textContent=K.none; return; }
+    var date=isoDay(j.kartyDatum)?shortDay(j.kartyDatum):'';
+    info.textContent=backup?K.back+(date?' ('+date+')':''):(date?K.upd+date:'');
+    list.forEach(function(c,i){ kbox.appendChild(analystCard(c,i,backup)); });
   }
 
   /* ---------- ARCHÍV (cards[]) - nikdy ako aktuálna veštba ---------- */

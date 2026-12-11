@@ -18,9 +18,8 @@
  *   súbor ani nespadne. Fallback sa rieši po súboroch: ak Twelve Data prešlo a zlyhal len Gemini,
  *   market-state.json ostáva čerstvý a fallback dostane len vestica-data.json.
  *   Pri ďalšom úspešnom behu sa príznaky fallbacku samy zmažú.
- * - KROK 3b: denné karty (pole "karty") pre každý použitý symbol. Všetky karty SK + EN 1 volaním
- *   (najviac 2). Pocit karty je len z volatility symbolu, nikdy z tlaku, RSI ani SMA.
- *   Pri zlyhaní ostanú včerajšie karty (fallback:true, kartyFallback:true).
+ * - KROK 3b: analytické karty (pole "karty"): Gemini + Google Search nájde prognózy, kód ich overí
+ *   na stránke zdroja. Neoverená karta ostáva stará (fallback:true).
  *
  * ZDROJ DÁT
  *   Symboly: BTC/USD, EUR/USD, XAU/USD, SPY, QQQ
@@ -352,9 +351,9 @@ async function callGemini(prompt, key, model, opts) {
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(name) + ':generateContent';
   const body = {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.8, maxOutputTokens: o.maxOutputTokens || 1024 },
+    generationConfig: { temperature: o.temperature === undefined ? 0.8 : o.temperature, maxOutputTokens: o.maxOutputTokens || 1024 },
   };
-  if (o.json) body.generationConfig.responseMimeType = 'application/json';
+  if (o.search) body.tools = [{ google_search: {} }];
   for (let attempt = 0; attempt < 2; attempt++) {
     let res, data;
     try {
@@ -362,7 +361,7 @@ async function callGemini(prompt, key, model, opts) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(30000),
+        signal: AbortSignal.timeout(o.timeoutMs || 30000),
       });
       data = await res.json().catch(() => null);
     } catch (e) {
@@ -380,7 +379,9 @@ async function callGemini(prompt, key, model, opts) {
     const parts = (cand && cand.content && cand.content.parts) || [];
     const text = parts.filter((p) => p && !p.thought && typeof p.text === 'string').map((p) => p.text).join('').trim();
     if (!text) throw new GeminiError('Gemini: prázdna odpoveď (finishReason ' + (cand && cand.finishReason) + ')', 0);
-    return text;
+    if (!o.full) return text;
+    const chunks = (cand.groundingMetadata && cand.groundingMetadata.groundingChunks) || [];
+    return { text, urls: chunks.map((c) => c && c.web && c.web.uri).filter(Boolean) };
   }
   throw new GeminiError('Gemini: limit požiadaviek, ani po opakovaní', 429);
 }
@@ -458,99 +459,248 @@ async function generateVestica(state, key, model, opts) {
   };
 }
 
-// ---- KROK 3b: denné karty ---------------------------------------------------
-// Gemini dostáva LEN symbol, pásmo volatility a pocit. Nikdy tlak, RSI ani SMA (skrytý signál smeru).
-const KARTY_PROMPT =
-  'Pre každý trh zo zoznamu napíš krátku metaforu na učenie: po slovensky presne dve alebo tri vety (pole sk) ' +
-  'a verný anglický preklad toho istého textu s rovnakým počtom viet (pole en). ' +
-  'Metafora vyjadruje len to, aký nepokojný je pohyb, nikdy nie jeho smer: žiadne stúpanie, klesanie, svitanie, ' +
-  'stmievanie ani zlepšovanie či zhoršovanie. Každý trh má iný obraz. ' +
-  'Žiadne číslice, ceny, percentá, predpovede ani rady. Nepoužívaj slová nákup, predaj, kúpiť, vstup, výstup, cieľ, cena, ' +
-  'signál, odporúčanie; in English never use buy, sell, long, short, signal, advice, recommend, entry, exit, price, target, forecast. ' +
-  'Nepíš záverečné upozornenie. Vráť len JSON pole v rovnakom poradí: [{"symbol":"...","sk":"...","en":"..."}].\n\n{trhy}';
+// ---- KROK 3b: analytické karty ----------------------------------------------
+// Gemini s Google Search nájde prognózy. KÓD potom každý riadok overí na samotnej stránke zdroja:
+// meno analytika, cieľ pri mene, dátum vydania a rok. Čo sa nedá overiť, to sa nezapíše.
+// Nadpis, smer (hore/dole/bokom) a počet dní počíta kód, nie AI.
+const KARTY_SYMBOLY = [
+  { symbol: 'XAU', popis: 'zlato (XAU/USD)', usd: true },
+  { symbol: 'SPX', popis: 'index S&P 500' },
+  { symbol: 'BRENT', popis: 'ropa Brent', usd: true },
+  { symbol: 'BTC/USD', popis: 'bitcoin (BTC/USD)', usd: true },
+  { symbol: 'EUR/USD', popis: 'menový pár EUR/USD', des: 2 },
+];
+const KARTY_MAX_CALLS = 2;      // 2. volanie len pre symboly bez overeného zdroja
+const MAX_ANALYTICI = 6;
+const MAX_ZDROJ_DNI = 120;      // staršie sa neberie ako čerstvý zdroj
 
 const KARTY_NOTE_SK = 'Včerajšie karty, dnešné sa nepodarilo vygenerovať.';
 const KARTY_NOTE_EN = 'Yesterday\'s cards, today\'s could not be generated.';
 
-const KARTA_POCIT = { 'KĽUD': 'CALM', 'NEISTOTA': 'UNCERTAINTY', 'STRACH': 'FEAR' };
-// Statický text, negeneruje ho AI. Uvádza len to, z čoho karta naozaj vzniká.
-const KARTY_ZDROJE = {
-  sk: 'Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)',
-  en: 'Sources: Twelve Data (volatility) + text created by AI (Gemini)',
-};
-const KARTY_MAX_CALLS = 2;   // 1 volanie, druhé len ak prvé zlyhá
+const SEED_KARTY = [{"symbol": "XAU", "nazov": "Zlato (XAU)", "nazov_en": "Gold (XAU)", "vestba": "dole", "nadpis": "4 150 $ do konca 2026, 4 800 $ do konca 2027", "nadpis_en": "$4,150 by end-2026, $4,800 by end-2027", "najnovsiZdrojDni": 28, "analytici": [{"meno": "Goldman Sachs", "ciel": "4 150 $", "koniec": "2026", "datum": "2026-11-13", "zdrojUrl": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz", "ciel_en": "$4,150", "staryCiel": "4 650 $", "staryCiel_en": "$4,650"}, {"meno": "Goldman Sachs", "ciel": "4 800 $", "koniec": "2027", "datum": "2026-11-13", "zdrojUrl": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz", "ciel_en": "$4,800", "staryCiel": "5 400 $", "staryCiel_en": "$5,400"}], "dovod": {"sk": "Jastrabí Fed (Goldman v základnom scenári čaká ďalšie zvýšenie sadzieb v decembri) tlačí na pozície investorov a dopyt po call opciách klesá. Centrálne banky ale stále nakupujú, okolo 60 ton mesačne.", "en": "A hawkish Fed (Goldman's base case has another hike in December) hurts investor positioning and call-option demand fades. Central banks keep buying, around 60 tonnes a month."}, "hacik": {"sk": "Goldman znížil oba ciele. Podporu čaká až keď Fed začne znižovať sadzby v druhej polovici 2027. Ak banky prestanú nakupovať, veštba padá.", "en": "Goldman cut both targets. It expects support only once the Fed starts cutting in the second half of 2027. If banks stop buying, the prediction falls."}}, {"symbol": "SPX", "nazov": "S&P 500", "nazov_en": "S&P 500", "vestba": "hore", "nadpis": "8 000 až 9 000 do konca 2027", "nadpis_en": "8,000 to 9,000 by end-2027", "najnovsiZdrojDni": 21, "analytici": [{"meno": "Yardeni Research", "ciel": "9 000", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"meno": "Goldman Sachs", "ciel": "8 700", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"meno": "Morgan Stanley", "ciel": "8 700", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026", "staryCiel": "8 000", "staryCiel_en": "8,000"}, {"meno": "Barclays", "ciel": "8 700", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026", "staryCiel": "8 800", "staryCiel_en": "8,800"}, {"meno": "UBS Global Wealth Management", "ciel": "8 200", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}, {"meno": "Ned Davis Research", "ciel": "8 000", "koniec": "2027", "datum": "2026-11-20", "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"}], "dovod": {"sk": "Stratégovia čakajú rast ziskov: 2027 EPS okolo 408 $ (+13 %), ťahajú ho polovodiče a hardvér okolo AI. Pokles z poslednej doby berú ako korekciu, nie kolaps. Priemerný cieľ podľa článku 8 638, zhruba 20 % nad dnešnou úrovňou.", "en": "Strategists expect earnings growth: 2027 EPS near $408 (+13%), driven by semiconductors and AI hardware. They see the recent drop as a correction, not a collapse. The article's average target is 8,638, roughly 20% above current levels."}, "hacik": {"sk": "Názory sa rozchádzajú: UBS GWM je neutrálny pre riziká okolo financovania AI a Ned Davis je najopatrnejší. Mizuho nevidí pred koncom roka jasný dôvod na obnovu technologických akcií.", "en": "Views diverge: UBS GWM is neutral on AI financing risks and Ned Davis is the most cautious. Mizuho sees no clear catalyst for a tech rebound before year-end."}}, {"symbol": "BRENT", "nazov": "Ropa Brent", "nazov_en": "Brent crude", "vestba": "dole", "nadpis": "78 až 80 $ do konca 2027", "nadpis_en": "$78 to $80 by end-2027", "najnovsiZdrojDni": 23, "analytici": [{"meno": "Goldman Sachs", "ciel": "78 $ (priemer 2027: 88 $)", "koniec": "2027", "datum": "2026-11-15", "zdrojUrl": "https://boereport.com/2026/11/15/goldman-sees-brent-easing-to-78-a-barrel-by-end-2027-as-markets-adapt/amp/", "ciel_en": "$78 (2027 average: $88)"}, {"meno": "UBS", "ciel": "80 $", "koniec": "2027", "datum": "2026-11-18", "zdrojUrl": "https://www.newsquawk.com/headlines/ubs-expects-brent-at-usd-80bbl-by-end-2027-assuming-supply-pressures-ease", "ciel_en": "$80"}, {"meno": "UBS", "ciel": "110 $", "koniec": "2026", "datum": "2026-10-28", "zdrojUrl": "https://boereport.com/2026/10/28/ubs-raises-brent-outlook-sees-oil-at-110-bbl-by-end-2026/amp/", "ciel_en": "$110", "poznamka": {"sk": "overené len podľa titulku článku", "en": "verified from the article headline only"}}], "dovod": {"sk": "Goldman čaká návrat k prebytku ponuky (v 2027 okolo 2 mil. barelov denne). UBS predpokladá, že tlak na ponuku povolí a dnešná tesnosť trhu je skôr cyklická.", "en": "Goldman expects a return to surplus (about 2 million barrels a day in 2027). UBS assumes supply pressure eases and today's tightness is cyclical."}, "hacik": {"sk": "Krátkodobo Goldman vidí riziko skoku nahor (útoky na lodnú dopravu, poškodená infraštruktúra). UBS ešte koncom októbra čakal Brent okolo 110 $ do konca 2026.", "en": "In the short run Goldman sees upside risk (shipping attacks, damaged infrastructure). UBS still expected Brent near $110 by end-2026 in late October."}}, {"symbol": "BTC/USD", "nazov": "Bitcoin", "nazov_en": "Bitcoin", "vestba": "bokom", "nadpis": "65 000 až 170 000 $ (predikcie na rok 2026)", "nadpis_en": "$65,000 to $170,000 (2026 predictions)", "najnovsiZdrojDni": 367, "analytici": [{"meno": "JPMorgan", "ciel": "150 000 – 170 000 $", "koniec": "2026", "datum": "2025-12-09", "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts", "ciel_en": "$150,000 – $170,000"}, {"meno": "Standard Chartered", "ciel": "150 000 $", "koniec": "2026", "datum": "2025-12-09", "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts", "ciel_en": "$150,000"}, {"meno": "Citigroup", "ciel": "143 000 $", "koniec": "2026", "datum": "2025-12-09", "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts", "ciel_en": "$143,000"}, {"meno": "Fidelity (J. Timmer)", "ciel": "65 000 – 75 000 $", "koniec": "2026", "datum": "2025-12-09", "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts", "ciel_en": "$65,000 – $75,000"}], "dovod": {"sk": "JPMorgan a Standard Chartered čakali rast cez prítok peňazí do ETF, Fidelity naopak 2026 ako rok konsolidácie. Všetko sú predikcie z decembra 2025.", "en": "JPMorgan and Standard Chartered expected gains via ETF inflows, while Fidelity called 2026 a consolidation year. All of these are December 2025 predictions."}, "hacik": {"sk": "Zastarané. Nenašiel som čerstvé predikcie od týchto bánk, tak ich nevydávam za aktuálne.", "en": "Out of date. I found no fresh predictions from these banks, so I do not pass them off as current."}}, {"symbol": "EUR/USD", "nazov": "EUR/USD", "nazov_en": "EUR/USD", "vestba": "bokom", "nadpis": "1,20 až 1,25", "nadpis_en": "1.20 to 1.25", "najnovsiZdrojDni": 163, "analytici": [{"meno": "MUFG", "ciel": "1,20", "koniec": "2027", "datum": "2026-07-01", "zdrojUrl": "https://investinglive.com/centralbank/mufg-sees-euro-rallying-to-120-against-dollar-by-2027-as-ecb-nears-rate-peak-20260701/", "ciel_en": "1.20", "poznamka": {"sk": "overené len podľa titulku článku", "en": "verified from the article headline only"}}, {"meno": "ING", "ciel": "1,22 – 1,25", "koniec": "2026", "datum": "2025-08-20", "zdrojUrl": "https://think.ing.com/articles/eur-usd-our-latest-views", "ciel_en": "1.22 – 1.25"}], "dovod": {"sk": "MUFG čaká euro k 1,20 do 2027, keď ECB dosiahne vrchol sadzieb. ING čakalo 1,22 až 1,25 do konca 2026 pre znižovanie sadzieb Fedom a nemecké výdavky.", "en": "MUFG sees the euro at 1.20 by 2027 as the ECB nears its rate peak. ING expected 1.22 to 1.25 by end-2026 on Fed cuts and German spending."}, "hacik": {"sk": "Zastarané. MUFG je z júla 2026 a ING z augusta 2025.", "en": "Out of date. MUFG is from July 2026 and ING from August 2025."}}];
 
-// Pocit karty určuje kód a LEN z volatility symbolu. Nikdy z tlak / tlak_en / nadSMA20 / RSI.
-function cardFeeling(r) {
-  if (r.volatilita <= 25) return 'KĽUD';
-  if (r.volatilita <= 50) return 'NEISTOTA';
-  return 'STRACH';
+const KARTY_PROMPT =
+  'Dnes je {dnes}. Pomocou vyhľadávania nájdi pre každý z týchto trhov najnovšie zverejnené prognózy analytikov alebo bánk ' +
+  '(nie staršie ako štyri mesiace): {trhy}.\n' +
+  'Uveď len to, čo je výslovne napísané vo verejnom článku, ktorý si našiel. Nič neodhaduj a nevymýšľaj. Ak nič nenájdeš, daj prázdne pole.\n' +
+  'Polia: meno (firma), ciel (číslo), cielDo (číslo, len ak je to rozpätie, inak null), koniec (rok, do ktorého cieľ platí), ' +
+  'datum (YYYY-MM-DD vydania článku), staryCiel (predchádzajúci cieľ, ak ho článok uvádza, inak null), zdrojUrl (priama adresa článku).\n' +
+  'dovod: dve až tri vety po slovensky, prečo to analytici hovoria. hacik: dve až tri vety, čo môže prognózu pokaziť. ' +
+  'Čísla v nich len také, aké sú v článkoch. en je verný preklad sk. Žiadne rady kupovať alebo predávať.\n' +
+  'Vráť len JSON: [{"symbol":"XAU","analytici":[{"meno":"","ciel":0,"cielDo":null,"koniec":"2027","datum":"","staryCiel":null,"zdrojUrl":""}],' +
+  '"dovod":{"sk":"","en":""},"hacik":{"sk":"","en":""}}]';
+
+const dayDiff = (a, b) => Math.round((Date.parse(b.slice(0, 10)) - Date.parse(a.slice(0, 10))) / 864e5);
+
+function fmtNum(v, def, lang) {
+  const [i, d] = (def.des ? v.toFixed(def.des) : String(Math.round(v))).split('.');
+  const n = i.replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : ' ') + (d ? (lang === 'en' ? '.' : ',') + d : '');
+  return !def.usd ? n : lang === 'en' ? '$' + n : n + ' $';
 }
 
-function validateCard(body, lang) {
-  const why = validateBody(body, lang);
-  if (why) return why;
-  if (splitSentences(body).length < 2) return 'menej ako dve vety';
-  const re = lang === 'sk'
-    ? /vstup|výstup|vstúp|cenov(ý|ého) cieľ|predpove[ďd]\S* cen|percent|\bRSI\b|\bSMA|(^|[^\p{L}])cen(a|y|u|e|ou)(?!\p{L})/iu
-    : /\b(entry|exit|price|prices|price target|forecast|percent|RSI|SMA)\b/i;
-  return re.test(body) ? 'zakázané slovo' : null;
+// Čísla zo slovenského zápisu cieľa ("150 000 – 170 000 $", "1,20"); zátvorky sa ignorujú.
+function numsOf(s) {
+  const m = String(s || '').replace(/\([^)]*\)/g, '').match(/\d{1,3}(?:[ \u00a0]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g) || [];
+  return m.map((x) => Number(x.replace(/[ \u00a0]/g, '').replace(',', '.')));
 }
 
-// Skontroluje odpoveď modelu a zloží karty. Pri akejkoľvek chybe vyhodí výnimku.
-function parseKarty(raw, rows, cas) {
-  const list = JSON.parse(String(raw).replace(/^\s*```(?:json)?|```\s*$/g, ''));
-  if (!Array.isArray(list) || list.length !== rows.length) throw new Error('iný počet kariet');
-  return rows.map((r, i) => {
-    const x = list[i] || {};
-    if (x.symbol !== r.symbol) throw new Error('nesedí symbol ' + r.symbol);
-    const sk = cleanModelText(stripClosingSk(cleanModelText(x.sk || '')));
-    const en = cleanModelText(x.en || '').replace(/This is not a recommendation[^.!?]*[.!?]?/gi, '').trim();
-    const why = validateCard(sk, 'sk') || validateCard(en, 'en') ||
-      (splitSentences(sk).length !== splitSentences(en).length ? 'iný počet viet v SK a EN' : null);
-    if (why) throw new Error(r.symbol + ': ' + why);
-    const pocit = cardFeeling(r);
-    const vs = volatilityState(r.volatilita);
-    return {
-      symbol: r.symbol,
-      cas,                                            // čas generovania (ISO)
-      zdroje: { sk: KARTY_ZDROJE.sk, en: KARTY_ZDROJE.en },
-      volatilitaStav: { sk: vs.stav, en: vs.stav_en },   // bez čísla
-      text: { sk: sk + ' ' + CLOSING_SK, en: en + ' ' + CLOSING_EN },
-      metafora: { sk, en },
-      pocit: { sk: pocit, en: KARTA_POCIT[pocit] },
-    };
+// ---- overenie na stránke zdroja ----
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+function isoFrom(y, m, d) { return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+
+function parsePage(url, html) {
+  const metas = (html.match(/content=["'][^"']{20,600}["']/g) || []).join(' ');
+  const body = html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
+  const text = (body + ' ' + metas).replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ')
+    .replace(/(\d)[, \u00a0\u202f](?=\d{3}(?!\d))/g, '$1');
+  const dates = new Set();
+  for (const m of (url + ' ' + html).matchAll(/(20\d\d)[-\/](\d\d)[-\/](\d\d)/g)) dates.add(isoFrom(m[1], +m[2], +m[3]));
+  for (const m of url.matchAll(/(20\d\d)(\d\d)(\d\d)(?!\d)/g)) dates.add(isoFrom(m[1], +m[2], +m[3]));
+  for (const m of text.matchAll(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}),? (20\d\d)/g)) dates.add(isoFrom(m[3], MONTHS.indexOf(m[1].toLowerCase()) + 1, +m[2]));
+  for (const m of text.matchAll(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (20\d\d)/g)) dates.add(isoFrom(m[3], MONTHS.indexOf(m[2].toLowerCase()) + 1, +m[1]));
+  return { url, text, dates: [...dates] };
+}
+
+async function loadPage(url, cache) {
+  if (!/^https:\/\//i.test(String(url))) return null;
+  if (!cache.has(url)) {
+    cache.set(url, (async () => {
+      try {
+        const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TraderMaker/1.0)' } });
+        if (!res.ok || /vertexaisearch/.test(res.url || url)) return null;
+        return parsePage(res.url || url, (await res.text()).slice(0, 1500000));
+      } catch (e) { return null; }
+    })());
+  }
+  return cache.get(url);
+}
+
+function nameAliases(meno) {
+  const full = String(meno).replace(/\([^)]*\)/g, '').trim();
+  const first = full.split(/\s+/)[0];
+  return [full, first.length >= 3 && !/^(bank|standard|morgan|national|capital|global|the|wells)$/i.test(first) ? first : full].map((x) => x.toLowerCase());
+}
+
+// Číslo musí stáť v okolí mena. Malé celé čísla (ropa) musia byť jasne cena.
+function nearName(text, meno, value, def) {
+  const low = text.toLowerCase();
+  let re;
+  if (def.des) re = new RegExp('(?<![\\d.])' + value.toFixed(def.des).replace('.', '[.,]').replace(/0$/, '0?') + '(?!\\d)', 'g');
+  else if (value < 1000) re = new RegExp('(?:(?:\\$|usd ?)' + value + '(?![\\d.])|(?<![\\d.])' + value + ' ?(?:/bbl|a barrel|per barrel|dollars))', 'g');
+  else re = new RegExp('(?<![\\d.])(?:' + value + (value % 1000 === 0 ? '|' + value / 1000 + 'k' : '') + ')(?!\\d)', 'g');
+  const hits = [...low.matchAll(re)].map((m) => m.index);
+  return nameAliases(meno).some((a) => {
+    for (let i = low.indexOf(a); i !== -1; i = low.indexOf(a, i + 1)) if (hits.some((h) => Math.abs(h - i) <= 600)) return true;
+    return false;
   });
 }
 
-// Všetky karty SK + EN jedným volaním. Spolu najviac KARTY_MAX_CALLS požiadaviek na API.
-async function generateKarty(state, key, model, opts) {
-  const o = opts || {};
-  const pace = o.paceMs === undefined ? GEMINI_PACE_MS : o.paceMs;
-  const rows = (state.sellBuy && state.sellBuy.rozpisPoSymboloch) || [];
-  if (!rows.length) throw new Error('market-state neobsahuje žiadne symboly.');
-  const trhy = rows.map((r) => {
-    const pocit = cardFeeling(r);
-    const pohyb = { 'KĽUD': 'pokojný', 'NEISTOTA': 'premenlivý', 'STRACH': 'búrlivý' }[pocit];
-    return r.symbol + ': pohyb ' + pohyb + ', pocit ' + pocit;
-  }).join('\n');
-
-  let why = '';
-  for (let attempt = 0; attempt < KARTY_MAX_CALLS; attempt++) {
-    if (pace > 0) await sleep(attempt ? Math.max(pace, GEMINI_RETRY_WAIT_MS) : pace);
-    try {
-      const raw = await callGemini(KARTY_PROMPT.replace('{trhy}', () => trhy), key, model,
-        { noRetry: true, maxOutputTokens: 8192, json: true });
-      return parseKarty(raw, rows, new Date().toISOString());
-    } catch (e) {
-      why = redact(e && e.message, key);
-      console.log('::warning::Karty, pokus ' + (attempt + 1) + ' z ' + KARTY_MAX_CALLS + ': ' + why);
-      if (attempt === KARTY_MAX_CALLS - 1) throw e;
-    }
+// Vráti overený riadok analytika alebo null.
+function verifyAnalyst(a, page, def, today) {
+  if (!page || !a || typeof a.meno !== 'string' || a.meno.trim().length < 2) return null;
+  const ciel = Number(a.ciel), hore = a.cielDo ? Number(a.cielDo) : null, koniec = String(a.koniec || '');
+  if (!(ciel > 0) || !/^20\d\d$/.test(koniec) || +koniec < +today.slice(0, 4) || !/^\d{4}-\d\d-\d\d$/.test(String(a.datum))) return null;
+  const age = dayDiff(a.datum, today);
+  if (!(age >= 0 && age <= MAX_ZDROJ_DNI)) return null;
+  if (!page.dates.some((d) => Math.abs(dayDiff(d, a.datum)) <= 1)) return null;
+  if (!page.text.includes(koniec) || !nearName(page.text, a.meno, ciel, def) || (hore && !nearName(page.text, a.meno, hore, def))) return null;
+  const str = (lang) => hore ? fmtNum(ciel, def, lang).replace(/^\$| \$$/g, '') + ' – ' + fmtNum(hore, def, lang).replace(/^\$/, lang === 'en' ? '$' : '') : fmtNum(ciel, def, lang);
+  const out = { meno: a.meno.trim(), ciel: str('sk'), koniec, datum: a.datum, zdrojUrl: page.url };
+  if (str('en') !== out.ciel) out.ciel_en = str('en');
+  const old = Number(a.staryCiel);
+  if (old > 0 && old !== ciel && nearName(page.text, a.meno, old, def)) {
+    out.staryCiel = fmtNum(old, def, 'sk');
+    if (fmtNum(old, def, 'en') !== out.staryCiel) out.staryCiel_en = fmtNum(old, def, 'en');
   }
+  return out;
 }
 
-// Zapíše denna a/alebo karty. cards[] sa nemení. Čo je null, ostáva z predošlého súboru.
+// ---- odvodené polia (počíta kód) ----
+const newestOf = (list) => list.reduce((m, a) => (a.datum > m ? a.datum : m), '');
+
+function headline(list, def, lang) {
+  const newest = newestOf(list);
+  const years = [...new Set(list.filter((a) => dayDiff(a.datum, newest) <= 14).map((a) => a.koniec))].sort();
+  return years.map((y) => {
+    const v = list.filter((a) => a.koniec === y).flatMap((a) => numsOf(a.ciel));
+    const lo = Math.min(...v), hi = Math.max(...v);
+    const range = lo === hi ? fmtNum(lo, def, lang)
+      : fmtNum(lo, def, lang).replace(/ \$$/, '') + (lang === 'en' ? ' to ' : ' až ') + fmtNum(hi, def, lang);
+    return range + (lang === 'en' ? ' by end-' : ' do konca ') + y;
+  }).join(', ');
+}
+
+function direction(list) {
+  let net = 0, n = 0;
+  for (const a of list) {
+    const c = numsOf(a.ciel)[0], p = numsOf(a.staryCiel)[0];
+    if (c && p) { net += (c - p) / p; n++; }
+  }
+  if (!n) {
+    const years = [...new Set(list.map((a) => a.koniec))].sort();
+    if (years.length < 2) return 'bokom';
+    const avg = (y) => { const v = list.filter((a) => a.koniec === y).map((a) => numsOf(a.ciel)[0]); return v.reduce((s, x) => s + x, 0) / v.length; };
+    net = avg(years[years.length - 1]) / avg(years[0]) - 1;
+    n = 1;
+  }
+  return net / n > 0.01 ? 'hore' : net / n < -0.01 ? 'dole' : 'bokom';
+}
+
+// Text smie obsahovať len čísla, ktoré sú v zdrojoch, a žiadne odporúčanie.
+function textOk(t, pages) {
+  return !!t && ['sk', 'en'].every((l) => {
+    const s = t[l];
+    if (typeof s !== 'string' || s.length < 20 || s.length > 600 || /\bBUY\b|\bSELL\b/.test(s) || /strong (buy|sell)|odporúčame|kúpte|predajte/i.test(s)) return false;
+    const nums = s.replace(/(\d)[, \u00a0](?=\d{3}(?!\d))/g, '$1').replace(/(\d),(\d)/g, '$1.$2').match(/\d+(\.\d+)?/g) || [];
+    return nums.every((n) => n.length < 2 || pages.some((p) => p.text.includes(n)));
+  });
+}
+
+// Spojí starú kartu s overenými riadkami. Bez overeného riadku ostane stará karta (fallback).
+function mergeCard(old, verified, ai, pages, def, today) {
+  const keep = Object.assign({}, old);
+  delete keep.fallback;
+  let list = (old.analytici || []).slice(), changed = false;
+  for (const v of verified) {
+    const i = list.findIndex((a) => a.meno.toLowerCase() === v.meno.toLowerCase() && a.koniec === v.koniec);
+    if (i === -1) { list.push(v); changed = true; continue; }
+    const p = list[i];
+    if (v.datum < p.datum || (v.datum === p.datum && v.ciel === p.ciel)) continue;
+    if (!v.staryCiel) {
+      const prev = v.ciel === p.ciel ? [p.staryCiel, p.staryCiel_en] : [p.ciel, p.ciel_en];
+      if (prev[0]) v.staryCiel = prev[0];
+      if (prev[1]) v.staryCiel_en = prev[1];
+    }
+    list[i] = v; changed = true;
+  }
+  let card = keep;
+  if (changed) {
+    if (!textOk(ai.dovod, pages) || !textOk(ai.hacik, pages)) verified = [];
+    else {
+      list = list.filter((a) => +a.koniec >= +today.slice(0, 4));
+      while (list.length > MAX_ANALYTICI) list.splice(list.findIndex((a) => a.datum === list.reduce((m, x) => (x.datum < m ? x.datum : m), '9999')), 1);
+      card = Object.assign(keep, {
+        analytici: list, vestba: direction(list), nadpis: headline(list, def, 'sk'), nadpis_en: headline(list, def, 'en'),
+        dovod: { sk: ai.dovod.sk, en: ai.dovod.en }, hacik: { sk: ai.hacik.sk, en: ai.hacik.en },
+      });
+    }
+  }
+  if (!verified.length) card = Object.assign({}, old, { fallback: true });
+  card.najnovsiZdrojDni = dayDiff(newestOf(card.analytici), today);
+  return card;
+}
+
+// Predošlé analytické karty zo súboru; ak tam nie sú (staré metafory), použije sa základ z pôvodnej stránky.
+function previousKarty(file) {
+  let list = [];
+  try { list = JSON.parse(fs.readFileSync(file, 'utf8')).karty || []; } catch (e) { /* použije sa SEED */ }
+  return KARTY_SYMBOLY.map((d) => list.find((c) => c && c.symbol === d.symbol && Array.isArray(c.analytici) && c.analytici.length)
+    || SEED_KARTY.find((c) => c.symbol === d.symbol));
+}
+
+const staleKarty = (prev, today) => prev.map((c) => Object.assign({}, c, { fallback: true, najnovsiZdrojDni: dayDiff(newestOf(c.analytici), today) }));
+
+async function generateKarty(prev, key, model, opts) {
+  const o = opts || {};
+  const today = o.today || bratislavaDate(new Date());
+  const out = new Map(staleKarty(prev, today).map((c) => [c.symbol, c]));
+  const cache = new Map();
+  let todo = KARTY_SYMBOLY;
+  for (let attempt = 0; attempt < KARTY_MAX_CALLS && todo.length; attempt++) {
+    if (attempt && o.paceMs !== 0) await sleep(GEMINI_RETRY_WAIT_MS);
+    try {
+      const prompt = KARTY_PROMPT.replace('{dnes}', today).replace('{trhy}', todo.map((d) => d.symbol + ' = ' + d.popis).join('; '));
+      const r = await callGemini(prompt, key, model,
+        { noRetry: true, search: true, full: true, temperature: 0.1, maxOutputTokens: 16384, timeoutMs: 120000 });
+      const json = r.text.slice(r.text.indexOf('['), r.text.lastIndexOf(']') + 1);
+      const list = JSON.parse(json);
+      const grounded = (await Promise.all(r.urls.slice(0, 25).map((u) => loadPage(u, cache)))).filter(Boolean);
+      for (const def of todo) {
+        const ai = list.find((x) => x && x.symbol === def.symbol) || {};
+        const verified = [], pages = [];
+        for (const a of (Array.isArray(ai.analytici) ? ai.analytici.slice(0, 8) : [])) {
+          for (const page of [await loadPage(a && a.zdrojUrl, cache), ...grounded]) {
+            const v = verifyAnalyst(a, page, def, today);
+            if (v) { verified.push(v); pages.push(page); break; }
+          }
+        }
+        console.log('Karta ' + def.symbol + ': overené riadky ' + verified.length + ' z ' + ((ai.analytici || []).length) + '.');
+        const card = mergeCard(prev.find((c) => c.symbol === def.symbol), verified, ai, pages, def, today);
+        out.set(def.symbol, card);
+      }
+      todo = todo.filter((d) => out.get(d.symbol).fallback);
+    } catch (e) {
+      console.log('::warning::Karty, pokus ' + (attempt + 1) + ' z ' + KARTY_MAX_CALLS + ': ' + redact(e && e.message, key) + geminiHint(e, model));
+      if (e && (e.status === 429 || e.status === 400 || e.status === 403)) {
+        console.log('::warning::Vyhľadávanie Google v Gemini API nie je vo free tieri. Skontroluj, či má projekt zapnutú platbu.');
+        break;
+      }
+    }
+  }
+  return KARTY_SYMBOLY.map((d) => out.get(d.symbol));
+}
+
+// Zapíše denna a karty. cards[] sa nemení. Ak je denna null, ostáva z predošlého súboru.
 function writeVestica(file, denna, model, nowMs, karty, kartyDatum) {
   let existing;
   try { existing = JSON.parse(fs.readFileSync(file, 'utf8')); }
@@ -559,33 +709,20 @@ function writeVestica(file, denna, model, nowMs, karty, kartyDatum) {
   const rest = Object.assign({}, existing);
   ['updatedAt', 'zdroj', 'model', 'fallback', 'poznamka', 'poznamka_en', 'fallbackDatum', 'kartyFallback', 'kartyDatum',
     'denna', 'karty', 'cards'].forEach((k) => { delete rest[k]; });
-  const kartyOld = !karty;
+  const anyOld = karty.some((c) => c.fallback);
+  const anyNew = karty.some((c) => !c.fallback);
   const head = {
     updatedAt: new Date(nowMs).toISOString(),
     zdroj: 'Gemini + Twelve Data',
     model: String(model).replace(/^models\//, ''),
-    fallback: kartyOld,
+    fallback: anyOld,
   };
-  if (kartyOld) Object.assign(head, { poznamka: KARTY_NOTE_SK, poznamka_en: KARTY_NOTE_EN, kartyFallback: true });
-  const date = karty ? kartyDatum : existing.kartyDatum;
+  if (anyOld) Object.assign(head, { poznamka: KARTY_NOTE_SK, poznamka_en: KARTY_NOTE_EN, kartyFallback: true });
+  const date = anyNew ? kartyDatum : existing.kartyDatum;
   if (date) head.kartyDatum = date;
-  const out = Object.assign(head, {
-    denna: denna || existing.denna,
-    karty: karty || (Array.isArray(existing.karty) ? existing.karty : []),
-    cards: existing.cards || [],
-  }, rest);
+  const out = Object.assign(head, { denna: denna || existing.denna, karty, cards: existing.cards || [] }, rest);
   writeJsonAtomic(file, out);
   return out;
-}
-
-// Karty sa dnes neobnovili: označí v súbore, že sú staré.
-function markOldKarty(file) {
-  try {
-    const j = JSON.parse(fs.readFileSync(file, 'utf8'));
-    writeJsonAtomic(file, Object.assign({}, j, { kartyFallback: true }));
-  } catch (e) {
-    console.log('::warning::Karty sa nepodarilo označiť ako staré: ' + (e && e.message));
-  }
 }
 
 function geminiHint(e, model) {
@@ -701,35 +838,29 @@ async function main() {
   // --- KROK 3 + 3b: Veštica (denna a karty nezávisle) ---
   const gKey = process.env.GEMINI_API_KEY;
   const model = (process.env.GEMINI_MODEL || '').trim() || DEFAULT_GEMINI_MODEL;
-  let kartyDone = false;
+  const today = bratislavaDate(new Date());
+  let denna = null;
   if (!state) {
-    console.log('::warning::Veštica sa dnes negeneruje, chýba dnešný stav trhu.');
+    console.log('::warning::Denná veštba sa dnes negeneruje, chýba dnešný stav trhu.');
   } else if (!gKey) {
     console.log('::warning::GEMINI_API_KEY chýba, Veštica sa dnes negeneruje.');
   } else {
-    let denna = null, karty = null;
     try {
       denna = await generateVestica(state, gKey, model);
     } catch (e) {
       console.log('::warning::Denná veštba zlyhala: ' + redactAll(e && e.message) + geminiHint(e, model));
     }
-    try {
-      karty = await generateKarty(state, gKey, model);
-    } catch (e) {
-      console.log('::warning::Denné karty zlyhali: ' + redactAll(e && e.message) + geminiHint(e, model));
-    }
-    if (denna || karty) {
-      try {
-        writeVestica(VESTICA_FILE, denna, model, Date.now(), karty, state.datum);
-        status.vestica = !!denna;      // ak denna zlyhala, KROK 4 ju označí ako včerajšiu
-        kartyDone = !!karty;
-        console.log('vestica-data.json zapísaný: denna ' + (denna ? 'nová' : 'stará') + ', karty ' + (karty ? karty.length : 'staré') + ', cards[] bez zmeny.');
-      } catch (e) {
-        console.log('::warning::Veštica sa nezapísala: ' + redactAll(e && e.message));
-      }
-    }
   }
-  if (!kartyDone && !status.vestica) markOldKarty(VESTICA_FILE);
+  try {
+    const prev = previousKarty(VESTICA_FILE);
+    const karty = gKey ? await generateKarty(prev, gKey, model, { today }) : staleKarty(prev, today);
+    writeVestica(VESTICA_FILE, denna, model, Date.now(), karty, today);
+    status.vestica = !!denna;      // ak denna zlyhala, KROK 4 ju označí ako včerajšiu
+    console.log('vestica-data.json zapísaný: denna ' + (denna ? 'nová' : 'stará') + ', karty overené ' +
+      karty.filter((c) => !c.fallback).length + ' z ' + karty.length + ', cards[] bez zmeny.');
+  } catch (e) {
+    console.log('::warning::Veštica sa nezapísala: ' + redactAll(e && e.message));
+  }
 
   // --- KROK 4: fallback pre všetko, čo sa dnes neobnovilo ---
   applyFallbacks(status, Date.now());
@@ -740,7 +871,7 @@ module.exports = {
   SYMBOLS, parseCandles, applyDelay, rsiWilder, smaLast, volatilityScore, volatilityState,
   pressureOf, analyseSymbol, decideEmotion, buildMarketState, runMarketState, writeJsonAtomic,
   VESTICA_PROMPT, PREKLAD_PROMPT, CLOSING_SK, CLOSING_EN, fillPrompt, callGemini, cleanModelText, stripClosingSk,
-  validateBody, generateVestica, writeVestica, cardFeeling, validateCard, generateKarty, markOldKarty, withFallbackFlags, applyFallback, applyFallbacks, FALLBACK_NOTE_SK, FALLBACK_NOTE_EN,
+  validateBody, generateVestica, writeVestica, generateKarty, previousKarty, staleKarty, verifyAnalyst, parsePage, mergeCard, headline, direction, numsOf, withFallbackFlags, applyFallback, applyFallbacks, FALLBACK_NOTE_SK, FALLBACK_NOTE_EN,
 };
 
 if (require.main === module) {

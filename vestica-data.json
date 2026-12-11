@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-11T06:00:00.000Z",
+  "updatedAt": "2026-12-11T19:12:10.223Z",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
   "fallback": false,
+  "denna": {
+    "datum": "2026-12-11",
+    "text": {
+      "sk": "Keď záhradu zasiahne prudký dážď a divoký vietor, múdry záhradník sa nesnaží sadiť nové semená. Stiahne sa pod strechu, pozoruje čistiaci prúd a s kľudom čaká, kým sa najväčší nápor vody vyprší. Toto nie je odporúčanie, len metafora na učenie.",
+      "en": "When heavy rain and wild wind hit the garden, the wise gardener does not try to plant new seeds. He retreats under the roof, observes the cleansing stream and calmly waits until the worst rush of water This is not a recommendation, just a metaphor for learning."
+    },
+    "metafora": {
+      "sk": "Keď záhradu zasiahne prudký dážď a divoký vietor, múdry záhradník sa nesnaží sadiť nové semená. Stiahne sa pod strechu, pozoruje čistiaci prúd a s kľudom čaká, kým sa najväčší nápor vody vyprší.",
+      "en": "When heavy rain and wild wind hit the garden, the wise gardener does not try to plant new seeds. He retreats under the roof, observes the cleansing stream and calmly waits until the worst rush of water"
+    },
+    "pocit": {
+      "sk": "STRACH",
+      "en": "FEAR"
+    },
+    "marketStateRef": "2026-12-11"
+  },
   "kartyDatum": "2026-12-11",
   "karty": [
     {

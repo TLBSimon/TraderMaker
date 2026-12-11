@@ -631,15 +631,19 @@ setInterval(()=>{
     var a=el('article','card'+(i===0?' feature':'')); a.setAttribute('data-mood',mood);
     a.appendChild(el('span','tag',mood==='stale'?K.stale:K[c.vestba]||K.bokom));
     if(backup||isOld(c)){ a.className+=' old'; a.appendChild(el('span','oldmark',oldLabel(c.overene))); }
-    var h=el('h2'); h.appendChild(el('span','ar',mood==='up'?'▲':mood==='down'?'▼':mood==='stale'?'◌':'▬'));
-    h.appendChild(document.createTextNode(loc(c,'nazov')+': '+loc(c,'nadpis'))); a.appendChild(h);
-    if(typeof days==='number') a.appendChild(el('p','vage',days===0?K.today:K.ago(days)));
-    var ul=el('ul','vfc');
-    c.analytici.forEach(function(f){
-      if(!f||!okUrl(f.zdrojUrl)||!isoDay(f.datum)) return;
-      var li=el('li'); li.appendChild(el('b','',f.meno));
-      li.appendChild(document.createTextNode(' '+loc(f,'ciel')+' '));
-      li.appendChild(el('span','',K.end+f.koniec+' · '+shortDay(f.datum)+' '));
+var h=el('h2'); h.appendChild(el('span','ar',mood==='up'?'▲':mood==='down'?'▼':mood==='stale'?'◌':'▬'));
+var nazov = loc(c,'nazov') || c.symbol || c.nazov || '';
+h.appendChild(document.createTextNode((nazov ? nazov+': ' : '')+loc(c,'nadpis'))); a.appendChild(h);
+if(typeof days==='number') a.appendChild(el('p','vage',days===0?K.today:K.ago(days)));
+var ul=el('ul','vfc');
+c.analytici.forEach(function(f){
+  if(!f||!okUrl(f.zdrojUrl)||!isoDay(f.datum)) return;
+  var meno = f.meno || f.analytik || f.name || '';
+  var ciel = loc(f,'ciel') || f.ciel || f.target || f.cil || '';
+  var koniec = f.koniec || f.rok || f.year || f.koniecRok || '';
+  var li=el('li'); li.appendChild(el('b','',meno));
+  if(ciel) li.appendChild(document.createTextNode(' '+ciel+' '));
+  li.appendChild(el('span','',(koniec ? K.end+koniec+' · ' : '')+shortDay(f.datum)+' '));
       if(f.staryCiel) li.appendChild(el('em','',K.from+' '+loc(f,'staryCiel')+' '));
       var an=el('a','',K.link); an.href=f.zdrojUrl; an.target='_blank'; an.rel='noopener noreferrer'; li.appendChild(an);
       if(f.poznamka) li.appendChild(el('span','',' · '+pick(f.poznamka)));

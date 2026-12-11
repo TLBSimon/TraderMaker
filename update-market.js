@@ -361,10 +361,11 @@ async function callGemini(prompt, key, model, opts) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(o.timeoutMs || 30000),
+        signal: AbortSignal.timeout(o.timeoutMs || 90000),
       });
       data = await res.json().catch(() => null);
     } catch (e) {
+      if (attempt === 0 && !o.noRetry) { console.log('Gemini neodpovedal, skúšam ešte raz.'); await sleep(retryWait); continue; }
       throw new GeminiError('Gemini: sieť (' + redact(e && e.message, key) + ')', 0);
     }
     if ((res.status === 429 || res.status >= 500) && attempt === 0 && !o.noRetry) { await sleep(retryWait); continue; }
@@ -463,10 +464,10 @@ async function generateVestica(state, key, model, opts) {
 // meno analytika, cieľ pri mene, dátum vydania a rok. Čo sa nedá overiť, to sa nezapíše.
 // Nadpis, smer (hore/dole/bokom) a počet dní počíta kód, nie AI.
 const KARTY_SYMBOLY = [
-  { symbol: 'XAU', q: ["\"gold price\" (forecast OR target)"], popis: 'zlato (XAU/USD)', usd: true },
+  { symbol: 'XAU', q: ["\"gold price\" (forecast OR target)", "gold \"price target\"", "gold ounce analysts forecast"], popis: 'zlato (XAU/USD)', usd: true },
   { symbol: 'SPX', q: ["\"S&P 500\" target", "\"stock market\" strategists target"], popis: 'index S&P 500' },
   { symbol: 'BRENT', q: ["brent \"oil price\" forecast", "brent forecast barrel"], popis: 'ropa Brent', usd: true },
-  { symbol: 'BTC/USD', q: ["bitcoin \"price target\"", "bitcoin analyst forecast"], popis: 'bitcoin (BTC/USD)', usd: true },
+  { symbol: 'BTC/USD', q: ["bitcoin \"price target\"", "bitcoin analyst forecast", "bitcoin year-end prediction bank"], popis: 'bitcoin (BTC/USD)', usd: true },
   { symbol: 'EUR/USD', q: ["euro dollar forecast analysts", "\"EUR/USD\" forecast"], popis: 'menový pár EUR/USD', des: 2 },
 ];
 const KARTY_MAX_CALLS = 2;      // 2. volanie len pre symboly bez overeného zdroja
@@ -490,15 +491,15 @@ const KARTY_PROMPT =
 
 // ---- vyhľadanie článkov (GDELT) ----
 const GDELT_URL = 'https://api.gdeltproject.org/api/v2/doc/doc';
-const GDELT_PACE_MS = 6000;     // GDELT povoľuje približne 1 požiadavku za 5 s
+const GDELT_PACE_MS = 10000;     // GDELT povoľuje približne 1 požiadavku za 5 s
 const ARTICLES_PER_SYMBOL = 4;
-const SEARCH_BUDGET_MS = 6 * 60 * 1000;   // workflow má limit 15 min, hľadanie ho nesmie vyčerpať
+const SEARCH_BUDGET_MS = 9 * 60 * 1000;   // workflow má limit 30 min, hľadanie ho nesmie vyčerpať
 const TITLE_RE = /forecast|target|outlook|predict|sees|expect|raise|cut|lower|lift|hike|trim|analyst|strategist|bank/i;
-const BANK_RE = /Goldman|Morgan Stanley|JPMorgan|J\.P\. Morgan|UBS|Citi|Barclays|Bank of America|BofA|Deutsche|HSBC|Wells Fargo|Standard Chartered|ING|MUFG|Yardeni|Ned Davis|Soci[eé]t[eé]|BNP|Macquarie|ANZ|Commerzbank|Bernstein|Fidelity|Rabobank|Nomura|Scotiabank|RBC|Jefferies|Evercore|Oppenheimer/g;
+const BANK_RE = /\b(?:Goldman|Morgan Stanley|JPMorgan|J\.P\. Morgan|UBS|Citi|Barclays|Bank of America|BofA|Deutsche|HSBC|Wells Fargo|Standard Chartered|ING|MUFG|Yardeni|Ned Davis|Soci[eé]t[eé]|BNP|Macquarie|ANZ|Commerzbank|Bernstein|Fidelity|Rabobank|Nomura|Scotiabank|RBC|Jefferies|Evercore|Oppenheimer|VanEck|Bitwise|Galaxy|ARK Invest|TD Securities|Metals Focus)(?:group)?(?![A-Za-z])/g;
 
 async function gdeltSearch(query, paceMs) {
   const url = GDELT_URL + '?' + new URLSearchParams({ query: query + ' sourcelang:english', mode: 'artlist', format: 'json', timespan: '3m', maxrecords: '40', sort: 'datedesc' });
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     if (paceMs > 0) await sleep(paceMs * (attempt + 1));
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TraderMaker/1.0)' } });
@@ -520,7 +521,7 @@ function excerpt(text) {
     if (m.index < end) continue;
     const piece = text.slice(Math.max(end, m.index - 250), m.index + 550);
     end = m.index + 550;
-    if (!/\d/.test(piece)) continue;
+    if (!/\d/.test(piece) || !/forecast|target|expect|predict|outlook|project|\bsees?\b/i.test(piece)) continue;
     parts.push(piece);
     total += piece.length;
     if (total > 2500) break;
@@ -740,6 +741,7 @@ async function generateKarty(prev, key, model, opts) {
     // každý trh dostane rovnaký diel času, aby posledné neostali bez hľadania
     const list = await findArticles(def, today, cache, o.paceMs === undefined ? GDELT_PACE_MS : o.paceMs, start + SEARCH_BUDGET_MS * (i + 1) / KARTY_SYMBOLY.length);
     console.log('Karta ' + def.symbol + ': použiteľné články ' + list.length + '.');
+    for (const a of list) console.log('  ' + def.symbol + ' číta: ' + a.url);
     if (list.length) found.set(def.symbol, list);
   }
   if (!found.size) return [...out.values()];

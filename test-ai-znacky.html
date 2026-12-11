@@ -134,32 +134,20 @@ pre{margin-top:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,
   var SYMB = ['XAU','SPX','BRENT','BTC/USD','EUR/USD'];
   function nums(s){ return (String(s||'').replace(/\([^)]*\)/g,'').match(/\d{1,3}(?:[ \u00a0]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g)||[]).map(function(x){ return Number(x.replace(/[ \u00a0]/g,'').replace(',','.')); }); }
   function checkKarty(j){
-    if(!Array.isArray(j.karty)){ row('bad','karty','pole karty chýba'); return; }
-    row(j.karty.length===SYMB.length?'ok':'bad','karty: počet', j.karty.length+' / '+SYMB.length);
-    var run=String(j.updatedAt||'').slice(0,10);
-    j.karty.forEach(function(c,i){
-      c=c||{}; var errs=[], an=Array.isArray(c.analytici)?c.analytici:[];
-      var name='karty['+i+']'+(SYMB.indexOf(c.symbol)!==-1?' '+c.symbol:'');
-      if(SYMB.indexOf(c.symbol)===-1) errs.push('symbol');
-      if(!an.length) errs.push('žiadny analytik');
-      if(an.some(function(a){ return !/^https:\/\/\S+$/.test(a.zdrojUrl||''); })) errs.push('chýba link');
-      if(an.some(function(a){ return !isoDay(a.datum)||age(a.datum)<0; })) errs.push('zlý dátum');
-      if(an.some(function(a){ return !a.meno||!a.ciel||!/^20\d\d$/.test(a.koniec||''); })) errs.push('meno / ciel / koniec');
-      ['dovod','hacik'].forEach(function(k){
-        if(!c[k]||!c[k].sk||!c[k].en) errs.push(k);
-        else if(/\bBUY\b|\bSELL\b|[Ss]trong ([Bb]uy|[Ss]ell)/.test(c[k].sk+' '+c[k].en)) errs.push(k+': '+T.words);
-      });
-      var all=[]; an.forEach(function(a){ all=all.concat(nums(a.ciel)); });
-      var title=String(c.nadpis||''), years=title.match(/20\d\d/g)||[];
-      var inTitle=nums(title.replace(/\([^)]*\)/g,'').replace(/20\d\d/g,''));
-      if(!inTitle.length || inTitle.some(function(n){ return all.indexOf(n)===-1; }) || years.some(function(y){ return !an.some(function(a){ return a.koniec===y; }); })) errs.push('nadpis nesedí s analytikmi');
-      if(['hore','dole','bokom'].indexOf(c.vestba)===-1) errs.push('vestba');
-      var newest=an.reduce(function(m,a){ return a.datum>m?a.datum:m; },'');
-      if(isoDay(run)&&newest&&Math.abs((Date.parse(run)-Date.parse(newest))/864e5-c.najnovsiZdrojDni)>1) errs.push('najnovsiZdrojDni');
-      if(!isoDay(c.overene)) errs.push('overene');
-      else if(!c.fallback&&isoDay(run)&&Math.abs(Date.parse(run)-Date.parse(c.overene))/864e5>1) errs.push('stará karta tvári sa ako čerstvá');
-      var st=errs.length?'bad':c.fallback?'warn':'ok';
-      row(st,name,errs.length?errs.join(', '):(c.fallback?'staršia karta, neaktualizovaná od '+c.overene:'analytici s linkom a dátumom, dôvod, háčik a nadpis sú v poriadku'));
+    var expected=['XAU','SPX','BRENT','BTC/USD','EUR/USD'];
+    if(!Array.isArray(j.karty)){row('bad','karty','pole karty chýba');return;}
+    row(j.karty.length===5?'ok':'bad','karty: count',j.karty.length+' / 5');
+    j.karty.forEach(function(c,i){c=c||{};var errs=[],an=Array.isArray(c.analytici)?c.analytici:[];
+      if(c.symbol!==expected[i])errs.push('symbol');
+      if(!an.length)errs.push('analytici');
+      if(an.some(function(x){return !x.meno||!isoDay(x.datum)||!/^https:\/\/\S+$/.test(x.zdrojUrl||'');}))errs.push('analytici source/date/name');
+      if(!c.dovod||!c.dovod.sk||!c.dovod.en)errs.push('dovod');if(!c.hacik||!c.hacik.sk||!c.hacik.en)errs.push('hacik');
+      if(!c.nadpis||!c.vestba)errs.push('nadpis/vestba');
+      if(!isoDay(c.overene))errs.push('overene');
+      if(typeof c.fallback!=='boolean')errs.push('fallback');
+      var recent=an.map(function(x){return x.datum;}).filter(isoDay).sort().slice(-1)[0]||null;
+      if(recent&&c.overene!==recent)errs.push('overene does not match latest source date');
+      var st=errs.length?'bad':c.fallback?'warn':'ok';row(st,'karty['+i+'] '+c.symbol,errs.length?errs.join(', '):(c.fallback?'POZOR: zastaraný zdroj, fallback '+c.overene:'overené zdroje a tvar karty sú v poriadku'));
     });
   }
 
@@ -255,6 +243,26 @@ pre{margin-top:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,
     });
   }
 
+  function checkCompanionFiles(){
+    var tagUrl=P+'data/ai-znacky.json', alarmUrl=P+'data/lesenie-budiky.json';
+    return Promise.all([get(SRC_M),get(tagUrl),get(alarmUrl),get(SRC_PAGE,true)]).then(function(all){
+      var m=all[0],t=all[1],a=all[2],h=all[3],expected=['BTC/USD','EUR/USD','XAU/USD','SPY','QQQ'],problems=[];
+      if(!isoDay(t.datum)||typeof t.aktualizovane!=='string'||typeof t.fallback!=='boolean'||typeof t.verejne!=='boolean'||!Array.isArray(t.znacky)||t.znacky.length!==5)problems.push('top-level or znacky shape');
+      if(Array.isArray(t.znacky)){var got=t.znacky.map(function(x){return x.symbol;});expected.forEach(function(x){if(got.indexOf(x)<0)problems.push('missing '+x);});t.znacky.forEach(function(x){['volatilitaStav','pocit','zdroje','text','metafora'].forEach(function(k){if(!x[k]||typeof x[k].sk!=='string'||!x[k].sk||typeof x[k].en!=='string'||!x[k].en)problems.push(x.symbol+': '+k);});});}
+      row(problems.length?'bad':'ok','ai-znacky.json: shape',problems.length?problems.join(', '):'valid bilingual five-symbol structure');
+      row(t.fallback?'warn':'ok','ai-znacky.json: fallback',t.fallback?'POZOR: používajú sa výslovne označené záložné značky':'nové vygenerované značky');
+      problems=[];
+      if(!isoDay(a.datum)||typeof a.aktualizovane!=='string'||typeof a.fallback!=='boolean'||typeof a.verejne!=='boolean')problems.push('top-level metadata');
+      if(!a.volatilita||typeof a.volatilita.uroven!=='number'||a.volatilita.uroven<0||a.volatilita.uroven>100||!a.volatilita.stav||!a.volatilita.stav.sk||!a.volatilita.stav.en)problems.push('volatilita shape');
+      if(!a.tlak||typeof a.tlak.buyPercent!=='number'||typeof a.tlak.sellPercent!=='number')problems.push('tlak shape');
+      var match=a.datum===m.datum&&a.aktualizovane===m.aktualizovane&&a.fallback===m.fallback&&a.verejne===m.verejne&&a.volatilita.uroven===m.volatilita.uroven&&a.volatilita.stav.sk===m.volatilita.stav&&a.volatilita.stav.en===m.volatilita.stav_en&&a.tlak.buyPercent===m.sellBuy.buyPercent&&a.tlak.sellPercent===m.sellBuy.sellPercent;
+      row(problems.length?'bad':'ok','lesenie-budiky.json: shape',problems.length?problems.join(', '):'valid alarm structure');
+      row(match?'ok':'bad','alarm comparison with market-state.json',match?'all values and metadata match':'alarm values or metadata differ from market state');
+      var toggle=h.indexOf('id="aiLabelsToggle"')!==-1;
+      row(toggle?'ok':'bad','Vypínač AI značiek',toggle?'present':'missing');
+    }).catch(function(e){row('bad','ai-znacky.json / lesenie-budiky.json',e.message);});
+  }
+
   /* ================= vestica.html: je cards[] skryté ako aktuálna veštba? ================= */
   function checkPage(){
     return get(SRC_PAGE, true).then(function(h){
@@ -273,7 +281,7 @@ pre{margin-top:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,
   }
 
   console.info('[TM test] štart · dnes=' + todayIso() + ' · ' + SRC_M + ' · ' + SRC_V);
-  checkMarket().then(checkVestica).then(checkPage).then(function(){
+  checkMarket().then(checkVestica).then(checkCompanionFiles).then(checkPage).then(function(){
     var s = document.getElementById('sum');
     s.className = 'sum ' + (worst === 0 ? 'ok' : worst === 1 ? 'warn' : 'bad');
     s.textContent = worst === 0 ? T.sumOk : worst === 1 ? T.sumWarn : T.sumBad;

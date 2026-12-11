@@ -1,1 +1,17 @@
-{"aktualizovane":"2026-12-11T14:06:24.206Z","budikTlaku":{"buyPercent":40,"popis":{"en":"Buying pressure 40% / Selling pressure 60%","sk":"Nákupný tlak 40% / Predajný tlak 60%"},"sellPercent":60},"budikVolatility":{"popis":{"en":"Volatility 77 (STORM)","sk":"Volatilita 77 (BÚRKA)"},"stav":{"en":"STORM","sk":"BÚRKA"},"stav_en":"STORM","uroven":77},"datum":"2026-12-11","fallback":false,"verejne":false}
+{
+  "datum": "2026-12-11",
+  "aktualizovane": "2026-12-11T19:34:34.208Z",
+  "fallback": false,
+  "verejne": false,
+  "volatilita": {
+    "uroven": 74,
+    "stav": {
+      "sk": "DÁŽĎ",
+      "en": "RAIN"
+    }
+  },
+  "tlak": {
+    "buyPercent": 25,
+    "sellPercent": 75
+  }
+}

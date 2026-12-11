@@ -2,7 +2,10 @@
   "updatedAt": "2026-12-11T06:00:00.000Z",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
-  "fallback": false,
+  "fallback": true,
+  "poznamka": "Dnes sa neaktualizovalo, použité včerajšie dáta.",
+  "poznamka_en": "Not updated today, yesterday's data is used.",
+  "fallbackDatum": "2026-12-11",
   "kartyDatum": "2026-12-11",
   "karty": [
     {

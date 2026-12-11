@@ -1,8 +1,12 @@
 {
-  "updatedAt": "2026-12-11T11:41:57.439Z",
+  "updatedAt": "2026-12-11T11:56:11.781Z",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
-  "fallback": false,
+  "fallback": true,
+  "poznamka": "Dnes sa neaktualizovalo, použité včerajšie dáta.",
+  "poznamka_en": "Not updated today, yesterday's data is used.",
+  "fallbackDatum": "2026-12-11",
+  "kartyFallback": true,
   "kartyDatum": "2026-12-11",
   "denna": {
     "datum": "2026-12-11",
@@ -22,124 +26,261 @@
   },
   "karty": [
     {
+      "symbol": "XAU",
+      "nazov": "Zlato (XAU)",
+      "nazov_en": "Gold (XAU)",
+      "vestba": "dole",
+      "nadpis": "4 150 $ do konca 2026, 4 800 $ do konca 2027",
+      "nadpis_en": "$4,150 by end-2026, $4,800 by end-2027",
+      "najnovsiZdrojDni": 28,
+      "analytici": [
+        {
+          "meno": "Goldman Sachs",
+          "ciel": "4 150 $",
+          "koniec": "2026",
+          "datum": "2026-11-13",
+          "zdrojUrl": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz",
+          "ciel_en": "$4,150",
+          "staryCiel": "4 650 $",
+          "staryCiel_en": "$4,650"
+        },
+        {
+          "meno": "Goldman Sachs",
+          "ciel": "4 800 $",
+          "koniec": "2027",
+          "datum": "2026-11-13",
+          "zdrojUrl": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz",
+          "ciel_en": "$4,800",
+          "staryCiel": "5 400 $",
+          "staryCiel_en": "$5,400"
+        }
+      ],
+      "dovod": {
+        "sk": "Jastrabí Fed (Goldman v základnom scenári čaká ďalšie zvýšenie sadzieb v decembri) tlačí na pozície investorov a dopyt po call opciách klesá. Centrálne banky ale stále nakupujú, okolo 60 ton mesačne.",
+        "en": "A hawkish Fed (Goldman's base case has another hike in December) hurts investor positioning and call-option demand fades. Central banks keep buying, around 60 tonnes a month."
+      },
+      "hacik": {
+        "sk": "Goldman znížil oba ciele. Podporu čaká až keď Fed začne znižovať sadzby v druhej polovici 2027. Ak banky prestanú nakupovať, veštba padá.",
+        "en": "Goldman cut both targets. It expects support only once the Fed starts cutting in the second half of 2027. If banks stop buying, the prediction falls."
+      },
+      "overene": "2026-12-07",
+      "fallback": true
+    },
+    {
+      "symbol": "SPX",
+      "nazov": "S&P 500",
+      "nazov_en": "S&P 500",
+      "vestba": "hore",
+      "nadpis": "7 800 až 9 000 do konca 2027",
+      "nadpis_en": "7,800 to 9,000 by end-2027",
+      "najnovsiZdrojDni": 4,
+      "analytici": [
+        {
+          "meno": "Morgan Stanley",
+          "ciel": "8 700",
+          "koniec": "2027",
+          "datum": "2026-12-07",
+          "zdrojUrl": "https://www.aol.com/articles/wall-street-2027-stock-market-110702000.html",
+          "ciel_en": "8,700",
+          "staryCiel": "8 000",
+          "staryCiel_en": "8,000"
+        },
+        {
+          "meno": "Barclays",
+          "ciel": "8 700",
+          "koniec": "2027",
+          "datum": "2026-12-07",
+          "zdrojUrl": "https://www.aol.com/articles/wall-street-2027-stock-market-110702000.html",
+          "ciel_en": "8,700",
+          "staryCiel": "8 800",
+          "staryCiel_en": "8,800"
+        },
+        {
+          "meno": "Deutsche Bank",
+          "ciel": "9 000",
+          "koniec": "2027",
+          "datum": "2026-12-07",
+          "zdrojUrl": "https://www.aol.com/articles/wall-street-2027-stock-market-110702000.html",
+          "ciel_en": "9,000"
+        },
+        {
+          "meno": "JPMorgan Chase",
+          "ciel": "8 200",
+          "koniec": "2027",
+          "datum": "2026-12-07",
+          "zdrojUrl": "https://www.aol.com/articles/wall-street-2027-stock-market-110702000.html",
+          "ciel_en": "8,200"
+        },
+        {
+          "meno": "Wells Fargo",
+          "ciel": "8 200",
+          "koniec": "2027",
+          "datum": "2026-12-07",
+          "zdrojUrl": "https://www.aol.com/articles/wall-street-2027-stock-market-110702000.html",
+          "ciel_en": "8,200"
+        },
+        {
+          "meno": "Bank of America",
+          "ciel": "7 800",
+          "koniec": "2027",
+          "datum": "2026-12-07",
+          "zdrojUrl": "https://www.aol.com/articles/wall-street-2027-stock-market-110702000.html",
+          "ciel_en": "7,800"
+        }
+      ],
+      "dovod": {
+        "sk": "Analytici očakávajú pokračovanie býčieho trhu v roku 2027 vďaka rastu ziskov spoločností a priaznivejším oceneniam indexu S&P 500. Sprísňujúce sa finančné podmienky by navyše mohli znížiť potrebu radikálneho zvyšovania úrokových sadzieb zo strany Fed-u.",
+        "en": "Analysts expect the bull market rally to continue into 2027 driven by earnings growth and cheaper S&P 500 valuations. Additionally, tightening financial conditions could reduce the need for aggressive Fed interest rate hikes."
+      },
+      "hacik": {
+        "sk": "Hlavným rizikom sú vyššie úrokové sadzby, pričom výnos 10-ročných Treasury dlhopisov už prekročil 5 %. Ročné predpovede z Wall Street navyše historicky často výrazne netrafia cieľ a zaostávajú za výkonom trhu.",
+        "en": "The main risk is higher interest rates, with the 10-year Treasury yield climbing above 5%. Furthermore, annual Wall Street forecasts historically often miss the mark by a wide margin and lag actual market performance."
+      },
+      "overene": "2026-12-11"
+    },
+    {
+      "symbol": "BRENT",
+      "nazov": "Ropa Brent",
+      "nazov_en": "Brent crude",
+      "vestba": "hore",
+      "nadpis": "80 až 140 $ do konca 2027",
+      "nadpis_en": "$80 to $140 by end-2027",
+      "najnovsiZdrojDni": 9,
+      "analytici": [
+        {
+          "meno": "Goldman Sachs",
+          "ciel": "140 $",
+          "koniec": "2027",
+          "datum": "2026-12-02",
+          "zdrojUrl": "https://economictimes.indiatimes.com/markets/commodities/news/oil-price-today-december-2-brent-crude-rises-to-95-as-fresh-attacks-raise-supply-fears-what-are-experts-saying/articleshow/136355233.cms",
+          "ciel_en": "$140",
+          "staryCiel": "78 $ (priemer 2027: 88 $)",
+          "staryCiel_en": "$78 (2027 average: $88)"
+        },
+        {
+          "meno": "UBS",
+          "ciel": "80 $",
+          "koniec": "2027",
+          "datum": "2026-11-18",
+          "zdrojUrl": "https://www.newsquawk.com/headlines/ubs-expects-brent-at-usd-80bbl-by-end-2027-assuming-supply-pressures-ease",
+          "ciel_en": "$80"
+        },
+        {
+          "meno": "UBS",
+          "ciel": "110 $",
+          "koniec": "2026",
+          "datum": "2026-10-28",
+          "zdrojUrl": "https://boereport.com/2026/10/28/ubs-raises-brent-outlook-sees-oil-at-110-bbl-by-end-2026/amp/",
+          "ciel_en": "$110",
+          "poznamka": {
+            "sk": "overené len podľa titulku článku",
+            "en": "verified from the article headline only"
+          }
+        }
+      ],
+      "dovod": {
+        "sk": "Analytici predpovedajú rast cien ropy kvôli pretrvávajúcim geopolitickým konfliktom a útokom na ropné tankery či energetickú infraštruktúru v Perzskom zálive. Geopolitická neistota prináša vyššiu rizikovú prirážku a hrozbu narušenia dodávok ropy z Blízkeho východu.",
+        "en": "Analysts forecast higher oil prices due to ongoing geopolitical conflict and attacks on oil tankers and energy infrastructure in the Persian Gulf. Geopolitical uncertainty adds a larger risk premium and threatens Middle Eastern oil supply disruptions."
+      },
+      "hacik": {
+        "sk": "Prekonanie hranice 100 dolárov za barel vyžaduje reálne dôkazy o obmedzení dodávok ropy na trh. V krátkodobom horizonte navyše očakávania vyššieho exportu vyvíjajú tlak na pokles cien.",
+        "en": "A surge past $100 a barrel requires actual evidence of constraints on deliverable supply. In the immediate term, expectations of higher exports put downward pressure on the market."
+      },
+      "overene": "2026-12-11"
+    },
+    {
       "symbol": "BTC/USD",
-      "cas": "2026-12-11T11:41:57.436Z",
-      "zdroje": {
-        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
-        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      "nazov": "Bitcoin",
+      "nazov_en": "Bitcoin",
+      "vestba": "bokom",
+      "nadpis": "65 000 až 170 000 $ (predikcie na rok 2026)",
+      "nadpis_en": "$65,000 to $170,000 (2026 predictions)",
+      "najnovsiZdrojDni": 367,
+      "analytici": [
+        {
+          "meno": "JPMorgan",
+          "ciel": "150 000 – 170 000 $",
+          "koniec": "2026",
+          "datum": "2025-12-09",
+          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts",
+          "ciel_en": "$150,000 – $170,000"
+        },
+        {
+          "meno": "Standard Chartered",
+          "ciel": "150 000 $",
+          "koniec": "2026",
+          "datum": "2025-12-09",
+          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts",
+          "ciel_en": "$150,000"
+        },
+        {
+          "meno": "Citigroup",
+          "ciel": "143 000 $",
+          "koniec": "2026",
+          "datum": "2025-12-09",
+          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts",
+          "ciel_en": "$143,000"
+        },
+        {
+          "meno": "Fidelity (J. Timmer)",
+          "ciel": "65 000 – 75 000 $",
+          "koniec": "2026",
+          "datum": "2025-12-09",
+          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts",
+          "ciel_en": "$65,000 – $75,000"
+        }
+      ],
+      "dovod": {
+        "sk": "JPMorgan a Standard Chartered čakali rast cez prítok peňazí do ETF, Fidelity naopak 2026 ako rok konsolidácie. Všetko sú predikcie z decembra 2025.",
+        "en": "JPMorgan and Standard Chartered expected gains via ETF inflows, while Fidelity called 2026 a consolidation year. All of these are December 2025 predictions."
       },
-      "volatilitaStav": {
-        "sk": "DÁŽĎ",
-        "en": "RAIN"
+      "hacik": {
+        "sk": "Zastarané. Nenašiel som čerstvé predikcie od týchto bánk, tak ich nevydávam za aktuálne.",
+        "en": "Out of date. I found no fresh predictions from these banks, so I do not pass them off as current."
       },
-      "text": {
-        "sk": "Učenie sa v tomto prostredí pripomína kormidlovanie lode po divokom, rozbúrenom oceáne. Vlny narážajú z nečakaných strán a tma vyvoláva neustály nepokoj. Každý náhly poryv vetra preveruje schopnosť udržať rovnováhu. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "Learning in this environment resembles steering a ship across a wild, raging ocean. Waves crash from unexpected sides and the darkness creates constant unease. Every sudden gust of wind tests the ability to maintain balance. This is not a recommendation, just a metaphor for learning."
-      },
-      "metafora": {
-        "sk": "Učenie sa v tomto prostredí pripomína kormidlovanie lode po divokom, rozbúrenom oceáne. Vlny narážajú z nečakaných strán a tma vyvoláva neustály nepokoj. Každý náhly poryv vetra preveruje schopnosť udržať rovnováhu.",
-        "en": "Learning in this environment resembles steering a ship across a wild, raging ocean. Waves crash from unexpected sides and the darkness creates constant unease. Every sudden gust of wind tests the ability to maintain balance."
-      },
-      "pocit": {
-        "sk": "STRACH",
-        "en": "FEAR"
-      }
+      "overene": "2026-12-07",
+      "fallback": true
     },
     {
       "symbol": "EUR/USD",
-      "cas": "2026-12-11T11:41:57.436Z",
-      "zdroje": {
-        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
-        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      "nazov": "EUR/USD",
+      "nazov_en": "EUR/USD",
+      "vestba": "bokom",
+      "nadpis": "1,20 až 1,25",
+      "nadpis_en": "1.20 to 1.25",
+      "najnovsiZdrojDni": 163,
+      "analytici": [
+        {
+          "meno": "MUFG",
+          "ciel": "1,20",
+          "koniec": "2027",
+          "datum": "2026-07-01",
+          "zdrojUrl": "https://investinglive.com/centralbank/mufg-sees-euro-rallying-to-120-against-dollar-by-2027-as-ecb-nears-rate-peak-20260701/",
+          "ciel_en": "1.20",
+          "poznamka": {
+            "sk": "overené len podľa titulku článku",
+            "en": "verified from the article headline only"
+          }
+        },
+        {
+          "meno": "ING",
+          "ciel": "1,22 – 1,25",
+          "koniec": "2026",
+          "datum": "2025-08-20",
+          "zdrojUrl": "https://think.ing.com/articles/eur-usd-our-latest-views",
+          "ciel_en": "1.22 – 1.25"
+        }
+      ],
+      "dovod": {
+        "sk": "MUFG čaká euro k 1,20 do 2027, keď ECB dosiahne vrchol sadzieb. ING čakalo 1,22 až 1,25 do konca 2026 pre znižovanie sadzieb Fedom a nemecké výdavky.",
+        "en": "MUFG sees the euro at 1.20 by 2027 as the ECB nears its rate peak. ING expected 1.22 to 1.25 by end-2026 on Fed cuts and German spending."
       },
-      "volatilitaStav": {
-        "sk": "BÚRKA",
-        "en": "STORM"
+      "hacik": {
+        "sk": "Zastarané. MUFG je z júla 2026 a ING z augusta 2025.",
+        "en": "Out of date. MUFG is from July 2026 and ING from August 2025."
       },
-      "text": {
-        "sk": "Štúdium tohto trhu je ako chôdza cez hustý les počas víchrice. Kmeňmi stromov trhá silný víchor a nepokojný hukot šíri napätie. Pozorovateľ musí sledovať len okamžitý chaos bez nádeje na skutočný pokoj. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "Studying this market is like walking through a dense forest during a gale. Strong winds shake the tree trunks and a restless roar spreads tension. The observer must watch only the immediate chaos without hope of real calm. This is not a recommendation, just a metaphor for learning."
-      },
-      "metafora": {
-        "sk": "Štúdium tohto trhu je ako chôdza cez hustý les počas víchrice. Kmeňmi stromov trhá silný víchor a nepokojný hukot šíri napätie. Pozorovateľ musí sledovať len okamžitý chaos bez nádeje na skutočný pokoj.",
-        "en": "Studying this market is like walking through a dense forest during a gale. Strong winds shake the tree trunks and a restless roar spreads tension. The observer must watch only the immediate chaos without hope of real calm."
-      },
-      "pocit": {
-        "sk": "STRACH",
-        "en": "FEAR"
-      }
-    },
-    {
-      "symbol": "XAU/USD",
-      "cas": "2026-12-11T11:41:57.436Z",
-      "zdroje": {
-        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
-        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
-      },
-      "volatilitaStav": {
-        "sk": "BÚRKA",
-        "en": "STORM"
-      },
-      "text": {
-        "sk": "Pozorovanie tohto pohybu pripomína sledovanie divokého hromobitia nad otvorenou krajinou. Blesky nepredvídateľne presekávajú tmavé mraky a dunenie udržiava mysel v stave neustálej ostražitosti. Živelná energia nedáva žiadny priestor na oddych. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "Observing this movement resembles watching a wild thunderstorm over an open landscape. Lightning unpredictably cuts through dark clouds and the rumbling keeps the mind in a state of constant alertness. Elemental energy leaves no space for rest. This is not a recommendation, just a metaphor for learning."
-      },
-      "metafora": {
-        "sk": "Pozorovanie tohto pohybu pripomína sledovanie divokého hromobitia nad otvorenou krajinou. Blesky nepredvídateľne presekávajú tmavé mraky a dunenie udržiava mysel v stave neustálej ostražitosti. Živelná energia nedáva žiadny priestor na oddych.",
-        "en": "Observing this movement resembles watching a wild thunderstorm over an open landscape. Lightning unpredictably cuts through dark clouds and the rumbling keeps the mind in a state of constant alertness. Elemental energy leaves no space for rest."
-      },
-      "pocit": {
-        "sk": "STRACH",
-        "en": "FEAR"
-      }
-    },
-    {
-      "symbol": "SPY",
-      "cas": "2026-12-11T11:41:57.436Z",
-      "zdroje": {
-        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
-        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
-      },
-      "volatilitaStav": {
-        "sk": "BÚRKA",
-        "en": "STORM"
-      },
-      "text": {
-        "sk": "Učenie sa na tomto mieste pripomína plavbu po divokej reke plnej nebezpečných vírov. Voda neustále strieka a dravý prúd hádže plavidlo zo strany na stranu. Človek vníma len bezprostrednú turbulenciu a hroziace nebezpečenstvo. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "Learning in this place resembles navigating a wild river full of dangerous whirlpools. Water constantly splashes and the fierce current tosses the craft from side to side. One perceives only immediate turbulence and looming danger. This is not a recommendation, just a metaphor for learning."
-      },
-      "metafora": {
-        "sk": "Učenie sa na tomto mieste pripomína plavbu po divokej reke plnej nebezpečných vírov. Voda neustále strieka a dravý prúd hádže plavidlo zo strany na stranu. Človek vníma len bezprostrednú turbulenciu a hroziace nebezpečenstvo.",
-        "en": "Learning in this place resembles navigating a wild river full of dangerous whirlpools. Water constantly splashes and the fierce current tosses the craft from side to side. One perceives only immediate turbulence and looming danger."
-      },
-      "pocit": {
-        "sk": "STRACH",
-        "en": "FEAR"
-      }
-    },
-    {
-      "symbol": "QQQ",
-      "cas": "2026-12-11T11:41:57.436Z",
-      "zdroje": {
-        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
-        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
-      },
-      "volatilitaStav": {
-        "sk": "DÁŽĎ",
-        "en": "RAIN"
-      },
-      "text": {
-        "sk": "Sledovanie tohto nepokoja pripomína státie v stredobode silnej púštnej búrky. Zvírený piesok slepí zrak a neustále nárazy vetra vyvolávajú hlbokú úzkosť. Udržať jasnú mysel vyžaduje obrovské úsilie v celom tomto chaose. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "Watching this restlessness resembles standing in the center of a severe sandstorm. Swirling sand blinds the eyes and constant gusts of wind cause deep anxiety. Keeping a clear mind requires immense effort in all this chaos. This is not a recommendation, just a metaphor for learning."
-      },
-      "metafora": {
-        "sk": "Sledovanie tohto nepokoja pripomína státie v stredobode silnej púštnej búrky. Zvírený piesok slepí zrak a neustále nárazy vetra vyvolávajú hlbokú úzkosť. Udržať jasnú mysel vyžaduje obrovské úsilie v celom tomto chaose.",
-        "en": "Watching this restlessness resembles standing in the center of a severe sandstorm. Swirling sand blinds the eyes and constant gusts of wind cause deep anxiety. Keeping a clear mind requires immense effort in all this chaos."
-      },
-      "pocit": {
-        "sk": "STRACH",
-        "en": "FEAR"
-      }
+      "overene": "2026-12-07",
+      "fallback": true
     }
   ],
   "cards": [

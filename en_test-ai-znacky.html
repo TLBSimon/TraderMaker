@@ -128,45 +128,38 @@ pre{margin-top:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,
     } else row('bad', name + ': fallback', T.fbBad + JSON.stringify(j.fallback));
   }
 
-  var marketDatum = null, marketSymbols = null, marketVol = {};
+  var marketDatum = null;
 
-  /* ================= karty (obsah sa nezobrazuje, len výsledky) ================= */
-  var POCIT = {sk:['KĽUD','NEISTOTA','STRACH'], en:['CALM','UNCERTAINTY','FEAR']};
-  var VSTAV = {sk:['KĽUD','OBLAK','DÁŽĎ','BÚRKA'], en:['CALM','CLOUD','RAIN','STORM']};
-  var BAD_WORDS = /\b(strong\s+)?(buy|sell)\b|vstup|výstup|cenov(ý|ého) cieľ|predpove[ďd]\S* cen|price target|price (forecast|prediction)|\b(entry|exit)\b/i;
+  /* ================= karty analytikov (obsah sa nezobrazuje, len výsledky) ================= */
+  var SYMB = ['XAU','SPX','BRENT','BTC/USD','EUR/USD'];
+  function nums(s){ return (String(s||'').replace(/\([^)]*\)/g,'').match(/\d{1,3}(?:[ \u00a0]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g)||[]).map(function(x){ return Number(x.replace(/[ \u00a0]/g,'').replace(',','.')); }); }
   function checkKarty(j){
-    if(!Array.isArray(j.karty)){ row('bad', 'karty', 'the karty array is missing'); return; }
-    if(j.kartyFallback === true) row('warn', 'karty: fallback', 'yesterday’s cards will be shown');
-    if(marketSymbols === null) row('info', 'karty: count', j.karty.length + ' · ' + T.refNoMarket);
-    else row(marketSymbols.length > 0 && j.karty.length === marketSymbols.length ? 'ok' : 'bad', 'karty: count', j.karty.length + ' / ' + marketSymbols.length);
-    var seen = {};
-    j.karty.forEach(function(c, i){
-      c = c || {};
-      var known = marketSymbols && marketSymbols.indexOf(c.symbol) !== -1;
-      var name = 'karty[' + i + ']' + (known ? ' ' + c.symbol : ''), errs = [];
-      if(marketSymbols && (!known || seen[c.symbol])) errs.push('symbol does not match market-state');
-      seen[c.symbol] = true;
-      ['sk','en'].forEach(function(l){
-        var tx = (c.text && typeof c.text[l] === 'string') ? c.text[l].trim() : '';
-        if(!tx){ errs.push(l + ': ' + T.empty); return; }
-        if(tx.slice(-CLOSE[l].length) !== CLOSE[l]) errs.push(l + ': ' + T.close);
-        if(BAD_WORDS.test(tx)) errs.push(l + ': ' + T.words);
-        if(/\d/.test(tx)) errs.push(l + ': contains digits');
-        if(!c.pocit || POCIT[l].indexOf(c.pocit[l]) === -1) errs.push(l + ': wrong or missing feeling');
+    if(!Array.isArray(j.karty)){ row('bad','karty','the karty array is missing'); return; }
+    row(j.karty.length===SYMB.length?'ok':'bad','karty: count', j.karty.length+' / '+SYMB.length);
+    var run=String(j.updatedAt||'').slice(0,10);
+    j.karty.forEach(function(c,i){
+      c=c||{}; var errs=[], an=Array.isArray(c.analytici)?c.analytici:[];
+      var name='karty['+i+']'+(SYMB.indexOf(c.symbol)!==-1?' '+c.symbol:'');
+      if(SYMB.indexOf(c.symbol)===-1) errs.push('symbol');
+      if(!an.length) errs.push('no analyst');
+      if(an.some(function(a){ return !/^https:\/\/\S+$/.test(a.zdrojUrl||''); })) errs.push('missing link');
+      if(an.some(function(a){ return !isoDay(a.datum)||age(a.datum)<0; })) errs.push('bad date');
+      if(an.some(function(a){ return !a.meno||!a.ciel||!/^20\d\d$/.test(a.koniec||''); })) errs.push('meno / ciel / koniec');
+      ['dovod','hacik'].forEach(function(k){
+        if(!c[k]||!c[k].sk||!c[k].en) errs.push(k);
+        else if(/\bBUY\b|\bSELL\b|[Ss]trong ([Bb]uy|[Ss]ell)/.test(c[k].sk+' '+c[k].en)) errs.push(k+': '+T.words);
       });
-      var v = marketVol[c.symbol];
-      if(j.kartyFallback !== true && typeof v === 'number'){
-        var i2 = v <= 25 ? 0 : v <= 50 ? 1 : 2;
-        if(!c.pocit || c.pocit.sk !== POCIT.sk[i2] || c.pocit.en !== POCIT.en[i2]) errs.push('feeling does not match volatility');
-      }
-      if(!c.cas || isNaN(Date.parse(c.cas))) errs.push('cas');
-      ['sk','en'].forEach(function(l){
-        var z = c.zdroje && c.zdroje[l], vs = c.volatilitaStav && c.volatilitaStav[l];
-        if(typeof z !== 'string' || !z || /\d/.test(z)) errs.push(l + ': zdroje');
-        if(VSTAV[l].indexOf(vs) === -1) errs.push(l + ': volatilitaStav');
-        else if(j.kartyFallback !== true && typeof v === 'number' && vs !== VSTAV[l][v <= 25 ? 0 : v <= 50 ? 1 : v <= 75 ? 2 : 3]) errs.push(l + ': volatility state does not match');
-      });
-      row(errs.length ? 'bad' : 'ok', name, errs.length ? errs.join(', ') : 'closing sentence, words, no digits, feeling and symbol are fine');
+      var all=[]; an.forEach(function(a){ all=all.concat(nums(a.ciel)); });
+      var title=String(c.nadpis||''), years=title.match(/20\d\d/g)||[];
+      var inTitle=nums(title.replace(/\([^)]*\)/g,'').replace(/20\d\d/g,''));
+      if(!inTitle.length || inTitle.some(function(n){ return all.indexOf(n)===-1; }) || years.some(function(y){ return !an.some(function(a){ return a.koniec===y; }); })) errs.push('headline does not match analysts');
+      if(['hore','dole','bokom'].indexOf(c.vestba)===-1) errs.push('vestba');
+      var newest=an.reduce(function(m,a){ return a.datum>m?a.datum:m; },'');
+      if(isoDay(run)&&newest&&Math.abs((Date.parse(run)-Date.parse(newest))/864e5-c.najnovsiZdrojDni)>1) errs.push('najnovsiZdrojDni');
+      if(!isoDay(c.overene)) errs.push('overene');
+      else if(!c.fallback&&isoDay(run)&&Math.abs(Date.parse(run)-Date.parse(c.overene))/864e5>1) errs.push('old card shown as fresh');
+      var st=errs.length?'bad':c.fallback?'warn':'ok';
+      row(st,name,errs.length?errs.join(', '):(c.fallback?'older card, not updated, since '+c.overene:'analysts with link and date, reason, catch and headline are fine'));
     });
   }
 
@@ -188,10 +181,6 @@ pre{margin-top:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,
       else row('bad', 'market-state.json: verejne', T.pubBad + JSON.stringify(j.verejne));
 
       fallbackChecks('market-state.json', j, T.fbMarket);
-
-      var rz = j.sellBuy && j.sellBuy.rozpisPoSymboloch;
-      marketSymbols = Array.isArray(rz) ? rz.map(function(r){ return r.symbol; }) : null;
-      (Array.isArray(rz) ? rz : []).forEach(function(r){ marketVol[r.symbol] = r.volatilita; });
 
       var miss = [];
       if(!j.volatilita || typeof j.volatilita.uroven !== 'number' || j.volatilita.uroven < 0 || j.volatilita.uroven > 100) miss.push('volatilita.uroven');
@@ -277,7 +266,7 @@ pre{margin-top:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,
       row(arch && label && newJs && !oldJs ? 'ok' : 'bad', T.cardsHidden, arch && label && newJs && !oldJs ? T.cardsHiddenOk : T.cardsHiddenBad + JSON.stringify({archiv:arch, nadpis:label, novySkript:newJs, staryskript:oldJs}));
       row(live ? 'bad' : 'ok', T.liveCheck, live ? T.liveBad : T.liveOk);
       var kk = h.indexOf('id="vesKarty"') !== -1 && h.indexOf('renderKarty') !== -1;
-      row(kk ? 'ok' : 'bad', 'vestica.html: today’s cards', kk ? 'OK' : 'section is missing');
+      row(kk ? 'ok' : 'bad', 'vestica.html: analyst cards', kk ? 'OK' : 'section is missing');
       var badge = h.indexOf(EN ? 'LEARNING MODE - 15 min' : 'UČEBNÝ REŽIM - 15 min') !== -1;
       row(badge ? 'ok' : 'bad', T.badgeCheck, badge ? T.badgeOk : T.badgeBad);
     }).catch(function(e){ row('bad', T.cardsHidden, T.loadErr + SRC_PAGE + ' · ' + e.message); });

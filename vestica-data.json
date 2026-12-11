@@ -1,1 +1,230 @@
-{"cards":[{"datum":"2026-12-10","metafora":{"en":"Yesterday was like still water. It was enough to wait until it settles.","sk":"Včerajší deň bol ako tichá voda. Stačilo počkať, kým sa usadí."},"pocit":{"en":"CALM","sk":"KĽUD"},"poznamka":"Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.","text":{"en":"Yesterday was like still water. It was enough to wait until it settles. This is not a recommendation, just a metaphor for learning.","sk":"Včerajší deň bol ako tichá voda. Stačilo počkať, kým sa usadí. Toto nie je odporúčanie, len metafora na učenie."}},{"datum":"2026-12-09","metafora":{"en":"The day was like wind in the treetops. It moved, but broke nothing. It was enough to stay grounded.","sk":"Deň bol ako vietor v korunách stromov. Hýbal sa, ale nič nezlomil. Stačilo zostať pri zemi."},"pocit":{"en":"UNCERTAINTY","sk":"NEISTOTA"},"poznamka":"Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.","text":{"en":"The day was like wind in the treetops. It moved, but broke nothing. It was enough to stay grounded. This is not a recommendation, just a metaphor for learning.","sk":"Deň bol ako vietor v korunách stromov. Hýbal sa, ale nič nezlomil. Stačilo zostať pri zemi. Toto nie je odporúčanie, len metafora na učenie."}},{"datum":"2026-12-08","metafora":{"en":"The morning was foggy, the afternoon clearer. Not every day has to be clear from the morning. Just wait for a moment of clarity.","sk":"Ráno bolo hmlisté, popoludnie jasnejšie. Nie každý deň musí byť jasný od rána. Stačí počkať na chvíľu jasu."},"pocit":{"en":"CALM","sk":"KĽUD"},"poznamka":"Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.","text":{"en":"The morning was foggy, the afternoon clearer. Not every day has to be clear from the morning. Just wait for a moment of clarity. This is not a recommendation, just a metaphor for learning.","sk":"Ráno bolo hmlisté, popoludnie jasnejšie. Nie každý deň musí byť jasný od rána. Stačí počkať na chvíľu jasu. Toto nie je odporúčanie, len metafora na učenie."}},{"datum":"2026-12-07","metafora":{"en":"The day was like rain on a roof. It pounded, but the house stayed dry. It was enough not to open the door wide.","sk":"Deň bol ako dážď na streche. Búchal, ale dom ostal suchý. Stačilo neotvárať dvere dokorán."},"pocit":{"en":"FEAR","sk":"STRACH"},"poznamka":"Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.","text":{"en":"The day was like rain on a roof. It pounded, but the house stayed dry. It was enough not to open the door wide. This is not a recommendation, just a metaphor for learning.","sk":"Deň bol ako dážď na streche. Búchal, ale dom ostal suchý. Stačilo neotvárať dvere dokorán. Toto nie je odporúčanie, len metafora na učenie."}},{"datum":"2026-12-06","metafora":{"en":"The day was like sun after rain. Everything shone, but nothing hurried. It was enough to look outside.","sk":"Deň bol ako slnko po daždi. Všetko sa lesklo, ale nič sa neponáhľalo. Stačilo sa pozrieť von."},"pocit":{"en":"CALM","sk":"KĽUD"},"poznamka":"Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.","text":{"en":"The day was like sun after rain. Everything shone, but nothing hurried. It was enough to look outside. This is not a recommendation, just a metaphor for learning.","sk":"Deň bol ako slnko po daždi. Všetko sa lesklo, ale nič sa neponáhľalo. Stačilo sa pozrieť von. Toto nie je odporúčanie, len metafora na učenie."}}],"denna":{"datum":"2026-12-11","marketStateRef":"2026-12-11","metafora":{"en":"Today is like a cloud over a garden. Nothing is in a hurry, everything is just drifting. Just watch and let it breathe.","sk":"Dnešný deň je ako oblak nad záhradou. Nič sa neponáhľa, všetko sa len prevaľuje. Stačí pozorovať a nechať to dýchať."},"pocit":{"en":"UNCERTAINTY","sk":"NEISTOTA"},"text":{"en":"Today is like a cloud over a garden. Nothing is in a hurry, everything is just drifting. Just watch and let it breathe. This is not a recommendation, just a metaphor for learning.","sk":"Dnešný deň je ako oblak nad záhradou. Nič sa neponáhľa, všetko sa len prevaľuje. Stačí pozorovať a nechať to dýchať. Toto nie je odporúčanie, len metafora na učenie."}},"fallback":false,"maxFreshDays":2,"model":"gemini-3.6-flash","staleDays":3,"updated":"2026-12-11","updatedAt":"2026-12-11T06:00:00.000Z","zdroj":"Gemini + Twelve Data"}
+{
+  "updatedAt": "2026-12-11T06:00:00.000Z",
+  "zdroj": "Gemini + Twelve Data",
+  "model": "gemini-3.6-flash",
+  "fallback": false,
+  "kartyDatum": "2026-12-11",
+  "denna": {
+    "datum": "2026-12-11",
+    "marketStateRef": "2026-12-11",
+    "metafora": {
+      "en": "Today is like a cloud over a garden. Nothing is in a hurry, everything is just drifting. Just watch and let it breathe.",
+      "sk": "Dnešný deň je ako oblak nad záhradou. Nič sa neponáhľa, všetko sa len prevaľuje. Stačí pozorovať a nechať to dýchať."
+    },
+    "pocit": {
+      "en": "UNCERTAINTY",
+      "sk": "NEISTOTA"
+    },
+    "text": {
+      "en": "Today is like a cloud over a garden. Nothing is in a hurry, everything is just drifting. Just watch and let it breathe. This is not a recommendation, just a metaphor for learning.",
+      "sk": "Dnešný deň je ako oblak nad záhradou. Nič sa neponáhľa, všetko sa len prevaľuje. Stačí pozorovať a nechať to dýchať. Toto nie je odporúčanie, len metafora na učenie."
+    }
+  },
+  "karty": [
+    {
+      "symbol": "BTC/USD",
+      "cas": "2026-12-11T05:00:00.000Z",
+      "zdroje": {
+        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
+        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      },
+      "volatilitaStav": {
+        "sk": "OBLAK",
+        "en": "CLOUD"
+      },
+      "text": {
+        "sk": "Dnes to pripomína loď na nepokojnej hladine. Paluba sa kolíše a pohľad hľadá pevný bod. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Today it resembles a boat on restless water. The deck sways and the eye looks for a steady point. This is not a recommendation, just a metaphor for learning."
+      },
+      "metafora": {
+        "sk": "Dnes to pripomína loď na nepokojnej hladine. Paluba sa kolíše a pohľad hľadá pevný bod.",
+        "en": "Today it resembles a boat on restless water. The deck sways and the eye looks for a steady point."
+      },
+      "pocit": {
+        "sk": "NEISTOTA",
+        "en": "UNCERTAINTY"
+      }
+    },
+    {
+      "symbol": "EUR/USD",
+      "cas": "2026-12-11T05:00:00.000Z",
+      "zdroje": {
+        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
+        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      },
+      "volatilitaStav": {
+        "sk": "OBLAK",
+        "en": "CLOUD"
+      },
+      "text": {
+        "sk": "Je to ako chodník v hmle. Kroky počuť, ale zákruta ešte nie je vidieť. Pomalá chôdza pomáha vnímať. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "It is like a path in the fog. You can hear footsteps, but the bend is not yet visible. Walking slowly helps you notice. This is not a recommendation, just a metaphor for learning."
+      },
+      "metafora": {
+        "sk": "Je to ako chodník v hmle. Kroky počuť, ale zákruta ešte nie je vidieť. Pomalá chôdza pomáha vnímať.",
+        "en": "It is like a path in the fog. You can hear footsteps, but the bend is not yet visible. Walking slowly helps you notice."
+      },
+      "pocit": {
+        "sk": "NEISTOTA",
+        "en": "UNCERTAINTY"
+      }
+    },
+    {
+      "symbol": "XAU/USD",
+      "cas": "2026-12-11T05:00:00.000Z",
+      "zdroje": {
+        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
+        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      },
+      "volatilitaStav": {
+        "sk": "OBLAK",
+        "en": "CLOUD"
+      },
+      "text": {
+        "sk": "Pripomína to plamienok v prievane. Mihá sa sem a tam. Chce to trpezlivé oko. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "It is like a small flame in a draught. It flickers this way and that. It takes a patient eye. This is not a recommendation, just a metaphor for learning."
+      },
+      "metafora": {
+        "sk": "Pripomína to plamienok v prievane. Mihá sa sem a tam. Chce to trpezlivé oko.",
+        "en": "It is like a small flame in a draught. It flickers this way and that. It takes a patient eye."
+      },
+      "pocit": {
+        "sk": "NEISTOTA",
+        "en": "UNCERTAINTY"
+      }
+    },
+    {
+      "symbol": "SPY",
+      "cas": "2026-12-11T05:00:00.000Z",
+      "zdroje": {
+        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
+        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      },
+      "volatilitaStav": {
+        "sk": "OBLAK",
+        "en": "CLOUD"
+      },
+      "text": {
+        "sk": "Podobá sa to na záhradu s premenlivým vánkom. Listy sa hýbu a vtáky ešte váhajú. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "It resembles a garden in a shifting breeze. The leaves move and the birds are still hesitating. This is not a recommendation, just a metaphor for learning."
+      },
+      "metafora": {
+        "sk": "Podobá sa to na záhradu s premenlivým vánkom. Listy sa hýbu a vtáky ešte váhajú.",
+        "en": "It resembles a garden in a shifting breeze. The leaves move and the birds are still hesitating."
+      },
+      "pocit": {
+        "sk": "NEISTOTA",
+        "en": "UNCERTAINTY"
+      }
+    },
+    {
+      "symbol": "QQQ",
+      "cas": "2026-12-11T05:00:00.000Z",
+      "zdroje": {
+        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
+        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      },
+      "volatilitaStav": {
+        "sk": "OBLAK",
+        "en": "CLOUD"
+      },
+      "text": {
+        "sk": "Je to ako jazero, na ktorom sa krížia drobné vlnky. Obraz na hladine sa skladá a rozpadá. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "It is like a lake where small ripples cross. The reflection forms and breaks apart. This is not a recommendation, just a metaphor for learning."
+      },
+      "metafora": {
+        "sk": "Je to ako jazero, na ktorom sa krížia drobné vlnky. Obraz na hladine sa skladá a rozpadá.",
+        "en": "It is like a lake where small ripples cross. The reflection forms and breaks apart."
+      },
+      "pocit": {
+        "sk": "NEISTOTA",
+        "en": "UNCERTAINTY"
+      }
+    }
+  ],
+  "cards": [
+    {
+      "datum": "2026-12-10",
+      "metafora": {
+        "en": "Yesterday was like still water. It was enough to wait until it settles.",
+        "sk": "Včerajší deň bol ako tichá voda. Stačilo počkať, kým sa usadí."
+      },
+      "pocit": {
+        "en": "CALM",
+        "sk": "KĽUD"
+      },
+      "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.",
+      "text": {
+        "en": "Yesterday was like still water. It was enough to wait until it settles. This is not a recommendation, just a metaphor for learning.",
+        "sk": "Včerajší deň bol ako tichá voda. Stačilo počkať, kým sa usadí. Toto nie je odporúčanie, len metafora na učenie."
+      }
+    },
+    {
+      "datum": "2026-12-09",
+      "metafora": {
+        "en": "The day was like wind in the treetops. It moved, but broke nothing. It was enough to stay grounded.",
+        "sk": "Deň bol ako vietor v korunách stromov. Hýbal sa, ale nič nezlomil. Stačilo zostať pri zemi."
+      },
+      "pocit": {
+        "en": "UNCERTAINTY",
+        "sk": "NEISTOTA"
+      },
+      "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.",
+      "text": {
+        "en": "The day was like wind in the treetops. It moved, but broke nothing. It was enough to stay grounded. This is not a recommendation, just a metaphor for learning.",
+        "sk": "Deň bol ako vietor v korunách stromov. Hýbal sa, ale nič nezlomil. Stačilo zostať pri zemi. Toto nie je odporúčanie, len metafora na učenie."
+      }
+    },
+    {
+      "datum": "2026-12-08",
+      "metafora": {
+        "en": "The morning was foggy, the afternoon clearer. Not every day has to be clear from the morning. Just wait for a moment of clarity.",
+        "sk": "Ráno bolo hmlisté, popoludnie jasnejšie. Nie každý deň musí byť jasný od rána. Stačí počkať na chvíľu jasu."
+      },
+      "pocit": {
+        "en": "CALM",
+        "sk": "KĽUD"
+      },
+      "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.",
+      "text": {
+        "en": "The morning was foggy, the afternoon clearer. Not every day has to be clear from the morning. Just wait for a moment of clarity. This is not a recommendation, just a metaphor for learning.",
+        "sk": "Ráno bolo hmlisté, popoludnie jasnejšie. Nie každý deň musí byť jasný od rána. Stačí počkať na chvíľu jasu. Toto nie je odporúčanie, len metafora na učenie."
+      }
+    },
+    {
+      "datum": "2026-12-07",
+      "metafora": {
+        "en": "The day was like rain on a roof. It pounded, but the house stayed dry. It was enough not to open the door wide.",
+        "sk": "Deň bol ako dážď na streche. Búchal, ale dom ostal suchý. Stačilo neotvárať dvere dokorán."
+      },
+      "pocit": {
+        "en": "FEAR",
+        "sk": "STRACH"
+      },
+      "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.",
+      "text": {
+        "en": "The day was like rain on a roof. It pounded, but the house stayed dry. It was enough not to open the door wide. This is not a recommendation, just a metaphor for learning.",
+        "sk": "Deň bol ako dážď na streche. Búchal, ale dom ostal suchý. Stačilo neotvárať dvere dokorán. Toto nie je odporúčanie, len metafora na učenie."
+      }
+    },
+    {
+      "datum": "2026-12-06",
+      "metafora": {
+        "en": "The day was like sun after rain. Everything shone, but nothing hurried. It was enough to look outside.",
+        "sk": "Deň bol ako slnko po daždi. Všetko sa lesklo, ale nič sa neponáhľalo. Stačilo sa pozrieť von."
+      },
+      "pocit": {
+        "en": "CALM",
+        "sk": "KĽUD"
+      },
+      "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.",
+      "text": {
+        "en": "The day was like sun after rain. Everything shone, but nothing hurried. It was enough to look outside. This is not a recommendation, just a metaphor for learning.",
+        "sk": "Deň bol ako slnko po daždi. Všetko sa lesklo, ale nič sa neponáhľalo. Stačilo sa pozrieť von. Toto nie je odporúčanie, len metafora na učenie."
+      }
+    }
+  ],
+  "maxFreshDays": 2,
+  "staleDays": 3,
+  "updated": "2026-12-11"
+}

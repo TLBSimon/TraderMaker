@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI labels test | TraderMaker</title>
+<style>
+:root{--bg:#070E1A;--ink:#EDE8DC;--muted:#9aa1b5;--gold:#E8B923;--ok:#34D399;--warn:#F59E0B;--bad:#F43F5E;--info:#38BDF8;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--sans);line-height:1.55;padding:24px 16px 60px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+h1{font:700 clamp(24px,6vw,34px) Georgia,serif;color:var(--gold)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-flex;padding:4px 12px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font:700 12px var(--sans);letter-spacing:.08em}
+.lead{margin-top:8px;color:var(--muted);font-size:14px}
+.lang{margin-top:10px;font-size:13px}
+h2{margin-top:30px;font:700 13px var(--sans);letter-spacing:.12em;color:var(--gold)}
+.sum{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.15);font-weight:700}
+.sum.ok{border-color:var(--ok);color:var(--ok)}.sum.warn{border-color:var(--warn);color:var(--warn)}.sum.bad{border-color:var(--bad);color:var(--bad)}
+table{width:100%;margin-top:10px;border-collapse:collapse;font-size:14px}
+td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+td:first-child{width:92px}
+td:nth-child(2){width:34%;font-weight:600}
+td:last-child{color:#c7cad6;word-break:break-word}
+.st{display:inline-block;min-width:70px;text-align:center;padding:2px 8px;border-radius:999px;font:700 11px var(--sans);letter-spacing:.06em;color:#070E1A}
+.st.ok{background:var(--ok)}.st.warn{background:var(--warn)}.st.bad{background:var(--bad)}.st.info{background:var(--info)}
+pre{margin-top:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font:12.5px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:520px;overflow:auto}
+.note{margin-top:8px;font-size:13px;color:var(--muted)}
+.warnbox{margin-top:16px;padding:12px 16px;border:1px dashed var(--warn);border-radius:12px;font-size:14px}
+@media(max-width:560px){td:nth-child(2){width:auto}td{display:block;width:auto!important;border:0;padding:3px 4px}tr{display:block;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><h1>AI labels test</h1><span class="badge">LEARNING MODE - 15 min</span></div>
+  <p class="lead">Test page, not in the navigation. It checks market-state.json and the daily prophecy from vestica-data.json. No keys, no prices.</p>
+  <p class="lang"><a href="/test-ai-znacky.html">SK</a> · <a href="/en/test-ai-znacky.html" aria-current="true">EN</a> · <a href="/en/pocasie.html">Weather</a> · <a href="/en/vestica.html">Fortune Teller</a></p>
+  <div class="warnbox">Note: MARKET_STATE_PUBLIC = false (verejne: false) only hides the data in the UI. The file /data/market-state.json is still public and anyone can open it, just as this page reads it.</div>
+
+  <div class="sum" id="sum">…</div>
+
+  <h2>CHECKS</h2>
+  <table><tbody id="checks"></tbody></table>
+
+  <h2>RAW CONTENT OF data/market-state.json</h2>
+  <p class="note">Fields that look like a price or a key are replaced with [hidden].</p>
+  <pre id="rawMarket">…</pre>
+
+  <h2>vestica-data.json: DENNA + META (WITHOUT cards[])</h2>
+  <p class="note">cards[] are deliberately not shown here. They are old predictions; on the Fortune Teller they only appear in the collapsed archive.</p>
+  <pre id="rawDenna">…</pre>
+</div>
+
+<script>
+/* ============================================================
+   TESTOVACIA STRÁNKA AI ZNAČIEK. Nie je v navigácii, je len na test.
+   Číta: data/market-state.json, vestica-data.json (len denna + meta, nie cards[]), vestica.html (kontrola archívu).
+   Žiadne kľúče, žiadne ceny: polia, ktoré vyzerajú ako cena alebo kľúč, sú v náhľade skryté.
+   ============================================================ */
+(function(){
+  'use strict';
+  var EN = document.documentElement.lang === 'en';
+  var P = EN ? '../' : '';
+  var SRC_M = P + 'data/market-state.json', SRC_V = P + 'vestica-data.json', SRC_PAGE = 'vestica.html';
+  var CLOSE = {sk:'Toto nie je odporúčanie, len metafora na učenie.', en:'This is not a recommendation, just a metaphor for learning.'};
+  var T = {"st": {"ok": "OK", "info": "INFO", "warn": "CHECK", "bad": "ERROR"}, "hidden": "[hidden]", "loaded": "loaded: ", "loadErr": "cannot be loaded: ", "keys": "keys", "noKeys": "no keys or tokens", "keysFound": "FOUND key-like fields (hidden in preview): ", "prices": "prices", "noPrices": "no price-like fields", "pricesFound": "price-like fields (hidden in preview, the UI does not show them): ", "vsToday": "today is ", "today": "today", "yesterday": "yesterday (1 day)", "daysOld": " days old", "future": "date is in the future", "noDate": "no date", "pubTrue": "the Weather UI shows the data", "pubFalse": "the Weather UI only shows \"Market state is being prepared.\", but the file is still public", "pubBad": "verejne is not true/false: ", "fbOn": "fallback is on, the UI shows:", "fbMarket": "\"Showing yesterday's data.\"", "fbVestica": "\"Showing yesterday's prophecy.\"", "fbNoDate": "fallbackDatum is missing", "fbLeft": "fallback is not true, but these flags are still in the file: ", "fbClean": "flags poznamka / poznamka_en / fallbackDatum are gone", "fbBad": "fallback is not true/false: ", "shape": "shape", "shapeOk": "all fields the Weather page needs are fine", "missing": "missing or invalid: ", "noDenna": "the denna block is missing, the Fortune Teller shows \"Today's prophecy is being prepared.\"", "empty": "empty", "close": "closing sentence", "closeOk": "present in the text", "closeMiss": "MISSING from the text (the UI adds it below): ", "words": "forbidden words", "wordsOk": "no BUY/SELL, entry, exit or price target", "wordsBad": "text contains BUY/SELL or entry/exit/price target, the UI will not show it", "refNoMarket": "market-state.json did not load, not comparing", "refSame": "matches", "refDiff": "does not match the market state date", "noCards": "cards[] is empty", "newest": "newest source ", "cFresh": "fresh (≤ maxFreshDays)", "cOld": "older than maxFreshDays", "cStale": "out of date (> staleDays)", "archiveOnly": "archive only", "cardsHidden": "vestica.html: cards[] hidden as current prophecy", "cardsHiddenOk": "cards are only in the collapsed \"Archive - not the current prophecy\", the old live-cards script is gone", "cardsHiddenBad": "NO, check vestica.html: ", "liveCheck": "vestica.html: live prices", "liveOk": "no CoinGecko / Frankfurter calls", "liveBad": "the page still calls live prices", "badgeCheck": "vestica.html: badge", "badgeOk": "\"LEARNING MODE - 15 min\" is on the page", "badgeBad": "badge is missing", "sumOk": "Everything is fine.", "sumWarn": "Works, but something needs a look (CHECK).", "sumBad": "Something is wrong (ERROR). See the rows below."};
+
+  var rows = document.getElementById('checks'), worst = 0, RANK = {ok:0, info:0, warn:1, bad:2};
+  function row(st, label, detail){
+    worst = Math.max(worst, RANK[st]);
+    var tr = document.createElement('tr');
+    var a = document.createElement('td'), s = document.createElement('span'); s.className = 'st ' + st; s.textContent = T.st[st]; a.appendChild(s);
+    var b = document.createElement('td'); b.textContent = label;
+    var c = document.createElement('td'); c.textContent = detail || '';
+    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); rows.appendChild(tr);
+    console[st === 'bad' ? 'error' : st === 'warn' ? 'warn' : 'info']('[TM test] ' + T.st[st] + ' · ' + label + (detail ? ' · ' + detail : ''));
+  }
+  function get(u, asText){
+    return fetch(u, {cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return asText ? r.text() : r.json();
+    });
+  }
+  function isoDay(v){ return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v); }
+  function todayIso(){ var d = new Date(), m = d.getMonth()+1, x = d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x; }
+  function age(v){ /* koľko dní je dátum starý voči dnešku (lokálny dátum prehliadača) */
+    if(!isoDay(v)) return null;
+    var a = v.slice(0,10).split('-'), b = todayIso().split('-');
+    return Math.round((Date.UTC(+b[0],+b[1]-1,+b[2]) - Date.UTC(+a[0],+a[1]-1,+a[2])) / 864e5);
+  }
+  function ageText(n){ return n === null ? T.noDate : n === 0 ? T.today : n === 1 ? T.yesterday : n < 0 ? T.future : n + T.daysOld; }
+
+  /* ---- skrytie cien a kľúčov v náhľade ---- */
+  var KEY_RE = /(api[_-]?key|apikey|secret|token|password|passwd|heslo|authorization|bearer)/i;
+  var KEYVAL_RE = /(AIza[0-9A-Za-z_\-]{20,}|sk-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,})/;
+  var PRICE_RE = /(price|cena|ceny|close|open|high|low|last|bid|ask|kurz|quote|ohlc|candle|svie)/i;
+  var TIME_KEYS = /^(poslednaSviecka|datum|aktualizovane|marketStateRef)$/;   // časové polia, nie ceny
+  function scrub(obj, path, found){
+    if(Array.isArray(obj)) return obj.map(function(v, i){ return scrub(v, path + '[' + i + ']', found); });
+    if(obj && typeof obj === 'object'){
+      var out = {};
+      Object.keys(obj).forEach(function(k){
+        var p = path ? path + '.' + k : k;
+        if(KEY_RE.test(k)){ found.keys.push(p); out[k] = T.hidden; return; }
+        if(PRICE_RE.test(k) && !/percent/i.test(k) && !TIME_KEYS.test(k)){ found.prices.push(p); out[k] = T.hidden; return; }
+        out[k] = scrub(obj[k], p, found);
+      });
+      return out;
+    }
+    if(typeof obj === 'string' && KEYVAL_RE.test(obj)){ found.keys.push(path); return T.hidden; }
+    return obj;
+  }
+  function show(id, obj){ document.getElementById(id).textContent = JSON.stringify(obj, null, 2); }
+
+  /* ---- spoločná kontrola fallback príznakov ---- */
+  function fallbackChecks(name, j, fbSentence){
+    var has = ['poznamka','poznamka_en','fallbackDatum'].filter(function(k){ return j[k] !== undefined; });
+    if(j.fallback === true){
+      row('warn', name + ': fallback', T.fbOn + ' ' + fbSentence + ' fallbackDatum=' + (j.fallbackDatum || '—') + ' · poznamka=' + (j.poznamka || '—') + ' · poznamka_en=' + (j.poznamka_en || '—'));
+      if(!isoDay(j.fallbackDatum)) row('warn', name + ': fallbackDatum', T.fbNoDate);
+    } else if(j.fallback === false || j.fallback === undefined){
+      if(has.length) row('warn', name + ': fallback', T.fbLeft + has.join(', '));
+      else row('ok', name + ': fallback', 'false · ' + T.fbClean);
+    } else row('bad', name + ': fallback', T.fbBad + JSON.stringify(j.fallback));
+  }
+
+  var marketDatum = null, marketSymbols = null, marketVol = {};
+
+  /* ================= karty (obsah sa nezobrazuje, len výsledky) ================= */
+  var POCIT = {sk:['KĽUD','NEISTOTA','STRACH'], en:['CALM','UNCERTAINTY','FEAR']};
+  var VSTAV = {sk:['KĽUD','OBLAK','DÁŽĎ','BÚRKA'], en:['CALM','CLOUD','RAIN','STORM']};
+  var BAD_WORDS = /\b(strong\s+)?(buy|sell)\b|vstup|výstup|cenov(ý|ého) cieľ|predpove[ďd]\S* cen|price target|price (forecast|prediction)|\b(entry|exit)\b/i;
+  function checkKarty(j){
+    if(!Array.isArray(j.karty)){ row('bad', 'karty', 'the karty array is missing'); return; }
+    if(j.kartyFallback === true) row('warn', 'karty: fallback', 'yesterday’s cards will be shown');
+    if(marketSymbols === null) row('info', 'karty: count', j.karty.length + ' · ' + T.refNoMarket);
+    else row(marketSymbols.length > 0 && j.karty.length === marketSymbols.length ? 'ok' : 'bad', 'karty: count', j.karty.length + ' / ' + marketSymbols.length);
+    var seen = {};
+    j.karty.forEach(function(c, i){
+      c = c || {};
+      var known = marketSymbols && marketSymbols.indexOf(c.symbol) !== -1;
+      var name = 'karty[' + i + ']' + (known ? ' ' + c.symbol : ''), errs = [];
+      if(marketSymbols && (!known || seen[c.symbol])) errs.push('symbol does not match market-state');
+      seen[c.symbol] = true;
+      ['sk','en'].forEach(function(l){
+        var tx = (c.text && typeof c.text[l] === 'string') ? c.text[l].trim() : '';
+        if(!tx){ errs.push(l + ': ' + T.empty); return; }
+        if(tx.slice(-CLOSE[l].length) !== CLOSE[l]) errs.push(l + ': ' + T.close);
+        if(BAD_WORDS.test(tx)) errs.push(l + ': ' + T.words);
+        if(/\d/.test(tx)) errs.push(l + ': contains digits');
+        if(!c.pocit || POCIT[l].indexOf(c.pocit[l]) === -1) errs.push(l + ': wrong or missing feeling');
+      });
+      var v = marketVol[c.symbol];
+      if(j.kartyFallback !== true && typeof v === 'number'){
+        var i2 = v <= 25 ? 0 : v <= 50 ? 1 : 2;
+        if(!c.pocit || c.pocit.sk !== POCIT.sk[i2] || c.pocit.en !== POCIT.en[i2]) errs.push('feeling does not match volatility');
+      }
+      if(!c.cas || isNaN(Date.parse(c.cas))) errs.push('cas');
+      ['sk','en'].forEach(function(l){
+        var z = c.zdroje && c.zdroje[l], vs = c.volatilitaStav && c.volatilitaStav[l];
+        if(typeof z !== 'string' || !z || /\d/.test(z)) errs.push(l + ': zdroje');
+        if(VSTAV[l].indexOf(vs) === -1) errs.push(l + ': volatilitaStav');
+        else if(j.kartyFallback !== true && typeof v === 'number' && vs !== VSTAV[l][v <= 25 ? 0 : v <= 50 ? 1 : v <= 75 ? 2 : 3]) errs.push(l + ': volatility state does not match');
+      });
+      row(errs.length ? 'bad' : 'ok', name, errs.length ? errs.join(', ') : 'closing sentence, words, no digits, feeling and symbol are fine');
+    });
+  }
+
+  /* ================= market-state.json ================= */
+  function checkMarket(){
+    return get(SRC_M).then(function(j){
+      row('ok', 'market-state.json', T.loaded + SRC_M);
+      var found = {keys:[], prices:[]};
+      show('rawMarket', scrub(j, '', found));
+      row(found.keys.length ? 'bad' : 'ok', 'market-state.json: ' + T.keys, found.keys.length ? T.keysFound + found.keys.join(', ') : T.noKeys);
+      row(found.prices.length ? 'warn' : 'ok', 'market-state.json: ' + T.prices, found.prices.length ? T.pricesFound + found.prices.join(', ') : T.noPrices);
+
+      marketDatum = isoDay(j.datum) ? j.datum.slice(0,10) : null;
+      var a = age(j.datum);
+      row(a === 0 ? 'ok' : (a === 1 ? 'warn' : 'bad'), 'market-state.json: datum', (j.datum || '—') + ' · ' + T.vsToday + todayIso() + ' · ' + ageText(a));
+
+      if(j.verejne === true) row('info', 'market-state.json: verejne', 'true · ' + T.pubTrue);
+      else if(j.verejne === false) row('info', 'market-state.json: verejne', 'false · ' + T.pubFalse);
+      else row('bad', 'market-state.json: verejne', T.pubBad + JSON.stringify(j.verejne));
+
+      fallbackChecks('market-state.json', j, T.fbMarket);
+
+      var rz = j.sellBuy && j.sellBuy.rozpisPoSymboloch;
+      marketSymbols = Array.isArray(rz) ? rz.map(function(r){ return r.symbol; }) : null;
+      (Array.isArray(rz) ? rz : []).forEach(function(r){ marketVol[r.symbol] = r.volatilita; });
+
+      var miss = [];
+      if(!j.volatilita || typeof j.volatilita.uroven !== 'number' || j.volatilita.uroven < 0 || j.volatilita.uroven > 100) miss.push('volatilita.uroven');
+      if(!j.volatilita || ['KĽUD','OBLAK','DÁŽĎ','BÚRKA'].indexOf(j.volatilita.stav) === -1) miss.push('volatilita.stav');
+      if(!j.volatilita || ['CALM','CLOUD','RAIN','STORM'].indexOf(j.volatilita.stav_en) === -1) miss.push('volatilita.stav_en');
+      if(!j.sellBuy || typeof j.sellBuy.buyPercent !== 'number') miss.push('sellBuy.buyPercent');
+      if(!j.sellBuy || typeof j.sellBuy.sellPercent !== 'number') miss.push('sellBuy.sellPercent');
+      if(!j.emocia || !j.emocia.sk || !j.emocia.en) miss.push('emocia.sk/en');
+      if(!j.zdroj) miss.push('zdroj');
+      if(typeof j.oneskorenieMinut !== 'number') miss.push('oneskorenieMinut');
+      row(miss.length ? 'bad' : 'ok', 'market-state.json: ' + T.shape, miss.length ? T.missing + miss.join(', ') : T.shapeOk);
+    }).catch(function(e){
+      row('bad', 'market-state.json', T.loadErr + SRC_M + ' · ' + e.message);
+      document.getElementById('rawMarket').textContent = T.loadErr + e.message;
+    });
+  }
+
+  /* ================= vestica-data.json ================= */
+  function checkVestica(){
+    return get(SRC_V).then(function(j){
+      row('ok', 'vestica-data.json', T.loaded + SRC_V);
+      var found = {keys:[], prices:[]};
+      scrub(j, '', found);
+      row(found.keys.length ? 'bad' : 'ok', 'vestica-data.json: ' + T.keys, found.keys.length ? T.keysFound + found.keys.join(', ') : T.noKeys);
+
+      /* náhľad: len meta + denna, nikdy cards[] */
+      var meta = {};
+      Object.keys(j).forEach(function(k){ if(k !== 'cards' && k !== 'karty') meta[k] = j[k]; });
+      show('rawDenna', scrub(meta, '', {keys:[], prices:[]}));
+
+      var d = j.denna;
+      if(!d || typeof d !== 'object'){ row('bad', 'vestica-data.json: denna', T.noDenna); }
+      else {
+        var a = age(d.datum);
+        row(a === 0 ? 'ok' : (a === 1 ? 'warn' : 'bad'), 'denna.datum', (d.datum || '—') + ' · ' + T.vsToday + todayIso() + ' · ' + ageText(a));
+        ['sk','en'].forEach(function(l){
+          var tx = d.text && d.text[l];
+          if(typeof tx !== 'string' || !tx.trim()) { row('bad', 'denna.text.' + l, T.empty); return; }
+          row(tx.indexOf(CLOSE[l]) !== -1 ? 'ok' : 'bad', 'denna.text.' + l + ': ' + T.close, tx.indexOf(CLOSE[l]) !== -1 ? T.closeOk : T.closeMiss + CLOSE[l]);
+          var bs = /\b(strong\s+)?(buy|sell)\b/i.test(tx) || /\b(vstup|výstup|cenový cieľ)\b/i.test(tx);
+          row(bs ? 'bad' : 'ok', 'denna.text.' + l + ': ' + T.words, bs ? T.wordsBad : T.wordsOk);
+          var pc = d.pocit && d.pocit[l];
+          row(pc ? 'ok' : 'warn', 'denna.pocit.' + l, pc || T.empty);
+        });
+        if(!isoDay(d.marketStateRef)) row('warn', 'denna.marketStateRef', T.empty);
+        else if(marketDatum === null) row('info', 'denna.marketStateRef', d.marketStateRef + ' · ' + T.refNoMarket);
+        else row(d.marketStateRef.slice(0,10) === marketDatum ? 'ok' : 'warn', 'denna.marketStateRef', d.marketStateRef + ' · market-state.json datum=' + marketDatum + (d.marketStateRef.slice(0,10) === marketDatum ? ' · ' + T.refSame : ' · ' + T.refDiff));
+      }
+      checkKarty(j);
+      if(j.kartyFallback === true && !j.fallbackDatum) row('warn', 'vestica-data.json: fallback', 'the fallback is for the cards only, the daily prophecy is current');
+      else fallbackChecks('vestica-data.json', j, T.fbVestica);
+
+      /* cards[]: čerstvosť podľa maxFreshDays / staleDays (len info, nikdy sa nezobrazujú ako aktuálne) */
+      var mf = j.maxFreshDays, sd = j.staleDays;
+      row((typeof mf === 'number' && typeof sd === 'number') ? 'info' : 'warn', 'maxFreshDays / staleDays', (mf === undefined ? '—' : mf) + ' / ' + (sd === undefined ? '—' : sd));
+      var cards = Array.isArray(j.cards) ? j.cards : [];
+      if(!cards.length) row('info', 'cards[]', T.noCards);
+      cards.forEach(function(c){
+        var newest = null;
+        (c && Array.isArray(c.forecasts) ? c.forecasts : []).forEach(function(f){ if(isoDay(f.date) && (!newest || f.date > newest)) newest = f.date; });
+        if(!newest && c && isoDay(c.datum)) newest = c.datum;
+        var n = age(newest), st, lbl;
+        if(n === null){ st = 'warn'; lbl = T.noDate; }
+        else if(typeof sd === 'number' && n > sd){ st = 'info'; lbl = T.cStale; }
+        else if(typeof mf === 'number' && n > mf){ st = 'info'; lbl = T.cOld; }
+        else { st = 'info'; lbl = T.cFresh; }
+        row(st, 'cards[] · ' + ((c && (c.id || c.datum)) || '?'), T.newest + (newest || '—') + ' · ' + ageText(n) + ' · ' + lbl + ' · ' + T.archiveOnly);
+      });
+    }).catch(function(e){
+      row('bad', 'vestica-data.json', T.loadErr + SRC_V + ' · ' + e.message);
+      document.getElementById('rawDenna').textContent = T.loadErr + e.message;
+    });
+  }
+
+  /* ================= vestica.html: je cards[] skryté ako aktuálna veštba? ================= */
+  function checkPage(){
+    return get(SRC_PAGE, true).then(function(h){
+      var arch = h.indexOf('id="vesArch"') !== -1 && /<details[^>]*id="vesArch"/.test(h) && !/<details[^>]*id="vesArch"[^>]*\bopen\b/.test(h);
+      var label = h.indexOf(EN ? 'Archive - not the current prophecy' : 'Archív - nie je aktuálna veštba') !== -1;
+      var newJs = h.indexOf('id="ves-denna-js"') !== -1;
+      var oldJs = h.indexOf('ŽIVÉ KARTY VEŠTICE') !== -1;
+      var live = /api\.coingecko\.com|frankfurter/.test(h);
+      row(arch && label && newJs && !oldJs ? 'ok' : 'bad', T.cardsHidden, arch && label && newJs && !oldJs ? T.cardsHiddenOk : T.cardsHiddenBad + JSON.stringify({archiv:arch, nadpis:label, novySkript:newJs, staryskript:oldJs}));
+      row(live ? 'bad' : 'ok', T.liveCheck, live ? T.liveBad : T.liveOk);
+      var kk = h.indexOf('id="vesKarty"') !== -1 && h.indexOf('renderKarty') !== -1;
+      row(kk ? 'ok' : 'bad', 'vestica.html: today’s cards', kk ? 'OK' : 'section is missing');
+      var badge = h.indexOf(EN ? 'LEARNING MODE - 15 min' : 'UČEBNÝ REŽIM - 15 min') !== -1;
+      row(badge ? 'ok' : 'bad', T.badgeCheck, badge ? T.badgeOk : T.badgeBad);
+    }).catch(function(e){ row('bad', T.cardsHidden, T.loadErr + SRC_PAGE + ' · ' + e.message); });
+  }
+
+  console.info('[TM test] štart · dnes=' + todayIso() + ' · ' + SRC_M + ' · ' + SRC_V);
+  checkMarket().then(checkVestica).then(checkPage).then(function(){
+    var s = document.getElementById('sum');
+    s.className = 'sum ' + (worst === 0 ? 'ok' : worst === 1 ? 'warn' : 'bad');
+    s.textContent = worst === 0 ? T.sumOk : worst === 1 ? T.sumWarn : T.sumBad;
+    console.info('[TM test] hotovo · výsledok=' + (worst === 0 ? 'OK' : worst === 1 ? 'POZOR' : 'CHYBA'));
+  });
+})();
+</script>
+</body>
+</html>

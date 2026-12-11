@@ -265,6 +265,14 @@ body{padding-top:62px}
 .mkt-row b{color:#fff}
 .mkt-meta{margin-top:14px;font-size:13px;color:#9aa1b5}
 .mkt-disc{margin-top:6px;font-size:13px;font-weight:600;color:#EDE8DC}
+.mkt-sw{margin-top:14px;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;border:1px solid rgba(232,185,35,.6);background:rgba(255,255,255,.04);color:#EDE8DC;font:700 13px var(--sans);letter-spacing:.08em;cursor:pointer;transition:background .3s,border-color .3s}
+.mkt-sw:hover{border-color:var(--gold)}
+.mkt-knob{position:relative;flex:none;width:42px;height:24px;border-radius:999px;background:rgba(255,255,255,.18);transition:background .3s}
+.mkt-knob::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#EDE8DC;transition:transform .3s ease}
+.mkt-sw[aria-checked="true"]{border-color:var(--gold);background:rgba(232,185,35,.12)}
+.mkt-sw[aria-checked="true"] .mkt-knob{background:var(--gold)}
+.mkt-sw[aria-checked="true"] .mkt-knob::after{transform:translateX(18px);background:#070E1A}
+@media(prefers-reduced-motion:reduce){.mkt-sw,.mkt-knob,.mkt-knob::after{transition:none}}
 @media(max-width:560px){.mkt{margin:0 14px 30px}.mkt-grid{grid-template-columns:1fr}}
 /* ===== /STAV TRHU ===== */
 </style>
@@ -294,7 +302,8 @@ body{padding-top:62px}
     <h2 id="mkt-h">Stav trhu dnes</h2>
     <span class="mkt-badge">UČEBNÝ REŽIM - 15 min</span>
   </div>
-  <div id="mktBody" aria-live="polite"><p class="mkt-msg">Načítavam stav trhu…</p></div>
+  <button type="button" class="mkt-sw" id="mktSw" role="switch" aria-checked="false"><span class="mkt-knob" aria-hidden="true"></span>ZOBRAZIŤ STAV TRHU</button>
+  <div id="mktBody" aria-live="polite"><p class="mkt-msg">Stav trhu je vypnutý. Zapni ho prepínačom vyššie.</p></div>
 </section>
 
 <main>
@@ -661,7 +670,11 @@ btn.addEventListener('click',()=>{
 /* ============================================================
    STAV TRHU (Fáza 2). Číta LEN data/market-state.json (generuje backend).
    Žiadne kľúče, žiadne ceny, žiadne vlastné čísla: každé číslo na stránke je z json.
-   verejne !== true  -> len "Stav trhu sa pripravuje." + badge
+   Prepínač ZOBRAZIŤ STAV TRHU (len v pamäti stránky, nič sa neukladá, po obnovení je vypnutý):
+     vypnutý               -> len zástupný text, súbor sa ani nenačíta
+     zapnutý + verejne true  -> dáta
+     zapnutý + verejne false -> "Stav trhu sa pripravuje."
+   POZOR: MARKET_STATE_PUBLIC = false len skryje UI, /data/market-state.json je stále verejný.
    fallback === true -> poznamka + "Zobrazené sú včerajšie dáta." + fallbackDatum
    ============================================================ */
 (function(){
@@ -670,6 +683,7 @@ btn.addEventListener('click',()=>{
   var SRC = EN ? '../data/market-state.json' : 'data/market-state.json';
   var LOC = EN ? 'en-GB' : 'sk-SK';
   var T = EN ? {
+    off:'Market state is turned off. Turn it on with the switch above.', loading:'Loading market state…',
     prep:'Market state is being prepared.', err:'Market state cannot be loaded right now.',
     bad:'Market state data is incomplete, so it is not shown.',
     dataFor:'Data for: ', fb:"Showing yesterday's data.", fbFrom:'Last successful update: ',
@@ -679,6 +693,7 @@ btn.addEventListener('click',()=>{
     src:'Source: ', delay:'delayed ', min:' min', upd:'updated ',
     disc:'A learning view of market mood, not a recommendation. You decide.'
   } : {
+    off:'Stav trhu je vypnutý. Zapni ho prepínačom vyššie.', loading:'Načítavam stav trhu…',
     prep:'Stav trhu sa pripravuje.', err:'Stav trhu sa práve nedá načítať.',
     bad:'Dáta o stave trhu sú neúplné, preto ich nezobrazujem.',
     dataFor:'Dáta za: ', fb:'Zobrazené sú včerajšie dáta.', fbFrom:'Posledná úspešná aktualizácia: ',
@@ -769,10 +784,14 @@ btn.addEventListener('click',()=>{
     body.appendChild(el('p','mkt-disc',T.disc));
   }
 
+  var on=false, seq=0, sw=document.getElementById('mktSw');
   function load(){
+    var my=++seq;
+    function stale(){ return !on||my!==seq; }   // medzitým vypnuté alebo novšie načítanie -> nič nekresli
     return fetch(SRC,{cache:'no-store'})
       .then(function(r){if(!r.ok) throw new Error('HTTP '+r.status); return r.json();})
       .then(function(j){
+        if(stale()) return;
         if(!j||typeof j!=='object') throw new Error('json nie je objekt');
         console.info('[TM trh] načítané '+SRC+': datum='+j.datum+' verejne='+j.verejne+' fallback='+(j.fallback===true));
         if(j.verejne!==true){ console.info('[TM trh] verejne != true, dáta sú skryté'); msg(T.prep); return; }
@@ -781,10 +800,18 @@ btn.addEventListener('click',()=>{
         render(j);
         console.info('[TM trh] zobrazené'+(j.fallback===true?' (fallback, fallbackDatum='+j.fallbackDatum+')':''));
       })
-      .catch(function(e){ console.warn('[TM trh] chyba načítania '+SRC+': '+e.message); msg(T.err,'err'); });
+      .catch(function(e){ if(stale()) return; console.warn('[TM trh] chyba načítania '+SRC+': '+e.message); msg(T.err,'err'); });
   }
-  load();
-  document.addEventListener('visibilitychange',function(){ if(!document.hidden) load(); });
+  function setOn(v){
+    on=v; seq++;
+    sw.setAttribute('aria-checked',v?'true':'false');
+    console.info('[TM trh] prepínač '+(v?'ZAPNUTÝ':'VYPNUTÝ')+' (len v pamäti stránky, nič sa neukladá)');
+    if(v){ msg(T.loading); load(); } else msg(T.off);
+  }
+  sw.addEventListener('click',function(){ setOn(!on); });
+  msg(T.off);
+  console.info('[TM trh] štart: prepínač VYPNUTÝ, market-state.json sa načíta až po zapnutí');
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&on) load(); });
 })();
 </script>
 <script id="tm-walk-js">

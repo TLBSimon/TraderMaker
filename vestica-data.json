@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T11:40:29.622Z",
+  "updatedAt": "2026-12-11T11:41:57.439Z",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
   "fallback": false,
@@ -7,12 +7,12 @@
   "denna": {
     "datum": "2026-12-11",
     "text": {
-      "sk": "Keď záhradou divoko lomcuje búrkový vietor, je prirodzené cítiť chlad a nepokoj. Múdry záhradník vtedy nesadí krehké semená, ale stojí v závetrí a pokojne pozoruje, ktoré stromy majú najhlb Toto nie je odporúčanie, len metafora na učenie.",
-      "en": "When a storm wind wildly shakes the garden, it is natural to feel cold and unrest. A wise gardener does not plant fragile seeds then, but stands in the shelter and calmly observes which trees have This is not a recommendation, just a metaphor for learning."
+      "sk": "Keď záhradou zmeta silný víchor a stromy sa ohýbajú pod náporom tmy, múdry pestovateľ sa nesnaží sadi Toto nie je odporúčanie, len metafora na učenie.",
+      "en": "When a strong gale sweeps through the garden and the trees bend under the force of darkness, a wise grower does not try to plant This is not a recommendation, just a metaphor for learning."
     },
     "metafora": {
-      "sk": "Keď záhradou divoko lomcuje búrkový vietor, je prirodzené cítiť chlad a nepokoj. Múdry záhradník vtedy nesadí krehké semená, ale stojí v závetrí a pokojne pozoruje, ktoré stromy majú najhlb",
-      "en": "When a storm wind wildly shakes the garden, it is natural to feel cold and unrest. A wise gardener does not plant fragile seeds then, but stands in the shelter and calmly observes which trees have"
+      "sk": "Keď záhradou zmeta silný víchor a stromy sa ohýbajú pod náporom tmy, múdry pestovateľ sa nesnaží sadi",
+      "en": "When a strong gale sweeps through the garden and the trees bend under the force of darkness, a wise grower does not try to plant"
     },
     "pocit": {
       "sk": "STRACH",
@@ -23,7 +23,7 @@
   "karty": [
     {
       "symbol": "BTC/USD",
-      "cas": "2026-12-11T11:40:29.619Z",
+      "cas": "2026-12-11T11:41:57.436Z",
       "zdroje": {
         "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
         "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
@@ -33,12 +33,12 @@
         "en": "RAIN"
       },
       "text": {
-        "sk": "Štúdium v tomto prostredí pripomína plavbu na rozbúrenom oceáne počas nočnej víchrice. Divoké vlny narážajú do trupu a nútia kormidelníka neustále meniť uchopenie kormidla. Každý náhly poryv vetra preveruje schopnosť udržať si chladnú hlavu. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "Studying in this environment resembles sailing on a raging ocean during a night storm. Wild waves crash into the hull and force the helmsman to constantly change their grip on the wheel. Every sudden gust of wind tests the ability to keep a cool head. This is not a recommendation, just a metaphor for learning."
+        "sk": "Učenie sa v tomto prostredí pripomína kormidlovanie lode po divokom, rozbúrenom oceáne. Vlny narážajú z nečakaných strán a tma vyvoláva neustály nepokoj. Každý náhly poryv vetra preveruje schopnosť udržať rovnováhu. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Learning in this environment resembles steering a ship across a wild, raging ocean. Waves crash from unexpected sides and the darkness creates constant unease. Every sudden gust of wind tests the ability to maintain balance. This is not a recommendation, just a metaphor for learning."
       },
       "metafora": {
-        "sk": "Štúdium v tomto prostredí pripomína plavbu na rozbúrenom oceáne počas nočnej víchrice. Divoké vlny narážajú do trupu a nútia kormidelníka neustále meniť uchopenie kormidla. Každý náhly poryv vetra preveruje schopnosť udržať si chladnú hlavu.",
-        "en": "Studying in this environment resembles sailing on a raging ocean during a night storm. Wild waves crash into the hull and force the helmsman to constantly change their grip on the wheel. Every sudden gust of wind tests the ability to keep a cool head."
+        "sk": "Učenie sa v tomto prostredí pripomína kormidlovanie lode po divokom, rozbúrenom oceáne. Vlny narážajú z nečakaných strán a tma vyvoláva neustály nepokoj. Každý náhly poryv vetra preveruje schopnosť udržať rovnováhu.",
+        "en": "Learning in this environment resembles steering a ship across a wild, raging ocean. Waves crash from unexpected sides and the darkness creates constant unease. Every sudden gust of wind tests the ability to maintain balance."
       },
       "pocit": {
         "sk": "STRACH",
@@ -47,7 +47,7 @@
     },
     {
       "symbol": "EUR/USD",
-      "cas": "2026-12-11T11:40:29.619Z",
+      "cas": "2026-12-11T11:41:57.436Z",
       "zdroje": {
         "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
         "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
@@ -57,12 +57,12 @@
         "en": "STORM"
       },
       "text": {
-        "sk": "Učenie pripomína chôdzu po tenkom lane natiahnutom nad hlbokou priepasťou, kde ustavične fúka nevyspytateľný nárazový vietor. Rovnováha sa neustále stráca a znova hľadá pri každom záchveve lana. Pozornosť sa musí sústrediť výhradne na prítomný okamih a pevné držanie tyče. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "Learning resembles walking on a tightrope stretched over a deep chasm, where unpredictable gusty winds constantly blow. Balance is repeatedly lost and regained with every tremor of the rope. Attention must focus entirely on the present moment and a firm grip on the pole. This is not a recommendation, just a metaphor for learning."
+        "sk": "Štúdium tohto trhu je ako chôdza cez hustý les počas víchrice. Kmeňmi stromov trhá silný víchor a nepokojný hukot šíri napätie. Pozorovateľ musí sledovať len okamžitý chaos bez nádeje na skutočný pokoj. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Studying this market is like walking through a dense forest during a gale. Strong winds shake the tree trunks and a restless roar spreads tension. The observer must watch only the immediate chaos without hope of real calm. This is not a recommendation, just a metaphor for learning."
       },
       "metafora": {
-        "sk": "Učenie pripomína chôdzu po tenkom lane natiahnutom nad hlbokou priepasťou, kde ustavične fúka nevyspytateľný nárazový vietor. Rovnováha sa neustále stráca a znova hľadá pri každom záchveve lana. Pozornosť sa musí sústrediť výhradne na prítomný okamih a pevné držanie tyče.",
-        "en": "Learning resembles walking on a tightrope stretched over a deep chasm, where unpredictable gusty winds constantly blow. Balance is repeatedly lost and regained with every tremor of the rope. Attention must focus entirely on the present moment and a firm grip on the pole."
+        "sk": "Štúdium tohto trhu je ako chôdza cez hustý les počas víchrice. Kmeňmi stromov trhá silný víchor a nepokojný hukot šíri napätie. Pozorovateľ musí sledovať len okamžitý chaos bez nádeje na skutočný pokoj.",
+        "en": "Studying this market is like walking through a dense forest during a gale. Strong winds shake the tree trunks and a restless roar spreads tension. The observer must watch only the immediate chaos without hope of real calm."
       },
       "pocit": {
         "sk": "STRACH",
@@ -71,7 +71,7 @@
     },
     {
       "symbol": "XAU/USD",
-      "cas": "2026-12-11T11:40:29.619Z",
+      "cas": "2026-12-11T11:41:57.436Z",
       "zdroje": {
         "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
         "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
@@ -81,12 +81,12 @@
         "en": "STORM"
       },
       "text": {
-        "sk": "Poznávanie tu pripomína pozorovanie záchvevov zeme vo vnútri nepokojnej sopečnej jaskyne. Skaly sa neustále chvejú a vzduch napĺňa hlučné dunenie neznámeho pôvodu. Študent sa musí naučiť čítať vibrácie podlahy bez ohľadu na všadeprítomný strach. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "Gaining knowledge here resembles observing tremors inside a restless volcanic cave. The rocks constantly shake and the air is filled with loud rumbling of unknown origin. The student must learn to read the vibrations of the floor regardless of the pervasive fear. This is not a recommendation, just a metaphor for learning."
+        "sk": "Pozorovanie tohto pohybu pripomína sledovanie divokého hromobitia nad otvorenou krajinou. Blesky nepredvídateľne presekávajú tmavé mraky a dunenie udržiava mysel v stave neustálej ostražitosti. Živelná energia nedáva žiadny priestor na oddych. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Observing this movement resembles watching a wild thunderstorm over an open landscape. Lightning unpredictably cuts through dark clouds and the rumbling keeps the mind in a state of constant alertness. Elemental energy leaves no space for rest. This is not a recommendation, just a metaphor for learning."
       },
       "metafora": {
-        "sk": "Poznávanie tu pripomína pozorovanie záchvevov zeme vo vnútri nepokojnej sopečnej jaskyne. Skaly sa neustále chvejú a vzduch napĺňa hlučné dunenie neznámeho pôvodu. Študent sa musí naučiť čítať vibrácie podlahy bez ohľadu na všadeprítomný strach.",
-        "en": "Gaining knowledge here resembles observing tremors inside a restless volcanic cave. The rocks constantly shake and the air is filled with loud rumbling of unknown origin. The student must learn to read the vibrations of the floor regardless of the pervasive fear."
+        "sk": "Pozorovanie tohto pohybu pripomína sledovanie divokého hromobitia nad otvorenou krajinou. Blesky nepredvídateľne presekávajú tmavé mraky a dunenie udržiava mysel v stave neustálej ostražitosti. Živelná energia nedáva žiadny priestor na oddych.",
+        "en": "Observing this movement resembles watching a wild thunderstorm over an open landscape. Lightning unpredictably cuts through dark clouds and the rumbling keeps the mind in a state of constant alertness. Elemental energy leaves no space for rest."
       },
       "pocit": {
         "sk": "STRACH",
@@ -95,7 +95,7 @@
     },
     {
       "symbol": "SPY",
-      "cas": "2026-12-11T11:40:29.619Z",
+      "cas": "2026-12-11T11:41:57.436Z",
       "zdroje": {
         "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
         "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
@@ -105,12 +105,12 @@
         "en": "STORM"
       },
       "text": {
-        "sk": "Učiaci sa človek tu sedí v malom člne na dravom horskom toku plnom divokých perejí. Voda neustále strieka zo všetkých strán a mení rytmus plavby každú sekundu. Zvládnutie plavidla vyžaduje bleskové reakcie a neustále sústredenie na rozbúrené prúdy. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "A learner here sits in a small boat on a fierce mountain river full of wild rapids. Water constantly splashes from all sides and changes the rhythm of the journey every second. Mastering the craft requires lightning-fast reactions and constant focus on the turbulent currents. This is not a recommendation, just a metaphor for learning."
+        "sk": "Učenie sa na tomto mieste pripomína plavbu po divokej reke plnej nebezpečných vírov. Voda neustále strieka a dravý prúd hádže plavidlo zo strany na stranu. Človek vníma len bezprostrednú turbulenciu a hroziace nebezpečenstvo. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Learning in this place resembles navigating a wild river full of dangerous whirlpools. Water constantly splashes and the fierce current tosses the craft from side to side. One perceives only immediate turbulence and looming danger. This is not a recommendation, just a metaphor for learning."
       },
       "metafora": {
-        "sk": "Učiaci sa človek tu sedí v malom člne na dravom horskom toku plnom divokých perejí. Voda neustále strieka zo všetkých strán a mení rytmus plavby každú sekundu. Zvládnutie plavidla vyžaduje bleskové reakcie a neustále sústredenie na rozbúrené prúdy.",
-        "en": "A learner here sits in a small boat on a fierce mountain river full of wild rapids. Water constantly splashes from all sides and changes the rhythm of the journey every second. Mastering the craft requires lightning-fast reactions and constant focus on the turbulent currents."
+        "sk": "Učenie sa na tomto mieste pripomína plavbu po divokej reke plnej nebezpečných vírov. Voda neustále strieka a dravý prúd hádže plavidlo zo strany na stranu. Človek vníma len bezprostrednú turbulenciu a hroziace nebezpečenstvo.",
+        "en": "Learning in this place resembles navigating a wild river full of dangerous whirlpools. Water constantly splashes and the fierce current tosses the craft from side to side. One perceives only immediate turbulence and looming danger."
       },
       "pocit": {
         "sk": "STRACH",
@@ -119,7 +119,7 @@
     },
     {
       "symbol": "QQQ",
-      "cas": "2026-12-11T11:40:29.619Z",
+      "cas": "2026-12-11T11:41:57.436Z",
       "zdroje": {
         "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
         "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
@@ -129,12 +129,12 @@
         "en": "RAIN"
       },
       "text": {
-        "sk": "Vzdelávanie v tomto priestore zodpovedá orientácii v hustej púštnej piesočnej búrke. Zrná piesku narážajú do tváre a zviditeľňujú len neustály chaos okolitého vzduchu. Cestovateľ sa učí dôverovať svojim vnútorným zmyslom, keď sa krajina okolo neho neustále rozpadá a prestavuje. Toto nie je odporúčanie, len metafora na učenie.",
-        "en": "Education in this space corresponds to navigating a dense desert sandstorm. Grains of sand strike the face and reveal only the constant chaos of the surrounding air. The traveler learns to trust their internal senses while the landscape around them continuously dissolves and reshapes. This is not a recommendation, just a metaphor for learning."
+        "sk": "Sledovanie tohto nepokoja pripomína státie v stredobode silnej púštnej búrky. Zvírený piesok slepí zrak a neustále nárazy vetra vyvolávajú hlbokú úzkosť. Udržať jasnú mysel vyžaduje obrovské úsilie v celom tomto chaose. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Watching this restlessness resembles standing in the center of a severe sandstorm. Swirling sand blinds the eyes and constant gusts of wind cause deep anxiety. Keeping a clear mind requires immense effort in all this chaos. This is not a recommendation, just a metaphor for learning."
       },
       "metafora": {
-        "sk": "Vzdelávanie v tomto priestore zodpovedá orientácii v hustej púštnej piesočnej búrke. Zrná piesku narážajú do tváre a zviditeľňujú len neustály chaos okolitého vzduchu. Cestovateľ sa učí dôverovať svojim vnútorným zmyslom, keď sa krajina okolo neho neustále rozpadá a prestavuje.",
-        "en": "Education in this space corresponds to navigating a dense desert sandstorm. Grains of sand strike the face and reveal only the constant chaos of the surrounding air. The traveler learns to trust their internal senses while the landscape around them continuously dissolves and reshapes."
+        "sk": "Sledovanie tohto nepokoja pripomína státie v stredobode silnej púštnej búrky. Zvírený piesok slepí zrak a neustále nárazy vetra vyvolávajú hlbokú úzkosť. Udržať jasnú mysel vyžaduje obrovské úsilie v celom tomto chaose.",
+        "en": "Watching this restlessness resembles standing in the center of a severe sandstorm. Swirling sand blinds the eyes and constant gusts of wind cause deep anxiety. Keeping a clear mind requires immense effort in all this chaos."
       },
       "pocit": {
         "sk": "STRACH",

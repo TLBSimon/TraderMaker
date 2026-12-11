@@ -18,6 +18,9 @@
  *   súbor ani nespadne. Fallback sa rieši po súboroch: ak Twelve Data prešlo a zlyhal len Gemini,
  *   market-state.json ostáva čerstvý a fallback dostane len vestica-data.json.
  *   Pri ďalšom úspešnom behu sa príznaky fallbacku samy zmažú.
+ * - KROK 3b: denné karty (pole "karty") pre každý použitý symbol. Všetky karty SK + EN 1 volaním
+ *   (najviac 2). Pocit karty je len z volatility symbolu, nikdy z tlaku, RSI ani SMA.
+ *   Pri zlyhaní ostanú včerajšie karty (fallback:true, kartyFallback:true).
  *
  * ZDROJ DÁT
  *   Symboly: BTC/USD, EUR/USD, XAU/USD, SPY, QQQ
@@ -349,8 +352,9 @@ async function callGemini(prompt, key, model, opts) {
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(name) + ':generateContent';
   const body = {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.8, maxOutputTokens: 1024 },
+    generationConfig: { temperature: 0.8, maxOutputTokens: o.maxOutputTokens || 1024 },
   };
+  if (o.json) body.generationConfig.responseMimeType = 'application/json';
   for (let attempt = 0; attempt < 2; attempt++) {
     let res, data;
     try {
@@ -364,7 +368,7 @@ async function callGemini(prompt, key, model, opts) {
     } catch (e) {
       throw new GeminiError('Gemini: sieť (' + redact(e && e.message, key) + ')', 0);
     }
-    if ((res.status === 429 || res.status >= 500) && attempt === 0) { await sleep(retryWait); continue; }
+    if ((res.status === 429 || res.status >= 500) && attempt === 0 && !o.noRetry) { await sleep(retryWait); continue; }
     if (!res.ok) {
       const msg = data && data.error && data.error.message ? ': ' + redact(data.error.message, key) : '';
       throw new GeminiError('Gemini HTTP ' + res.status + msg, res.status);
@@ -454,23 +458,134 @@ async function generateVestica(state, key, model, opts) {
   };
 }
 
-// Zapíše blok "denna" do vestica-data.json. Všetko ostatné (cards[], updated, ...) ostáva bajt po bajte.
-function writeVestica(file, denna, model, nowMs) {
+// ---- KROK 3b: denné karty ---------------------------------------------------
+// Gemini dostáva LEN symbol, pásmo volatility a pocit. Nikdy tlak, RSI ani SMA (skrytý signál smeru).
+const KARTY_PROMPT =
+  'Pre každý trh zo zoznamu napíš krátku metaforu na učenie: po slovensky presne dve alebo tri vety (pole sk) ' +
+  'a verný anglický preklad toho istého textu s rovnakým počtom viet (pole en). ' +
+  'Metafora vyjadruje len to, aký nepokojný je pohyb, nikdy nie jeho smer: žiadne stúpanie, klesanie, svitanie, ' +
+  'stmievanie ani zlepšovanie či zhoršovanie. Každý trh má iný obraz. ' +
+  'Žiadne číslice, ceny, percentá, predpovede ani rady. Nepoužívaj slová nákup, predaj, kúpiť, vstup, výstup, cieľ, cena, ' +
+  'signál, odporúčanie; in English never use buy, sell, long, short, signal, advice, recommend, entry, exit, price, target, forecast. ' +
+  'Nepíš záverečné upozornenie. Vráť len JSON pole v rovnakom poradí: [{"symbol":"...","sk":"...","en":"..."}].\n\n{trhy}';
+
+const KARTY_NOTE_SK = 'Včerajšie karty, dnešné sa nepodarilo vygenerovať.';
+const KARTY_NOTE_EN = 'Yesterday\'s cards, today\'s could not be generated.';
+
+const KARTA_POCIT = { 'KĽUD': 'CALM', 'NEISTOTA': 'UNCERTAINTY', 'STRACH': 'FEAR' };
+// Statický text, negeneruje ho AI. Uvádza len to, z čoho karta naozaj vzniká.
+const KARTY_ZDROJE = {
+  sk: 'Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)',
+  en: 'Sources: Twelve Data (volatility) + text created by AI (Gemini)',
+};
+const KARTY_MAX_CALLS = 2;   // 1 volanie, druhé len ak prvé zlyhá
+
+// Pocit karty určuje kód a LEN z volatility symbolu. Nikdy z tlak / tlak_en / nadSMA20 / RSI.
+function cardFeeling(r) {
+  if (r.volatilita <= 25) return 'KĽUD';
+  if (r.volatilita <= 50) return 'NEISTOTA';
+  return 'STRACH';
+}
+
+function validateCard(body, lang) {
+  const why = validateBody(body, lang);
+  if (why) return why;
+  if (splitSentences(body).length < 2) return 'menej ako dve vety';
+  const re = lang === 'sk'
+    ? /vstup|výstup|vstúp|cenov(ý|ého) cieľ|predpove[ďd]\S* cen|percent|\bRSI\b|\bSMA|(^|[^\p{L}])cen(a|y|u|e|ou)(?!\p{L})/iu
+    : /\b(entry|exit|price|prices|price target|forecast|percent|RSI|SMA)\b/i;
+  return re.test(body) ? 'zakázané slovo' : null;
+}
+
+// Skontroluje odpoveď modelu a zloží karty. Pri akejkoľvek chybe vyhodí výnimku.
+function parseKarty(raw, rows, cas) {
+  const list = JSON.parse(String(raw).replace(/^\s*```(?:json)?|```\s*$/g, ''));
+  if (!Array.isArray(list) || list.length !== rows.length) throw new Error('iný počet kariet');
+  return rows.map((r, i) => {
+    const x = list[i] || {};
+    if (x.symbol !== r.symbol) throw new Error('nesedí symbol ' + r.symbol);
+    const sk = cleanModelText(stripClosingSk(cleanModelText(x.sk || '')));
+    const en = cleanModelText(x.en || '').replace(/This is not a recommendation[^.!?]*[.!?]?/gi, '').trim();
+    const why = validateCard(sk, 'sk') || validateCard(en, 'en') ||
+      (splitSentences(sk).length !== splitSentences(en).length ? 'iný počet viet v SK a EN' : null);
+    if (why) throw new Error(r.symbol + ': ' + why);
+    const pocit = cardFeeling(r);
+    const vs = volatilityState(r.volatilita);
+    return {
+      symbol: r.symbol,
+      cas,                                            // čas generovania (ISO)
+      zdroje: { sk: KARTY_ZDROJE.sk, en: KARTY_ZDROJE.en },
+      volatilitaStav: { sk: vs.stav, en: vs.stav_en },   // bez čísla
+      text: { sk: sk + ' ' + CLOSING_SK, en: en + ' ' + CLOSING_EN },
+      metafora: { sk, en },
+      pocit: { sk: pocit, en: KARTA_POCIT[pocit] },
+    };
+  });
+}
+
+// Všetky karty SK + EN jedným volaním. Spolu najviac KARTY_MAX_CALLS požiadaviek na API.
+async function generateKarty(state, key, model, opts) {
+  const o = opts || {};
+  const pace = o.paceMs === undefined ? GEMINI_PACE_MS : o.paceMs;
+  const rows = (state.sellBuy && state.sellBuy.rozpisPoSymboloch) || [];
+  if (!rows.length) throw new Error('market-state neobsahuje žiadne symboly.');
+  const trhy = rows.map((r) => {
+    const pocit = cardFeeling(r);
+    const pohyb = { 'KĽUD': 'pokojný', 'NEISTOTA': 'premenlivý', 'STRACH': 'búrlivý' }[pocit];
+    return r.symbol + ': pohyb ' + pohyb + ', pocit ' + pocit;
+  }).join('\n');
+
+  let why = '';
+  for (let attempt = 0; attempt < KARTY_MAX_CALLS; attempt++) {
+    if (pace > 0) await sleep(attempt ? Math.max(pace, GEMINI_RETRY_WAIT_MS) : pace);
+    try {
+      const raw = await callGemini(KARTY_PROMPT.replace('{trhy}', () => trhy), key, model,
+        { noRetry: true, maxOutputTokens: 8192, json: true });
+      return parseKarty(raw, rows, new Date().toISOString());
+    } catch (e) {
+      why = redact(e && e.message, key);
+      console.log('::warning::Karty, pokus ' + (attempt + 1) + ' z ' + KARTY_MAX_CALLS + ': ' + why);
+      if (attempt === KARTY_MAX_CALLS - 1) throw e;
+    }
+  }
+}
+
+// Zapíše denna a/alebo karty. cards[] sa nemení. Čo je null, ostáva z predošlého súboru.
+function writeVestica(file, denna, model, nowMs, karty, kartyDatum) {
   let existing;
   try { existing = JSON.parse(fs.readFileSync(file, 'utf8')); }
   catch (e) { throw new Error('vestica-data.json sa nedá prečítať, nezapisujem (' + e.message + ')'); }
   if (!existing || typeof existing !== 'object' || Array.isArray(existing)) throw new Error('vestica-data.json má neočakávaný tvar, nezapisujem.');
   const rest = Object.assign({}, existing);
-  ['updatedAt', 'zdroj', 'model', 'fallback', 'poznamka', 'poznamka_en', 'fallbackDatum', 'denna'].forEach((k) => { delete rest[k]; });
-  const out = Object.assign({
+  ['updatedAt', 'zdroj', 'model', 'fallback', 'poznamka', 'poznamka_en', 'fallbackDatum', 'kartyFallback', 'kartyDatum',
+    'denna', 'karty', 'cards'].forEach((k) => { delete rest[k]; });
+  const kartyOld = !karty;
+  const head = {
     updatedAt: new Date(nowMs).toISOString(),
     zdroj: 'Gemini + Twelve Data',
     model: String(model).replace(/^models\//, ''),
-    fallback: false,
-    denna,
+    fallback: kartyOld,
+  };
+  if (kartyOld) Object.assign(head, { poznamka: KARTY_NOTE_SK, poznamka_en: KARTY_NOTE_EN, kartyFallback: true });
+  const date = karty ? kartyDatum : existing.kartyDatum;
+  if (date) head.kartyDatum = date;
+  const out = Object.assign(head, {
+    denna: denna || existing.denna,
+    karty: karty || (Array.isArray(existing.karty) ? existing.karty : []),
+    cards: existing.cards || [],
   }, rest);
   writeJsonAtomic(file, out);
   return out;
+}
+
+// Karty sa dnes neobnovili: označí v súbore, že sú staré.
+function markOldKarty(file) {
+  try {
+    const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+    writeJsonAtomic(file, Object.assign({}, j, { kartyFallback: true }));
+  } catch (e) {
+    console.log('::warning::Karty sa nepodarilo označiť ako staré: ' + (e && e.message));
+  }
 }
 
 function geminiHint(e, model) {
@@ -583,23 +698,38 @@ async function main() {
     console.log('::warning::Stav trhu zlyhal: ' + redactAll(e && e.message));
   }
 
-  // --- KROK 3: Veštica ---
+  // --- KROK 3 + 3b: Veštica (denna a karty nezávisle) ---
   const gKey = process.env.GEMINI_API_KEY;
   const model = (process.env.GEMINI_MODEL || '').trim() || DEFAULT_GEMINI_MODEL;
+  let kartyDone = false;
   if (!state) {
     console.log('::warning::Veštica sa dnes negeneruje, chýba dnešný stav trhu.');
   } else if (!gKey) {
     console.log('::warning::GEMINI_API_KEY chýba, Veštica sa dnes negeneruje.');
   } else {
+    let denna = null, karty = null;
     try {
-      const denna = await generateVestica(state, gKey, model);
-      writeVestica(VESTICA_FILE, denna, model, Date.now());
-      status.vestica = true;
-      console.log('vestica-data.json aktualizovaný: blok denna z ' + denna.datum + ', model ' + model + ', cards[] bez zmeny.');
+      denna = await generateVestica(state, gKey, model);
     } catch (e) {
-      console.log('::warning::Veštica sa nezapísala: ' + redactAll(e && e.message) + geminiHint(e, model));
+      console.log('::warning::Denná veštba zlyhala: ' + redactAll(e && e.message) + geminiHint(e, model));
+    }
+    try {
+      karty = await generateKarty(state, gKey, model);
+    } catch (e) {
+      console.log('::warning::Denné karty zlyhali: ' + redactAll(e && e.message) + geminiHint(e, model));
+    }
+    if (denna || karty) {
+      try {
+        writeVestica(VESTICA_FILE, denna, model, Date.now(), karty, state.datum);
+        status.vestica = !!denna;      // ak denna zlyhala, KROK 4 ju označí ako včerajšiu
+        kartyDone = !!karty;
+        console.log('vestica-data.json zapísaný: denna ' + (denna ? 'nová' : 'stará') + ', karty ' + (karty ? karty.length : 'staré') + ', cards[] bez zmeny.');
+      } catch (e) {
+        console.log('::warning::Veštica sa nezapísala: ' + redactAll(e && e.message));
+      }
     }
   }
+  if (!kartyDone && !status.vestica) markOldKarty(VESTICA_FILE);
 
   // --- KROK 4: fallback pre všetko, čo sa dnes neobnovilo ---
   applyFallbacks(status, Date.now());
@@ -610,7 +740,7 @@ module.exports = {
   SYMBOLS, parseCandles, applyDelay, rsiWilder, smaLast, volatilityScore, volatilityState,
   pressureOf, analyseSymbol, decideEmotion, buildMarketState, runMarketState, writeJsonAtomic,
   VESTICA_PROMPT, PREKLAD_PROMPT, CLOSING_SK, CLOSING_EN, fillPrompt, callGemini, cleanModelText, stripClosingSk,
-  validateBody, generateVestica, writeVestica, withFallbackFlags, applyFallback, applyFallbacks, FALLBACK_NOTE_SK, FALLBACK_NOTE_EN,
+  validateBody, generateVestica, writeVestica, cardFeeling, validateCard, generateKarty, markOldKarty, withFallbackFlags, applyFallback, applyFallbacks, FALLBACK_NOTE_SK, FALLBACK_NOTE_EN,
 };
 
 if (require.main === module) {

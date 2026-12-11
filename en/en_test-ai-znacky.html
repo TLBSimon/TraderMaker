@@ -156,8 +156,10 @@ pre{margin-top:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,
       if(['hore','dole','bokom'].indexOf(c.vestba)===-1) errs.push('vestba');
       var newest=an.reduce(function(m,a){ return a.datum>m?a.datum:m; },'');
       if(isoDay(run)&&newest&&Math.abs((Date.parse(run)-Date.parse(newest))/864e5-c.najnovsiZdrojDni)>1) errs.push('najnovsiZdrojDni');
+      if(!isoDay(c.overene)) errs.push('overene');
+      else if(!c.fallback&&isoDay(run)&&Math.abs(Date.parse(run)-Date.parse(c.overene))/864e5>1) errs.push('old card shown as fresh');
       var st=errs.length?'bad':c.fallback?'warn':'ok';
-      row(st,name,errs.length?errs.join(', '):(c.fallback?'older card kept (fallback)':'analysts with link and date, reason, catch and headline are fine'));
+      row(st,name,errs.length?errs.join(', '):(c.fallback?'older card, not updated, since '+c.overene:'analysts with link and date, reason, catch and headline are fine'));
     });
   }
 

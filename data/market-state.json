@@ -1,17 +1,17 @@
 {
   "datum": "2026-12-11",
-  "aktualizovane": "2026-12-11T00:25:30.076Z",
+  "aktualizovane": "2026-12-11T11:39:48.648Z",
   "zdroj": "Twelve Data",
   "oneskorenieMinut": 15,
   "verejne": false,
   "volatilita": {
-    "uroven": 79,
+    "uroven": 77,
     "stav": "BÚRKA",
     "stav_en": "STORM"
   },
   "sellBuy": {
-    "buyPercent": 0,
-    "sellPercent": 100,
+    "buyPercent": 40,
+    "sellPercent": 60,
     "bezJasnehoTlaku": false,
     "pouziteSymboly": 5,
     "rozpisPoSymboloch": [
@@ -19,28 +19,28 @@
         "symbol": "BTC/USD",
         "tlak": "predajný",
         "tlak_en": "selling",
-        "rsi14": 32.3,
+        "rsi14": 42.4,
         "nadSMA20": false,
-        "volatilita": 54,
-        "poslednaSviecka": "2026-12-11T00:00:00.000Z"
+        "volatilita": 53,
+        "poslednaSviecka": "2026-12-11T11:00:00.000Z"
       },
       {
         "symbol": "EUR/USD",
-        "tlak": "predajný",
-        "tlak_en": "selling",
-        "rsi14": 26.6,
-        "nadSMA20": false,
+        "tlak": "nákupný",
+        "tlak_en": "buying",
+        "rsi14": 60.7,
+        "nadSMA20": true,
         "volatilita": 93,
-        "poslednaSviecka": "2026-12-11T00:00:00.000Z"
+        "poslednaSviecka": "2026-12-11T11:00:00.000Z"
       },
       {
         "symbol": "XAU/USD",
-        "tlak": "predajný",
-        "tlak_en": "selling",
-        "rsi14": 23.3,
-        "nadSMA20": false,
-        "volatilita": 90,
-        "poslednaSviecka": "2026-12-11T00:00:00.000Z"
+        "tlak": "nákupný",
+        "tlak_en": "buying",
+        "rsi14": 55.9,
+        "nadSMA20": true,
+        "volatilita": 83,
+        "poslednaSviecka": "2026-12-11T11:00:00.000Z"
       },
       {
         "symbol": "SPY",
@@ -66,8 +66,8 @@
   "emocia": {
     "sk": "STRACH",
     "en": "FEAR",
-    "dovod": "Volatilita 79 (BÚRKA), nákupný tlak 0 % / predajný 100 %. Pravidlo 1: vysoká volatilita a prevláda predajný tlak.",
-    "dovod_en": "Volatility 79 (STORM), buying pressure 0% / selling 100%. Rule 1: high volatility and selling pressure prevails."
+    "dovod": "Volatilita 77 (BÚRKA), nákupný tlak 40 % / predajný 60 %. Pravidlo 1: vysoká volatilita a prevláda predajný tlak.",
+    "dovod_en": "Volatility 77 (STORM), buying pressure 40% / selling 60%. Rule 1: high volatility and selling pressure prevails."
   },
   "fallback": false
 }

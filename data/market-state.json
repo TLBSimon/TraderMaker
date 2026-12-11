@@ -1,11 +1,11 @@
 {
   "datum": "2026-12-11",
-  "aktualizovane": "2026-12-11T19:11:36.778Z",
+  "aktualizovane": "2026-12-11T19:19:43.099Z",
   "zdroj": "Twelve Data",
   "oneskorenieMinut": 15,
   "verejne": false,
   "volatilita": {
-    "uroven": 75,
+    "uroven": 74,
     "stav": "DÁŽĎ",
     "stav_en": "RAIN"
   },
@@ -19,28 +19,28 @@
         "symbol": "BTC/USD",
         "tlak": "bez jasného tlaku",
         "tlak_en": "no clear pressure",
-        "rsi14": 49.4,
+        "rsi14": 47.2,
         "nadSMA20": true,
-        "volatilita": 56,
-        "poslednaSviecka": "2026-12-11T18:00:00.000Z"
+        "volatilita": 55,
+        "poslednaSviecka": "2026-12-11T19:00:00.000Z"
       },
       {
         "symbol": "EUR/USD",
         "tlak": "predajný",
         "tlak_en": "selling",
-        "rsi14": 39.2,
+        "rsi14": 41.8,
         "nadSMA20": false,
-        "volatilita": 85,
-        "poslednaSviecka": "2026-12-11T18:00:00.000Z"
+        "volatilita": 84,
+        "poslednaSviecka": "2026-12-11T19:00:00.000Z"
       },
       {
         "symbol": "XAU/USD",
         "tlak": "nákupný",
         "tlak_en": "buying",
-        "rsi14": 52.3,
+        "rsi14": 54.3,
         "nadSMA20": true,
-        "volatilita": 74,
-        "poslednaSviecka": "2026-12-11T18:00:00.000Z"
+        "volatilita": 73,
+        "poslednaSviecka": "2026-12-11T19:00:00.000Z"
       },
       {
         "symbol": "SPY",
@@ -66,8 +66,8 @@
   "emocia": {
     "sk": "STRACH",
     "en": "FEAR",
-    "dovod": "Volatilita 75 (DÁŽĎ), nákupný tlak 25 % / predajný 75 %. Pravidlo 1: vysoká volatilita a prevláda predajný tlak.",
-    "dovod_en": "Volatility 75 (RAIN), buying pressure 25% / selling 75%. Rule 1: high volatility and selling pressure prevails."
+    "dovod": "Volatilita 74 (DÁŽĎ), nákupný tlak 25 % / predajný 75 %. Pravidlo 1: vysoká volatilita a prevláda predajný tlak.",
+    "dovod_en": "Volatility 74 (RAIN), buying pressure 25% / selling 75%. Rule 1: high volatility and selling pressure prevails."
   },
   "fallback": false
 }

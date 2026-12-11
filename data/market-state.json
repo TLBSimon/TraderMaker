@@ -1,6 +1,6 @@
 {
   "datum": "2026-12-11",
-  "aktualizovane": "2026-12-11T19:34:34.208Z",
+  "aktualizovane": "2026-12-11T19:47:57.609Z",
   "zdroj": "Twelve Data",
   "oneskorenieMinut": 15,
   "verejne": false,
@@ -46,19 +46,19 @@
         "symbol": "SPY",
         "tlak": "predajný",
         "tlak_en": "selling",
-        "rsi14": 40.5,
+        "rsi14": 38.7,
         "nadSMA20": false,
         "volatilita": 82,
-        "poslednaSviecka": "2026-12-11T18:30:00.000Z"
+        "poslednaSviecka": "2026-12-11T19:30:00.000Z"
       },
       {
         "symbol": "QQQ",
         "tlak": "predajný",
         "tlak_en": "selling",
-        "rsi14": 48.4,
+        "rsi14": 46.7,
         "nadSMA20": false,
         "volatilita": 76,
-        "poslednaSviecka": "2026-12-11T18:30:00.000Z"
+        "poslednaSviecka": "2026-12-11T19:30:00.000Z"
       }
     ],
     "nepouziteSymboly": []

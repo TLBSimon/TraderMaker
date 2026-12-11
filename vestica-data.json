@@ -1,25 +1,55 @@
 {
-  "updatedAt": "2026-12-11T06:00:00.000Z",
+  "updatedAt": "2026-12-11T19:49:32.473Z",
+  "datum": "2026-12-11",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
-  "fallback": true,
-  "poznamka": "Dnes sa neaktualizovalo, použité včerajšie dáta.",
-  "poznamka_en": "Not updated today, yesterday's data is used.",
-  "fallbackDatum": "2026-12-11",
+  "fallback": false,
   "kartyDatum": "2026-12-11",
+  "denna": {
+    "datum": "2026-12-11",
+    "text": {
+      "sk": "Keď záhradu zahaľuje hustý dážď a prudký vietor ohýba stromy, múdry záhradník nesadí nové semienka, ale v pokoji chráni svoje korene. Zatiaľ čo okolo znie strach, on len trpezlivo pozoruje, ako pôda prijíma divokú vlahu. Toto nie je odporúčanie, len metafora na učenie.",
+      "en": "When heavy rain shrouds the garden and a strong wind bends the trees, the wise gardener does not plant new seeds, but calmly protects his roots. While fear resounds around, he only patiently observes how the soil absorbs the wild moisture. This is not a recommendation, just a metaphor for learning."
+    },
+    "metafora": {
+      "sk": "Keď záhradu zahaľuje hustý dážď a prudký vietor ohýba stromy, múdry záhradník nesadí nové semienka, ale v pokoji chráni svoje korene. Zatiaľ čo okolo znie strach, on len trpezlivo pozoruje, ako pôda prijíma divokú vlahu.",
+      "en": "When heavy rain shrouds the garden and a strong wind bends the trees, the wise gardener does not plant new seeds, but calmly protects his roots. While fear resounds around, he only patiently observes how the soil absorbs the wild moisture."
+    },
+    "pocit": {
+      "sk": "STRACH",
+      "en": "FEAR"
+    },
+    "marketStateRef": "2026-12-11"
+  },
   "karty": [
     {
       "symbol": "XAU",
+      "nazov": "Zlato (XAU)",
+      "nazov_en": "Gold (XAU)",
+      "vestba": "dole",
+      "nadpis": "4 150 $ do konca 2026, 4 800 $ do konca 2027",
+      "nadpis_en": "$4,150 by end-2026, $4,800 by end-2027",
+      "najnovsiZdrojDni": 28,
       "analytici": [
         {
           "meno": "Goldman Sachs",
+          "ciel": "4 150 $",
+          "koniec": "2026",
           "datum": "2026-11-13",
-          "zdrojUrl": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz"
+          "zdrojUrl": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz",
+          "ciel_en": "$4,150",
+          "staryCiel": "4 650 $",
+          "staryCiel_en": "$4,650"
         },
         {
           "meno": "Goldman Sachs",
+          "ciel": "4 800 $",
+          "koniec": "2027",
           "datum": "2026-11-13",
-          "zdrojUrl": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz"
+          "zdrojUrl": "https://kitco.com/news/article/2026-11-13/goldman-sachs-cuts-year-end-gold-price-target-4150oz-2027-target-4800oz",
+          "ciel_en": "$4,800",
+          "staryCiel": "5 400 $",
+          "staryCiel_en": "$5,400"
         }
       ],
       "dovod": {
@@ -30,41 +60,60 @@
         "sk": "Goldman znížil oba ciele. Podporu čaká až keď Fed začne znižovať sadzby v druhej polovici 2027. Ak banky prestanú nakupovať, veštba padá.",
         "en": "Goldman cut both targets. It expects support only once the Fed starts cutting in the second half of 2027. If banks stop buying, the prediction falls."
       },
-      "nadpis": "4 150 $ do konca 2026, 4 800 $ do konca 2027",
-      "vestba": "dole",
-      "overene": "2026-11-13",
-      "fallback": true
+      "overene": "2026-12-07"
     },
     {
       "symbol": "SPX",
+      "nazov": "S&P 500",
+      "nazov_en": "S&P 500",
+      "vestba": "hore",
+      "nadpis": "8 000 až 9 000 do konca 2027",
+      "nadpis_en": "8,000 to 9,000 by end-2027",
+      "najnovsiZdrojDni": 21,
       "analytici": [
         {
           "meno": "Yardeni Research",
+          "ciel": "9 000",
+          "koniec": "2027",
           "datum": "2026-11-20",
           "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
         },
         {
           "meno": "Goldman Sachs",
+          "ciel": "8 700",
+          "koniec": "2027",
           "datum": "2026-11-20",
           "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
         },
         {
           "meno": "Morgan Stanley",
+          "ciel": "8 700",
+          "koniec": "2027",
           "datum": "2026-11-20",
-          "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
+          "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026",
+          "staryCiel": "8 000",
+          "staryCiel_en": "8,000"
         },
         {
           "meno": "Barclays",
+          "ciel": "8 700",
+          "koniec": "2027",
           "datum": "2026-11-20",
-          "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
+          "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026",
+          "staryCiel": "8 800",
+          "staryCiel_en": "8,800"
         },
         {
           "meno": "UBS Global Wealth Management",
+          "ciel": "8 200",
+          "koniec": "2027",
           "datum": "2026-11-20",
           "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
         },
         {
           "meno": "Ned Davis Research",
+          "ciel": "8 000",
+          "koniec": "2027",
           "datum": "2026-11-20",
           "zdrojUrl": "https://www.roic.ai/news/wall-street-sees-sp-500-rallying-in-2027-despite-ai-selloff-11-20-2026"
         }
@@ -77,28 +126,44 @@
         "sk": "Názory sa rozchádzajú: UBS GWM je neutrálny pre riziká okolo financovania AI a Ned Davis je najopatrnejší. Mizuho nevidí pred koncom roka jasný dôvod na obnovu technologických akcií.",
         "en": "Views diverge: UBS GWM is neutral on AI financing risks and Ned Davis is the most cautious. Mizuho sees no clear catalyst for a tech rebound before year-end."
       },
-      "nadpis": "8 000 až 9 000 do konca 2027",
-      "vestba": "hore",
-      "overene": "2026-11-20",
-      "fallback": true
+      "overene": "2026-12-07"
     },
     {
       "symbol": "BRENT",
+      "nazov": "Ropa Brent",
+      "nazov_en": "Brent crude",
+      "vestba": "dole",
+      "nadpis": "78 až 80 $ do konca 2027",
+      "nadpis_en": "$78 to $80 by end-2027",
+      "najnovsiZdrojDni": 23,
       "analytici": [
         {
           "meno": "Goldman Sachs",
+          "ciel": "78 $ (priemer 2027: 88 $)",
+          "koniec": "2027",
           "datum": "2026-11-15",
-          "zdrojUrl": "https://boereport.com/2026/11/15/goldman-sees-brent-easing-to-78-a-barrel-by-end-2027-as-markets-adapt/amp/"
+          "zdrojUrl": "https://boereport.com/2026/11/15/goldman-sees-brent-easing-to-78-a-barrel-by-end-2027-as-markets-adapt/amp/",
+          "ciel_en": "$78 (2027 average: $88)"
         },
         {
           "meno": "UBS",
+          "ciel": "80 $",
+          "koniec": "2027",
           "datum": "2026-11-18",
-          "zdrojUrl": "https://www.newsquawk.com/headlines/ubs-expects-brent-at-usd-80bbl-by-end-2027-assuming-supply-pressures-ease"
+          "zdrojUrl": "https://www.newsquawk.com/headlines/ubs-expects-brent-at-usd-80bbl-by-end-2027-assuming-supply-pressures-ease",
+          "ciel_en": "$80"
         },
         {
           "meno": "UBS",
+          "ciel": "110 $",
+          "koniec": "2026",
           "datum": "2026-10-28",
-          "zdrojUrl": "https://boereport.com/2026/10/28/ubs-raises-brent-outlook-sees-oil-at-110-bbl-by-end-2026/amp/"
+          "zdrojUrl": "https://boereport.com/2026/10/28/ubs-raises-brent-outlook-sees-oil-at-110-bbl-by-end-2026/amp/",
+          "ciel_en": "$110",
+          "poznamka": {
+            "sk": "overené len podľa titulku článku",
+            "en": "verified from the article headline only"
+          }
         }
       ],
       "dovod": {
@@ -109,33 +174,48 @@
         "sk": "Krátkodobo Goldman vidí riziko skoku nahor (útoky na lodnú dopravu, poškodená infraštruktúra). UBS ešte koncom októbra čakal Brent okolo 110 $ do konca 2026.",
         "en": "In the short run Goldman sees upside risk (shipping attacks, damaged infrastructure). UBS still expected Brent near $110 by end-2026 in late October."
       },
-      "nadpis": "78 až 80 $ do konca 2027",
-      "vestba": "dole",
-      "overene": "2026-11-18",
-      "fallback": true
+      "overene": "2026-12-07"
     },
     {
       "symbol": "BTC/USD",
+      "nazov": "Bitcoin",
+      "nazov_en": "Bitcoin",
+      "vestba": "bokom",
+      "nadpis": "65 000 až 170 000 $ (predikcie na rok 2026)",
+      "nadpis_en": "$65,000 to $170,000 (2026 predictions)",
+      "najnovsiZdrojDni": 367,
       "analytici": [
         {
           "meno": "JPMorgan",
+          "ciel": "150 000 – 170 000 $",
+          "koniec": "2026",
           "datum": "2025-12-09",
-          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"
+          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts",
+          "ciel_en": "$150,000 – $170,000"
         },
         {
           "meno": "Standard Chartered",
+          "ciel": "150 000 $",
+          "koniec": "2026",
           "datum": "2025-12-09",
-          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"
+          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts",
+          "ciel_en": "$150,000"
         },
         {
           "meno": "Citigroup",
+          "ciel": "143 000 $",
+          "koniec": "2026",
           "datum": "2025-12-09",
-          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"
+          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts",
+          "ciel_en": "$143,000"
         },
         {
           "meno": "Fidelity (J. Timmer)",
+          "ciel": "65 000 – 75 000 $",
+          "koniec": "2026",
           "datum": "2025-12-09",
-          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts"
+          "zdrojUrl": "https://www.coingecko.com/learn/bitcoin-price-predictions-expert-forecasts",
+          "ciel_en": "$65,000 – $75,000"
         }
       ],
       "dovod": {
@@ -146,23 +226,36 @@
         "sk": "Zastarané. Nenašiel som čerstvé predikcie od týchto bánk, tak ich nevydávam za aktuálne.",
         "en": "Out of date. I found no fresh predictions from these banks, so I do not pass them off as current."
       },
-      "nadpis": "65 000 až 170 000 $ (predikcie na rok 2026)",
-      "vestba": "bokom",
-      "overene": "2025-12-09",
-      "fallback": true
+      "overene": "2026-12-07"
     },
     {
       "symbol": "EUR/USD",
+      "nazov": "EUR/USD",
+      "nazov_en": "EUR/USD",
+      "vestba": "bokom",
+      "nadpis": "1,20 až 1,25",
+      "nadpis_en": "1.20 to 1.25",
+      "najnovsiZdrojDni": 163,
       "analytici": [
         {
           "meno": "MUFG",
+          "ciel": "1,20",
+          "koniec": "2027",
           "datum": "2026-07-01",
-          "zdrojUrl": "https://investinglive.com/centralbank/mufg-sees-euro-rallying-to-120-against-dollar-by-2027-as-ecb-nears-rate-peak-20260701/"
+          "zdrojUrl": "https://investinglive.com/centralbank/mufg-sees-euro-rallying-to-120-against-dollar-by-2027-as-ecb-nears-rate-peak-20260701/",
+          "ciel_en": "1.20",
+          "poznamka": {
+            "sk": "overené len podľa titulku článku",
+            "en": "verified from the article headline only"
+          }
         },
         {
           "meno": "ING",
+          "ciel": "1,22 – 1,25",
+          "koniec": "2026",
           "datum": "2025-08-20",
-          "zdrojUrl": "https://think.ing.com/articles/eur-usd-our-latest-views"
+          "zdrojUrl": "https://think.ing.com/articles/eur-usd-our-latest-views",
+          "ciel_en": "1.22 – 1.25"
         }
       ],
       "dovod": {
@@ -173,10 +266,7 @@
         "sk": "Zastarané. MUFG je z júla 2026 a ING z augusta 2025.",
         "en": "Out of date. MUFG is from July 2026 and ING from August 2025."
       },
-      "nadpis": "1,20 až 1,25",
-      "vestba": "bokom",
-      "overene": "2026-07-01",
-      "fallback": true
+      "overene": "2026-12-07"
     }
   ],
   "cards": [

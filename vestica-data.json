@@ -1,24 +1,147 @@
 {
-  "updatedAt": "2026-12-11T19:20:11.697Z",
+  "updatedAt": "2026-12-11T06:00:00.000Z",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
   "fallback": false,
+  "kartyDatum": "2026-12-11",
   "denna": {
     "datum": "2026-12-11",
-    "text": {
-      "sk": "Keď záhradu bičuje hlučný dážď a silný vietor ohýba konáre, najrozumnejším miestom zostáva lavička pod strech Toto nie je odporúčanie, len metafora na učenie.",
-      "en": "When loud rain lashes the garden and a strong wind bends the branches, the bench under the roof remains the most sensible place. This is not a recommendation, just a metaphor for learning."
-    },
+    "marketStateRef": "2026-12-11",
     "metafora": {
-      "sk": "Keď záhradu bičuje hlučný dážď a silný vietor ohýba konáre, najrozumnejším miestom zostáva lavička pod strech",
-      "en": "When loud rain lashes the garden and a strong wind bends the branches, the bench under the roof remains the most sensible place."
+      "en": "Today is like a cloud over a garden. Nothing is in a hurry, everything is just drifting. Just watch and let it breathe.",
+      "sk": "Dnešný deň je ako oblak nad záhradou. Nič sa neponáhľa, všetko sa len prevaľuje. Stačí pozorovať a nechať to dýchať."
     },
     "pocit": {
-      "sk": "STRACH",
-      "en": "FEAR"
+      "en": "UNCERTAINTY",
+      "sk": "NEISTOTA"
     },
-    "marketStateRef": "2026-12-11"
+    "text": {
+      "en": "Today is like a cloud over a garden. Nothing is in a hurry, everything is just drifting. Just watch and let it breathe. This is not a recommendation, just a metaphor for learning.",
+      "sk": "Dnešný deň je ako oblak nad záhradou. Nič sa neponáhľa, všetko sa len prevaľuje. Stačí pozorovať a nechať to dýchať. Toto nie je odporúčanie, len metafora na učenie."
+    }
   },
+  "karty": [
+    {
+      "symbol": "BTC/USD",
+      "cas": "2026-12-11T05:00:00.000Z",
+      "zdroje": {
+        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
+        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      },
+      "volatilitaStav": {
+        "sk": "OBLAK",
+        "en": "CLOUD"
+      },
+      "text": {
+        "sk": "Dnes to pripomína loď na nepokojnej hladine. Paluba sa kolíše a pohľad hľadá pevný bod. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "Today it resembles a boat on restless water. The deck sways and the eye looks for a steady point. This is not a recommendation, just a metaphor for learning."
+      },
+      "metafora": {
+        "sk": "Dnes to pripomína loď na nepokojnej hladine. Paluba sa kolíše a pohľad hľadá pevný bod.",
+        "en": "Today it resembles a boat on restless water. The deck sways and the eye looks for a steady point."
+      },
+      "pocit": {
+        "sk": "NEISTOTA",
+        "en": "UNCERTAINTY"
+      }
+    },
+    {
+      "symbol": "EUR/USD",
+      "cas": "2026-12-11T05:00:00.000Z",
+      "zdroje": {
+        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
+        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      },
+      "volatilitaStav": {
+        "sk": "OBLAK",
+        "en": "CLOUD"
+      },
+      "text": {
+        "sk": "Je to ako chodník v hmle. Kroky počuť, ale zákruta ešte nie je vidieť. Pomalá chôdza pomáha vnímať. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "It is like a path in the fog. You can hear footsteps, but the bend is not yet visible. Walking slowly helps you notice. This is not a recommendation, just a metaphor for learning."
+      },
+      "metafora": {
+        "sk": "Je to ako chodník v hmle. Kroky počuť, ale zákruta ešte nie je vidieť. Pomalá chôdza pomáha vnímať.",
+        "en": "It is like a path in the fog. You can hear footsteps, but the bend is not yet visible. Walking slowly helps you notice."
+      },
+      "pocit": {
+        "sk": "NEISTOTA",
+        "en": "UNCERTAINTY"
+      }
+    },
+    {
+      "symbol": "XAU/USD",
+      "cas": "2026-12-11T05:00:00.000Z",
+      "zdroje": {
+        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
+        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      },
+      "volatilitaStav": {
+        "sk": "OBLAK",
+        "en": "CLOUD"
+      },
+      "text": {
+        "sk": "Pripomína to plamienok v prievane. Mihá sa sem a tam. Chce to trpezlivé oko. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "It is like a small flame in a draught. It flickers this way and that. It takes a patient eye. This is not a recommendation, just a metaphor for learning."
+      },
+      "metafora": {
+        "sk": "Pripomína to plamienok v prievane. Mihá sa sem a tam. Chce to trpezlivé oko.",
+        "en": "It is like a small flame in a draught. It flickers this way and that. It takes a patient eye."
+      },
+      "pocit": {
+        "sk": "NEISTOTA",
+        "en": "UNCERTAINTY"
+      }
+    },
+    {
+      "symbol": "SPY",
+      "cas": "2026-12-11T05:00:00.000Z",
+      "zdroje": {
+        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
+        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      },
+      "volatilitaStav": {
+        "sk": "OBLAK",
+        "en": "CLOUD"
+      },
+      "text": {
+        "sk": "Podobá sa to na záhradu s premenlivým vánkom. Listy sa hýbu a vtáky ešte váhajú. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "It resembles a garden in a shifting breeze. The leaves move and the birds are still hesitating. This is not a recommendation, just a metaphor for learning."
+      },
+      "metafora": {
+        "sk": "Podobá sa to na záhradu s premenlivým vánkom. Listy sa hýbu a vtáky ešte váhajú.",
+        "en": "It resembles a garden in a shifting breeze. The leaves move and the birds are still hesitating."
+      },
+      "pocit": {
+        "sk": "NEISTOTA",
+        "en": "UNCERTAINTY"
+      }
+    },
+    {
+      "symbol": "QQQ",
+      "cas": "2026-12-11T05:00:00.000Z",
+      "zdroje": {
+        "sk": "Zdroje: Twelve Data (volatilita) + text vytvorila AI (Gemini)",
+        "en": "Sources: Twelve Data (volatility) + text created by AI (Gemini)"
+      },
+      "volatilitaStav": {
+        "sk": "OBLAK",
+        "en": "CLOUD"
+      },
+      "text": {
+        "sk": "Je to ako jazero, na ktorom sa krížia drobné vlnky. Obraz na hladine sa skladá a rozpadá. Toto nie je odporúčanie, len metafora na učenie.",
+        "en": "It is like a lake where small ripples cross. The reflection forms and breaks apart. This is not a recommendation, just a metaphor for learning."
+      },
+      "metafora": {
+        "sk": "Je to ako jazero, na ktorom sa krížia drobné vlnky. Obraz na hladine sa skladá a rozpadá.",
+        "en": "It is like a lake where small ripples cross. The reflection forms and breaks apart."
+      },
+      "pocit": {
+        "sk": "NEISTOTA",
+        "en": "UNCERTAINTY"
+      }
+    }
+  ],
   "cards": [
     {
       "datum": "2026-12-10",
@@ -35,456 +158,72 @@
         "en": "Yesterday was like still water. It was enough to wait until it settles. This is not a recommendation, just a metaphor for learning.",
         "sk": "Včerajší deň bol ako tichá voda. Stačilo počkať, kým sa usadí. Toto nie je odporúčanie, len metafora na učenie."
       }
-    }
-  ],
-  "karty": [
+    },
     {
-      "aktualizovane": "2026-11-13",
-      "analytici": [
-        {
-          "analytik": "Goldman Sachs",
-          "cil": "4 150 $",
-          "datum": "2026-11-13",
-          "datum_sk": "13. 11. 2026",
-          "hodnota": "4 150 $",
-          "koniec": "2026",
-          "koniecDatum": "2026",
-          "koniecRok": "2026",
-          "nazov": "Goldman Sachs",
-          "rok": "2026",
-          "url": "https://www.goldmansachs.com/",
-          "zdroj": "Goldman Sachs"
-        },
-        {
-          "analytik": "Goldman Sachs",
-          "cil": "4 800 $",
-          "datum": "2026-11-13",
-          "datum_sk": "13. 11. 2026",
-          "hodnota": "4 800 $",
-          "koniec": "2027",
-          "koniecDatum": "2027",
-          "koniecRok": "2027",
-          "nazov": "Goldman Sachs",
-          "rok": "2027",
-          "url": "https://www.goldmansachs.com/",
-          "zdroj": "Goldman Sachs"
-        }
-      ],
-      "datum": "2026-11-13",
-      "dovod": {
-        "en": "A hawkish Fed pressures investor positions. Central banks still buy, around 60 tonnes a month.",
-        "sk": "Jastrabí Fed tlačí na pozície investorov a dopyt po akciách klesá. Centrálne banky ale stále nakupujú, okolo 60 ton mesačne."
+      "datum": "2026-12-09",
+      "metafora": {
+        "en": "The day was like wind in the treetops. It moved, but broke nothing. It was enough to stay grounded.",
+        "sk": "Deň bol ako vietor v korunách stromov. Hýbal sa, ale nič nezlomil. Stačilo zostať pri zemi."
       },
-      "fallback": false,
-      "hacik": {
-        "en": "Goldman lowered both targets. Support is expected only when the Fed starts cutting rates in the second half of 2027.",
-        "sk": "Goldman znížil oba ciele. Podporu čaká až keď Fed začne znižovať sadzby v druhej polovici 2027. Ak banky prestanú nakupovať, veštba padá."
+      "pocit": {
+        "en": "UNCERTAINTY",
+        "sk": "NEISTOTA"
       },
-      "instrument": {
-        "en": "Gold (XAU)",
-        "sk": "Zlato (XAU)"
-      },
-      "nadpis": {
-        "en": "Gold",
-        "sk": "Zlato"
-      },
-      "nazov": {
-        "en": "Gold",
-        "sk": "Zlato"
-      },
-      "nazovInstrumentu": {
-        "en": "Gold",
-        "sk": "Zlato"
-      },
-      "overene": true,
-      "rozsah": {
-        "en": "$4,150 by end of 2026, $4,800 by end of 2027",
-        "sk": "4 150 $ do konca 2026, 4 800 $ do konca 2027"
-      },
-      "smer": "dole",
-      "smer_en": "down",
-      "symbol": "XAU",
-      "titul": {
-        "en": "Gold",
-        "sk": "Zlato"
-      },
-      "vestba": {
-        "en": "$4,150 by end of 2026, $4,800 by end of 2027",
-        "sk": "4 150 $ do konca 2026, 4 800 $ do konca 2027"
+      "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.",
+      "text": {
+        "en": "The day was like wind in the treetops. It moved, but broke nothing. It was enough to stay grounded. This is not a recommendation, just a metaphor for learning.",
+        "sk": "Deň bol ako vietor v korunách stromov. Hýbal sa, ale nič nezlomil. Stačilo zostať pri zemi. Toto nie je odporúčanie, len metafora na učenie."
       }
     },
     {
-      "aktualizovane": "2026-12-07",
-      "analytici": [
-        {
-          "analytik": "Barclays",
-          "cil": "8 700",
-          "datum": "2026-12-07",
-          "datum_sk": "7. 12. 2026",
-          "hodnota": "8 700",
-          "koniec": "2027",
-          "koniecDatum": "2027",
-          "koniecRok": "2027",
-          "nazov": "Barclays",
-          "rok": "2027",
-          "url": "https://www.barclays.com/",
-          "zdroj": "Barclays"
-        },
-        {
-          "analytik": "Deutsche Bank",
-          "cil": "9 000",
-          "datum": "2026-12-07",
-          "datum_sk": "7. 12. 2026",
-          "hodnota": "9 000",
-          "koniec": "2027",
-          "koniecDatum": "2027",
-          "koniecRok": "2027",
-          "nazov": "Deutsche Bank",
-          "rok": "2027",
-          "url": "https://www.db.com/",
-          "zdroj": "Deutsche Bank"
-        },
-        {
-          "analytik": "JPMorgan Chase",
-          "cil": "8 200",
-          "datum": "2026-12-07",
-          "datum_sk": "7. 12. 2026",
-          "hodnota": "8 200",
-          "koniec": "2027",
-          "koniecDatum": "2027",
-          "koniecRok": "2027",
-          "nazov": "JPMorgan Chase",
-          "rok": "2027",
-          "url": "https://www.jpmorganchase.com/",
-          "zdroj": "JPMorgan Chase"
-        },
-        {
-          "analytik": "Goldman Sachs",
-          "cil": "8 700",
-          "datum": "2026-12-07",
-          "datum_sk": "7. 12. 2026",
-          "hodnota": "8 700",
-          "koniec": "2027",
-          "koniecDatum": "2027",
-          "koniecRok": "2027",
-          "nazov": "Goldman Sachs",
-          "rok": "2027",
-          "url": "https://www.goldmansachs.com/",
-          "zdroj": "Goldman Sachs"
-        }
-      ],
+      "datum": "2026-12-08",
+      "metafora": {
+        "en": "The morning was foggy, the afternoon clearer. Not every day has to be clear from the morning. Just wait for a moment of clarity.",
+        "sk": "Ráno bolo hmlisté, popoludnie jasnejšie. Nie každý deň musí byť jasný od rána. Stačí počkať na chvíľu jasu."
+      },
+      "pocit": {
+        "en": "CALM",
+        "sk": "KĽUD"
+      },
+      "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.",
+      "text": {
+        "en": "The morning was foggy, the afternoon clearer. Not every day has to be clear from the morning. Just wait for a moment of clarity. This is not a recommendation, just a metaphor for learning.",
+        "sk": "Ráno bolo hmlisté, popoludnie jasnejšie. Nie každý deň musí byť jasný od rána. Stačí počkať na chvíľu jasu. Toto nie je odporúčanie, len metafora na učenie."
+      }
+    },
+    {
       "datum": "2026-12-07",
-      "dovod": {
-        "en": "Analysts expect profit growth and continued demand for AI stocks.",
-        "sk": "Analytici čakajú rast ziskov firiem a pokračujúci dopyt po AI akciách."
+      "metafora": {
+        "en": "The day was like rain on a roof. It pounded, but the house stayed dry. It was enough not to open the door wide.",
+        "sk": "Deň bol ako dážď na streche. Búchal, ale dom ostal suchý. Stačilo neotvárať dvere dokorán."
       },
-      "fallback": false,
-      "hacik": {
-        "en": "The range is wide. One weak earnings season is enough for the top to fall.",
-        "sk": "Rozsah je široký. Stačí jedna slabšia sezóna výsledkov a horná hranica padá."
+      "pocit": {
+        "en": "FEAR",
+        "sk": "STRACH"
       },
-      "instrument": {
-        "en": "S&P 500 (SPX)",
-        "sk": "S&P 500 (SPX)"
-      },
-      "nadpis": {
-        "en": "S&P 500",
-        "sk": "S&P 500"
-      },
-      "nazov": {
-        "en": "S&P 500",
-        "sk": "S&P 500"
-      },
-      "nazovInstrumentu": {
-        "en": "S&P 500",
-        "sk": "S&P 500"
-      },
-      "overene": true,
-      "rozsah": {
-        "en": "8,000 to 9,000 by end of 2027",
-        "sk": "8 000 až 9 000 do konca 2027"
-      },
-      "smer": "hore",
-      "smer_en": "up",
-      "symbol": "SPX",
-      "titul": {
-        "en": "S&P 500",
-        "sk": "S&P 500"
-      },
-      "vestba": {
-        "en": "8,000 to 9,000 by end of 2027",
-        "sk": "8 000 až 9 000 do konca 2027"
+      "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.",
+      "text": {
+        "en": "The day was like rain on a roof. It pounded, but the house stayed dry. It was enough not to open the door wide. This is not a recommendation, just a metaphor for learning.",
+        "sk": "Deň bol ako dážď na streche. Búchal, ale dom ostal suchý. Stačilo neotvárať dvere dokorán. Toto nie je odporúčanie, len metafora na učenie."
       }
     },
     {
-      "aktualizovane": "2026-11-18",
-      "analytici": [
-        {
-          "analytik": "Goldman Sachs",
-          "cil": "78 $",
-          "datum": "2026-11-15",
-          "datum_sk": "15. 11. 2026",
-          "hodnota": "78 $",
-          "koniec": "2027",
-          "koniecDatum": "2027",
-          "koniecRok": "2027",
-          "nazov": "Goldman Sachs",
-          "rok": "2027",
-          "url": "https://www.goldmansachs.com/",
-          "zdroj": "Goldman Sachs"
-        },
-        {
-          "analytik": "UBS",
-          "cil": "80 $",
-          "datum": "2026-11-18",
-          "datum_sk": "18. 11. 2026",
-          "hodnota": "80 $",
-          "koniec": "2027",
-          "koniecDatum": "2027",
-          "koniecRok": "2027",
-          "nazov": "UBS",
-          "rok": "2027",
-          "url": "https://www.ubs.com/",
-          "zdroj": "UBS"
-        },
-        {
-          "analytik": "UBS",
-          "cil": "80 $",
-          "datum": "2026-10-28",
-          "datum_sk": "28. 10. 2026",
-          "hodnota": "80 $",
-          "koniec": "2026",
-          "koniecDatum": "2026",
-          "koniecRok": "2026",
-          "nazov": "UBS",
-          "rok": "2026",
-          "url": "https://www.ubs.com/",
-          "zdroj": "UBS"
-        }
-      ],
-      "datum": "2026-11-18",
-      "dovod": {
-        "en": "Analysts expect balanced supply and demand, without a large supply shock.",
-        "sk": "Analytici čakajú vyrovnanú ponuku a dopyt, bez veľkého šoku v dodávkach."
+      "datum": "2026-12-06",
+      "metafora": {
+        "en": "The day was like sun after rain. Everything shone, but nothing hurried. It was enough to look outside.",
+        "sk": "Deň bol ako slnko po daždi. Všetko sa lesklo, ale nič sa neponáhľalo. Stačilo sa pozrieť von."
       },
-      "fallback": false,
-      "hacik": {
-        "en": "Breaking above $100 would require a proven supply disruption.",
-        "sk": "Prekonanie 100 $ by vyžadovalo reálne dokázané obmedzenie dodávok ropy."
+      "pocit": {
+        "en": "CALM",
+        "sk": "KĽUD"
       },
-      "instrument": {
-        "en": "Brent Oil (BRENT)",
-        "sk": "Ropa Brent (BRENT)"
-      },
-      "nadpis": {
-        "en": "Brent Oil",
-        "sk": "Ropa Brent"
-      },
-      "nazov": {
-        "en": "Brent Oil",
-        "sk": "Ropa Brent"
-      },
-      "nazovInstrumentu": {
-        "en": "Brent Oil",
-        "sk": "Ropa Brent"
-      },
-      "overene": true,
-      "rozsah": {
-        "en": "$78 to $80 by end of 2027",
-        "sk": "78 až 80 $ do konca 2027"
-      },
-      "smer": "dole",
-      "smer_en": "down",
-      "symbol": "BRENT",
-      "titul": {
-        "en": "Brent Oil",
-        "sk": "Ropa Brent"
-      },
-      "vestba": {
-        "en": "$78 to $80 by end of 2027",
-        "sk": "78 až 80 $ do konca 2027"
-      }
-    },
-    {
-      "aktualizovane": "2025-12-09",
-      "analytici": [
-        {
-          "analytik": "JPMorgan",
-          "cil": "150 000-170 000 $",
-          "datum": "2025-12-09",
-          "datum_sk": "9. 12. 2025",
-          "hodnota": "150 000-170 000 $",
-          "koniec": "2026",
-          "koniecDatum": "2026",
-          "koniecRok": "2026",
-          "nazov": "JPMorgan",
-          "rok": "2026",
-          "url": "https://www.jpmorganchase.com/",
-          "zdroj": "JPMorgan"
-        },
-        {
-          "analytik": "Standard Chartered",
-          "cil": "150 000 $",
-          "datum": "2025-12-09",
-          "datum_sk": "9. 12. 2025",
-          "hodnota": "150 000 $",
-          "koniec": "2026",
-          "koniecDatum": "2026",
-          "koniecRok": "2026",
-          "nazov": "Standard Chartered",
-          "rok": "2026",
-          "url": "https://www.sc.com/",
-          "zdroj": "Standard Chartered"
-        },
-        {
-          "analytik": "Citigroup",
-          "cil": "143 000 $",
-          "datum": "2025-12-09",
-          "datum_sk": "9. 12. 2025",
-          "hodnota": "143 000 $",
-          "koniec": "2026",
-          "koniecDatum": "2026",
-          "koniecRok": "2026",
-          "nazov": "Citigroup",
-          "rok": "2026",
-          "url": "https://www.citigroup.com/",
-          "zdroj": "Citigroup"
-        },
-        {
-          "analytik": "Fidelity (J. Timmer)",
-          "cil": "65 000-75 000 $",
-          "datum": "2025-12-09",
-          "datum_sk": "9. 12. 2025",
-          "hodnota": "65 000-75 000 $",
-          "koniec": "2026",
-          "koniecDatum": "2026",
-          "koniecRok": "2026",
-          "nazov": "Fidelity",
-          "rok": "2026",
-          "url": "https://www.fidelity.com/",
-          "zdroj": "Fidelity"
-        }
-      ],
-      "datum": "2025-12-09",
-      "dovod": {
-        "en": "JPMorgan and Standard Chartered expected growth via ETF inflows.",
-        "sk": "JPMorgan a Standard Chartered čakali rast cez príliv peňazí do ETF."
-      },
-      "fallback": true,
-      "hacik": {
-        "en": "Outdated. No fresh predictions found, these are old cards.",
-        "sk": "Zastarané. Nenášiel som čerstvé predikcie, toto sú staré karty."
-      },
-      "instrument": {
-        "en": "Bitcoin (BTC/USD)",
-        "sk": "Bitcoin (BTC/USD)"
-      },
-      "nadpis": {
-        "en": "Bitcoin",
-        "sk": "Bitcoin"
-      },
-      "nazov": {
-        "en": "Bitcoin",
-        "sk": "Bitcoin"
-      },
-      "nazovInstrumentu": {
-        "en": "Bitcoin",
-        "sk": "Bitcoin"
-      },
-      "overene": false,
-      "rozsah": {
-        "en": "$65,000 to $170,000 (predictions for 2026)",
-        "sk": "65 000 až 170 000 $ (predikcie na rok 2026)"
-      },
-      "smer": "hore",
-      "smer_en": "up",
-      "symbol": "BTC/USD",
-      "titul": {
-        "en": "Bitcoin",
-        "sk": "Bitcoin"
-      },
-      "vestba": {
-        "en": "$65,000 to $170,000 (predictions for 2026)",
-        "sk": "65 000 až 170 000 $ (predikcie na rok 2026)"
-      }
-    },
-    {
-      "aktualizovane": "2026-07-01",
-      "analytici": [
-        {
-          "analytik": "MUFG",
-          "cil": "1,20",
-          "datum": "2026-07-01",
-          "datum_sk": "1. 7. 2026",
-          "hodnota": "1,20",
-          "koniec": "2027",
-          "koniecDatum": "2027",
-          "koniecRok": "2027",
-          "nazov": "MUFG",
-          "rok": "2027",
-          "url": "https://www.mufrg.com/",
-          "zdroj": "MUFG"
-        },
-        {
-          "analytik": "ING",
-          "cil": "1,22-1,25",
-          "datum": "2025-08-20",
-          "datum_sk": "20. 8. 2025",
-          "hodnota": "1,22-1,25",
-          "koniec": "2026",
-          "koniecDatum": "2026",
-          "koniecRok": "2026",
-          "nazov": "ING",
-          "rok": "2026",
-          "url": "https://www.ing.com/",
-          "zdroj": "ING"
-        }
-      ],
-      "datum": "2026-07-01",
-      "dovod": {
-        "en": "MUFG expects euro to 1.20 by 2027, when ECB reaches peak rates.",
-        "sk": "MUFG čaká euro k 1,20 do 2027, keď ECB dosiahne vrchol sadzieb."
-      },
-      "fallback": true,
-      "hacik": {
-        "en": "Outdated. MUFG is from July 2026 and ING from August 2025.",
-        "sk": "Zastarané. MUFG je z júla 2026 a ING z augusta 2025."
-      },
-      "instrument": {
-        "en": "Euro / Dollar (EUR/USD)",
-        "sk": "Euro / Dolár (EUR/USD)"
-      },
-      "nadpis": {
-        "en": "Euro / Dollar",
-        "sk": "Euro / Dolár"
-      },
-      "nazov": {
-        "en": "Euro / Dollar",
-        "sk": "Euro / Dolár"
-      },
-      "nazovInstrumentu": {
-        "en": "Euro / Dollar",
-        "sk": "Euro / Dolár"
-      },
-      "overene": false,
-      "rozsah": {
-        "en": "1.20 to 1.25",
-        "sk": "1,20 až 1,25"
-      },
-      "smer": "hore",
-      "smer_en": "up",
-      "symbol": "EUR/USD",
-      "titul": {
-        "en": "Euro / Dollar",
-        "sk": "Euro / Dolár"
-      },
-      "vestba": {
-        "en": "1.20 to 1.25",
-        "sk": "1,20 až 1,25"
+      "poznamka": "Archív - nie je aktuálna veštba. Pozri, čo hovorili banky.",
+      "text": {
+        "en": "The day was like sun after rain. Everything shone, but nothing hurried. It was enough to look outside. This is not a recommendation, just a metaphor for learning.",
+        "sk": "Deň bol ako slnko po daždi. Všetko sa lesklo, ale nič sa neponáhľalo. Stačilo sa pozrieť von. Toto nie je odporúčanie, len metafora na učenie."
       }
     }
   ],
-  "kartyDatum": "2026-12-11",
   "maxFreshDays": 2,
   "staleDays": 3,
   "updated": "2026-12-11"

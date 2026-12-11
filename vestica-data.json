@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T14:15:44.052Z",
+  "updatedAt": "2026-12-11T18:19:14.373Z",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
   "fallback": true,
@@ -10,12 +10,12 @@
   "denna": {
     "datum": "2026-12-11",
     "text": {
-      "sk": "izing the Text (Slovak): Keď záhradou bičuje divoký víchor, múdry záhradník nesadí nové semená, Toto nie je odporúčanie, len metafora na učenie.",
-      "en": "When a wild gale whips through the garden, a wise gardener does not plant new seeds, This is not a recommendation, just a metaphor for learning."
+      "sk": "V najprudšej búrke múdry záhradník neseje nové semená, ale v pokoji pozoruje, ako divoký vietor skúša pevnosť hlbokých Toto nie je odporúčanie, len metafora na učenie.",
+      "en": "In the fiercest storm, a wise gardener does not sow new seeds, but calmly observes how the wild wind tests the strength of the deep. This is not a recommendation, just a metaphor for learning."
     },
     "metafora": {
-      "sk": "izing the Text (Slovak): Keď záhradou bičuje divoký víchor, múdry záhradník nesadí nové semená,",
-      "en": "When a wild gale whips through the garden, a wise gardener does not plant new seeds,"
+      "sk": "V najprudšej búrke múdry záhradník neseje nové semená, ale v pokoji pozoruje, ako divoký vietor skúša pevnosť hlbokých",
+      "en": "In the fiercest storm, a wise gardener does not sow new seeds, but calmly observes how the wild wind tests the strength of the deep."
     },
     "pocit": {
       "sk": "STRACH",
@@ -133,7 +133,8 @@
         "sk": "Hlavným rizikom sú vyššie úrokové sadzby, najmä keď výnosy 10-ročných dlhopisov vzrástli nad 5 % až k 5,25 %. Problémom môže byť aj prípadný pokles korporátnych ziskov či taktické riziká vedúce k 5 % až 10 % korekcii na trhu. Ročné prognózy Wall Street navyše historicky často výrazne netrafia cieľ.",
         "en": "The main risk is higher interest rates, especially as 10-year Treasury yields climbed above 5% up to 5.25%. A potential decline in corporate profits or tactical risks leading to a 5% to 10% market pullback could also be an issue. Furthermore, annual Wall Street forecasts historically have a long track record of missing the mark by a wide margin."
       },
-      "overene": "2026-12-11"
+      "overene": "2026-12-11",
+      "fallback": true
     },
     {
       "symbol": "BRENT",

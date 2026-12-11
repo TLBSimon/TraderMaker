@@ -1,17 +1,17 @@
 {
   "datum": "2026-12-11",
-  "aktualizovane": "2026-12-11T14:06:24.206Z",
+  "aktualizovane": "2026-12-11T18:12:38.117Z",
   "zdroj": "Twelve Data",
   "oneskorenieMinut": 15,
   "verejne": false,
   "volatilita": {
-    "uroven": 77,
+    "uroven": 76,
     "stav": "BÚRKA",
     "stav_en": "STORM"
   },
   "sellBuy": {
-    "buyPercent": 40,
-    "sellPercent": 60,
+    "buyPercent": 20,
+    "sellPercent": 80,
     "bezJasnehoTlaku": false,
     "pouziteSymboly": 5,
     "rozpisPoSymboloch": [
@@ -19,46 +19,46 @@
         "symbol": "BTC/USD",
         "tlak": "predajný",
         "tlak_en": "selling",
-        "rsi14": 41.6,
+        "rsi14": 46.2,
         "nadSMA20": false,
-        "volatilita": 53,
-        "poslednaSviecka": "2026-12-11T13:00:00.000Z"
+        "volatilita": 55,
+        "poslednaSviecka": "2026-12-11T17:00:00.000Z"
       },
       {
         "symbol": "EUR/USD",
-        "tlak": "nákupný",
-        "tlak_en": "buying",
-        "rsi14": 57.6,
-        "nadSMA20": true,
-        "volatilita": 93,
-        "poslednaSviecka": "2026-12-11T13:00:00.000Z"
+        "tlak": "predajný",
+        "tlak_en": "selling",
+        "rsi14": 43.9,
+        "nadSMA20": false,
+        "volatilita": 84,
+        "poslednaSviecka": "2026-12-11T17:00:00.000Z"
       },
       {
         "symbol": "XAU/USD",
         "tlak": "nákupný",
         "tlak_en": "buying",
-        "rsi14": 51.2,
+        "rsi14": 52.6,
         "nadSMA20": true,
-        "volatilita": 83,
-        "poslednaSviecka": "2026-12-11T13:00:00.000Z"
+        "volatilita": 77,
+        "poslednaSviecka": "2026-12-11T17:00:00.000Z"
       },
       {
         "symbol": "SPY",
         "tlak": "predajný",
         "tlak_en": "selling",
-        "rsi14": 27.4,
+        "rsi14": 39.1,
         "nadSMA20": false,
-        "volatilita": 81,
-        "poslednaSviecka": "2026-12-10T21:30:00.000Z"
+        "volatilita": 84,
+        "poslednaSviecka": "2026-12-11T17:30:00.000Z"
       },
       {
         "symbol": "QQQ",
         "tlak": "predajný",
         "tlak_en": "selling",
-        "rsi14": 32.2,
+        "rsi14": 47.3,
         "nadSMA20": false,
-        "volatilita": 75,
-        "poslednaSviecka": "2026-12-10T21:30:00.000Z"
+        "volatilita": 80,
+        "poslednaSviecka": "2026-12-11T17:30:00.000Z"
       }
     ],
     "nepouziteSymboly": []
@@ -66,8 +66,8 @@
   "emocia": {
     "sk": "STRACH",
     "en": "FEAR",
-    "dovod": "Volatilita 77 (BÚRKA), nákupný tlak 40 % / predajný 60 %. Pravidlo 1: vysoká volatilita a prevláda predajný tlak.",
-    "dovod_en": "Volatility 77 (STORM), buying pressure 40% / selling 60%. Rule 1: high volatility and selling pressure prevails."
+    "dovod": "Volatilita 76 (BÚRKA), nákupný tlak 20 % / predajný 80 %. Pravidlo 1: vysoká volatilita a prevláda predajný tlak.",
+    "dovod_en": "Volatility 76 (STORM), buying pressure 20% / selling 80%. Rule 1: high volatility and selling pressure prevails."
   },
   "fallback": false
 }

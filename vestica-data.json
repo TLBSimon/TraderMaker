@@ -1,22 +1,21 @@
 {
-  "updatedAt": "2026-12-11T11:56:11.781Z",
+  "updatedAt": "2026-12-11T14:03:57.509Z",
   "zdroj": "Gemini + Twelve Data",
   "model": "gemini-3.6-flash",
   "fallback": true,
-  "poznamka": "Dnes sa neaktualizovalo, použité včerajšie dáta.",
-  "poznamka_en": "Not updated today, yesterday's data is used.",
-  "fallbackDatum": "2026-12-11",
+  "poznamka": "Staršie karty, neaktualizované.",
+  "poznamka_en": "Older cards, not updated.",
   "kartyFallback": true,
   "kartyDatum": "2026-12-11",
   "denna": {
     "datum": "2026-12-11",
     "text": {
-      "sk": "Keď záhradou zmeta silný víchor a stromy sa ohýbajú pod náporom tmy, múdry pestovateľ sa nesnaží sadi Toto nie je odporúčanie, len metafora na učenie.",
-      "en": "When a strong gale sweeps through the garden and the trees bend under the force of darkness, a wise grower does not try to plant This is not a recommendation, just a metaphor for learning."
+      "sk": "Keď divoký víchor ohýba konáre a krajinu zovrie chladný strach, múdry záhradník netlačí na rast a Toto nie je odporúčanie, len metafora na učenie.",
+      "en": "When a wild gale bends the branches and cold fear grips the landscape, the wise gardener does not force growth and This is not a recommendation, just a metaphor for learning."
     },
     "metafora": {
-      "sk": "Keď záhradou zmeta silný víchor a stromy sa ohýbajú pod náporom tmy, múdry pestovateľ sa nesnaží sadi",
-      "en": "When a strong gale sweeps through the garden and the trees bend under the force of darkness, a wise grower does not try to plant"
+      "sk": "Keď divoký víchor ohýba konáre a krajinu zovrie chladný strach, múdry záhradník netlačí na rast a",
+      "en": "When a wild gale bends the branches and cold fear grips the landscape, the wise gardener does not force growth and"
     },
     "pocit": {
       "sk": "STRACH",
@@ -136,7 +135,8 @@
         "sk": "Hlavným rizikom sú vyššie úrokové sadzby, pričom výnos 10-ročných Treasury dlhopisov už prekročil 5 %. Ročné predpovede z Wall Street navyše historicky často výrazne netrafia cieľ a zaostávajú za výkonom trhu.",
         "en": "The main risk is higher interest rates, with the 10-year Treasury yield climbing above 5%. Furthermore, annual Wall Street forecasts historically often miss the mark by a wide margin and lag actual market performance."
       },
-      "overene": "2026-12-11"
+      "overene": "2026-12-11",
+      "fallback": true
     },
     {
       "symbol": "BRENT",
@@ -186,7 +186,8 @@
         "sk": "Prekonanie hranice 100 dolárov za barel vyžaduje reálne dôkazy o obmedzení dodávok ropy na trh. V krátkodobom horizonte navyše očakávania vyššieho exportu vyvíjajú tlak na pokles cien.",
         "en": "A surge past $100 a barrel requires actual evidence of constraints on deliverable supply. In the immediate term, expectations of higher exports put downward pressure on the market."
       },
-      "overene": "2026-12-11"
+      "overene": "2026-12-11",
+      "fallback": true
     },
     {
       "symbol": "BTC/USD",

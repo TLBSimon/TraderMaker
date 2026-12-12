@@ -20,8 +20,8 @@ button{font:inherit;color:inherit}
 .top a{color:#fff;text-decoration:none}.top b{color:var(--gold)}
 /* hero */
 .scene{position:relative;overflow:hidden}
-.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,var(--bg))}
-#brana{min-height:100svh;background:linear-gradient(180deg,rgba(7,14,26,.62) 0%,rgba(7,14,26,.08) 48%,rgba(7,14,26,.12) 100%),url(assets/rozhladna/alpy-vychod.webp) center 70%/cover no-repeat,linear-gradient(#0a1830,#27467a 55%,#e98f55)}
+.scene::after{content:"";pointer-events:none;position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,var(--bg))}
+#brana{min-height:100svh;background:linear-gradient(180deg,rgba(7,14,26,.9) 0%,rgba(7,14,26,.76) 30%,rgba(7,14,26,.4) 60%,rgba(7,14,26,.3) 100%),radial-gradient(ellipse 70% 55% at 30% 26%,rgba(7,14,26,.6),transparent 70%),url(assets/rozhladna/alpy-vychod.webp) center/cover no-repeat,linear-gradient(#0a1830,#17325a 60%,#27467a)}
 #brana .wrap{padding-top:clamp(110px,22vh,230px)}
 h1{font-size:clamp(58px,15vw,176px);font-weight:700;letter-spacing:-.035em;color:#fff;text-shadow:0 4px 40px rgba(7,14,26,.55)}
 .lead{margin-top:22px;max-width:26ch;font:400 clamp(20px,2.8vw,32px)/1.3 Georgia,serif;color:#fff;text-shadow:0 2px 16px rgba(7,14,26,.7)}
@@ -85,7 +85,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .win .cv{flex:1;height:auto;min-height:0}
 .win .fsb{display:none}.win .fsx{display:inline-flex}
 /* zaver */
-#zaver{min-height:90svh;background:linear-gradient(180deg,#070E1A 0%,rgba(7,14,26,.3) 38%,rgba(7,14,26,.5) 100%),url(assets/rozhladna/himalaje.webp) center bottom/cover no-repeat,linear-gradient(#070E1A,#2a1b4d)}
+#zaver{min-height:90svh;background:linear-gradient(180deg,#070E1A 0%,#1b1440 70%,#2a1b4d 100%)}
+#zaver::before{content:"";position:absolute;left:0;right:0;top:0;height:50svh;pointer-events:none;background:linear-gradient(180deg,rgba(7,14,26,.62) 0%,rgba(7,14,26,.18) 48%,rgba(7,14,26,.3) 100%),url(assets/rozhladna/himalaje.webp) center top/cover no-repeat;background-size:100% 100%,max(100vw,160svh) auto;background-position:0 0,center top;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 #zaver .wrap{padding-top:clamp(90px,16vh,170px)}
 #zaver h2{font-size:clamp(34px,6.4vw,84px);font-weight:700;letter-spacing:-.02em;max-width:14ch;color:#fff}
 #zaver a.back{display:inline-block;margin-top:30px;padding:13px 24px;border:2px solid var(--gold);text-decoration:none;font-weight:600;background:rgba(7,14,26,.5)}
@@ -96,10 +97,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(prefers-reduced-motion:reduce){.win,#fs{transition:none}html{scroll-behavior:auto}}
 
 :root{--up:#15803D;--upb:#22C55E;--dn:#B91C1C;--dnb:#EF4444}
-#prech{padding:0 0 clamp(70px,10vw,130px)}
+#prech{position:relative;padding:0 0 clamp(70px,10vw,130px);background:linear-gradient(180deg,var(--bg) 0%,rgba(7,14,26,.8) 14%,rgba(7,14,26,.68) 42%,rgba(7,14,26,.86) 66%,var(--bg) 100%),url(assets/rozhladna/les.webp) center/cover no-repeat,linear-gradient(#0c1f1a,#07121a)}
 #prech .wrap{padding-top:clamp(48px,7vw,90px)}
-.forest{position:relative;height:clamp(300px,46vw,520px);overflow:hidden;background:linear-gradient(var(--bg),rgba(7,14,26,.3) 28%,rgba(7,14,26,.5) 100%),url(assets/rozhladna/les.webp) center/cover no-repeat,linear-gradient(#0c1f1a,#07121a)}
-.forest::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(transparent,var(--bg))}
+.forest{position:relative;height:clamp(300px,46vw,520px);overflow:hidden}
 .trees{position:absolute;left:0;right:0;bottom:0;height:80%;pointer-events:none}
 .tr{position:absolute}
 .tr i{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px}

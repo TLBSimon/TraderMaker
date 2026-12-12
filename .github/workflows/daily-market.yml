@@ -36,7 +36,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -84,6 +84,16 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
           MARKET_STATE_PUBLIC: ${{ vars.MARKET_STATE_PUBLIC || 'false' }}
         run: node scripts/update-market.js
+
+      - name: Sviečky pre Rozhľadňu (scripts/update-candles.js)
+        if: steps.gate.outputs.run == 'true' && hashFiles('scripts/update-candles.js') != ''
+        # nech prípadná chyba sviečok nezablokuje commit Veštice
+        continue-on-error: true
+        shell: bash
+        env:
+          TZ: Europe/Bratislava
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+        run: node scripts/update-candles.js
 
       - name: Skript ešte neexistuje
         if: steps.gate.outputs.run == 'true' && hashFiles('scripts/update-market.js') == ''

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="sk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rozhľadňa — TraderMaker</title>
+<meta name="description" content="Rozhľadňa: päť nástrojov, blueprint graf, vlastná kresba a otázka, či by to bolelo. Len vzdelávanie, nie odporúčanie.">
+<link rel="alternate" hreflang="en" href="/en/rozhladna.html">
+<style>
+:root{--bg:#070E1A;--gold:#E8B923;--vio:#A855F7;--b1:#1A3A5C;--b2:#2B5A8A;--ink:#EAF2FB;--mut:#A9C0DB}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body.fsopen{overflow:hidden}
+h1,h2,h3,.ser{font-family:Georgia,"Times New Roman",serif}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);position:relative}
+/* nav */
+.top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px clamp(20px,4vw,48px);font-size:14px;letter-spacing:.08em}
+.top a{color:#fff;text-decoration:none}.top b{color:var(--gold)}
+/* hero */
+.scene{position:relative;overflow:hidden}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,var(--bg))}
+#brana{min-height:100svh;background:linear-gradient(180deg,rgba(7,14,26,.62) 0%,rgba(7,14,26,.08) 48%,rgba(7,14,26,.12) 100%),url(assets/rozhladna/alpy-vychod.webp) center 70%/cover no-repeat,linear-gradient(#0a1830,#27467a 55%,#e98f55)}
+#brana .wrap{padding-top:clamp(110px,22vh,230px)}
+h1{font-size:clamp(58px,15vw,176px);font-weight:700;letter-spacing:-.035em;color:#fff;text-shadow:0 4px 40px rgba(7,14,26,.55)}
+.lead{margin-top:22px;max-width:26ch;font:400 clamp(20px,2.8vw,32px)/1.3 Georgia,serif;color:#fff;text-shadow:0 2px 16px rgba(7,14,26,.7)}
+.lead::after{content:"";display:block;width:110px;height:5px;background:var(--gold);margin-top:26px}
+/* prechadzka */
+#prech{padding:clamp(80px,13vw,170px) 0 clamp(70px,10vw,130px)}
+#prech h2{font-size:clamp(28px,4.4vw,54px);max-width:20ch;font-weight:400}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(34px,5vw,70px);margin-top:clamp(44px,6vw,72px)}
+.step b{display:block;font:700 72px/1 Georgia,serif;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.step h3{margin-top:10px;font-size:24px;font-weight:400}
+.step p{margin-top:8px;color:var(--mut);max-width:30ch}
+/* jadro */
+#jadro{position:relative;overflow:clip;padding:clamp(60px,8vw,110px) 0 clamp(80px,10vw,150px);
+background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(160deg,var(--b1),var(--b2))}
+#jadro::before,#jadro::after{content:"";position:absolute;left:0;right:0;height:90px;pointer-events:none}
+#jadro::before{top:0;background:linear-gradient(var(--bg),transparent)}
+#jadro::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
+.ruler{position:absolute;z-index:1;top:34px;right:-40px;width:min(430px,62vw);height:44px;background:#E6DCBE;border-radius:3px;transform:rotate(-4.5deg);box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:.94;pointer-events:none}
+.ruler::before{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,#3b3322 0 1px,transparent 1px 10px)}
+.ruler::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#3b3322 0 1.5px,transparent 1.5px 50px)}
+.tabs{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:2}
+.tabs button,.tl button{cursor:pointer;background:transparent;border:1.5px solid rgba(255,255,255,.55);min-height:44px;padding:8px 18px;font-weight:600;font-size:15px;border-radius:2px}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#07101d}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:clamp(28px,4vw,64px);margin-top:34px;padding-left:clamp(0px,7vw,110px);align-items:start}
+.gut{position:absolute;left:0;top:0;bottom:0;width:60px;display:none;align-items:center;justify-content:center;color:var(--mut);font-size:13px;letter-spacing:.3em}
+.gut span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.card{display:flex;flex-direction:column;border:1.5px solid rgba(255,255,255,.8);background:rgba(6,16,32,.62);box-shadow:0 36px 70px rgba(0,0,0,.4);min-width:0}
+.ch{padding:20px 22px 6px}
+.ch h2{font-size:clamp(24px,3vw,34px);font-weight:400}
+.ch p{color:var(--mut);font-size:15px}
+.tl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 22px 14px}
+.tl button{min-height:38px;padding:4px 12px;font-size:14px;border-color:rgba(255,255,255,.35)}
+.tl button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.tl .sep{width:1px;height:24px;background:rgba(255,255,255,.3);margin:0 4px}
+.seg{display:flex}.seg button{border-radius:0}.seg button+button{border-left:0}
+.seg button.on{background:rgba(168,85,247,.28);border-color:var(--vio)}
+.ind{margin-left:auto;font-size:13px;color:var(--mut)}
+.cv{position:relative;height:clamp(380px,50vw,640px);border-top:1px solid rgba(255,255,255,.25)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bdg{position:absolute;left:12px;top:10px;font-size:12px;color:var(--mut);background:rgba(7,14,26,.7);padding:3px 8px;pointer-events:none;max-width:70%}
+.bdg.warn{color:var(--gold)}
+.fsb{position:absolute;right:12px;bottom:12px;z-index:2;cursor:pointer;background:rgba(7,14,26,.8);border:1.5px solid rgba(255,255,255,.7);min-height:40px;padding:6px 14px;font-size:14px;border-radius:2px}
+.fsx{display:none;margin-left:8px}
+.done{margin-top:34px;font:400 clamp(18px,2.3vw,26px)/1.4 Georgia,serif}
+.done b{color:var(--gold);font-weight:700}
+/* panel */
+.panel{border-left:1px dashed rgba(255,255,255,.5);padding-left:28px;min-width:0}
+.panel section{margin-bottom:26px}
+.panel h3{font:600 14px system-ui,sans-serif;color:var(--mut);margin-bottom:6px;letter-spacing:.04em}
+.panel .tg{font:italic 400 22px/1.3 Georgia,serif;margin-bottom:26px}
+.panel .kom{font:400 22px/1.4 Georgia,serif;color:#fff}
+.panel p{font-size:16px}
+.risk{border:2px solid var(--gold);padding:18px 18px 8px;background:rgba(232,185,35,.07)}
+.risk p{font-weight:600}.risk ul{margin:12px 0 8px 20px}.risk li{margin-bottom:8px}
+/* fullscreen */
+#fs{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(4,9,18,.84);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;overflow:hidden}
+#fs.on{opacity:1;visibility:visible}
+.win{width:min(1180px,94vw);height:min(780px,90svh);display:flex;transform:translateY(18px) scale(.95);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#fs.on .win{transform:none}
+.win .card{flex:1;min-height:0;overflow:hidden}
+.win .cv{flex:1;height:auto;min-height:0}
+.win .fsb{display:none}.win .fsx{display:inline-flex}
+/* zaver */
+#zaver{min-height:90svh;background:linear-gradient(180deg,#070E1A 0%,rgba(7,14,26,.3) 38%,rgba(7,14,26,.5) 100%),url(assets/rozhladna/himalaje.webp) center bottom/cover no-repeat,linear-gradient(#070E1A,#2a1b4d)}
+#zaver .wrap{padding-top:clamp(90px,16vh,170px)}
+#zaver h2{font-size:clamp(34px,6.4vw,84px);font-weight:700;letter-spacing:-.02em;max-width:14ch;color:#fff}
+#zaver a.back{display:inline-block;margin-top:30px;padding:13px 24px;border:2px solid var(--gold);text-decoration:none;font-weight:600;background:rgba(7,14,26,.5)}
+.foot{padding:30px 20px 40px;text-align:center;color:var(--mut);font-size:14px}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr);padding-left:0;gap:44px}.panel{border-left:0;border-top:1px dashed rgba(255,255,255,.5);padding:32px 0 0}.ind{margin-left:0;width:100%}}
+@media(min-width:981px){.gut{display:flex}}
+@media(max-width:560px){body{font-size:16px}.wrap{padding:0 20px}.tabs{gap:10px}.tabs button{flex:1 1 calc(50% - 10px)}.ch,.tl{padding-left:16px;padding-right:16px}.cv{height:380px}.ruler{top:14px;opacity:.8}#jadro{padding-top:90px}.stage{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.win,#fs{transition:none}html{scroll-behavior:auto}}
+
+:root{--up:#15803D;--upb:#22C55E;--dn:#B91C1C;--dnb:#EF4444}
+#prech{padding:0 0 clamp(70px,10vw,130px)}
+#prech .wrap{padding-top:clamp(48px,7vw,90px)}
+.forest{position:relative;height:clamp(300px,46vw,520px);overflow:hidden;background:linear-gradient(var(--bg),rgba(7,14,26,.3) 28%,rgba(7,14,26,.5) 100%),url(assets/rozhladna/les.webp) center/cover no-repeat,linear-gradient(#0c1f1a,#07121a)}
+.forest::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(transparent,var(--bg))}
+.trees{position:absolute;left:0;right:0;bottom:0;height:80%;pointer-events:none}
+.tr{position:absolute}
+.tr i{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px}
+.tr b{position:absolute;left:0;right:0;border:1.5px solid;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 22px 4px}
+.tf button{cursor:pointer;background:transparent;border:1.5px solid rgba(255,255,255,.35);min-height:38px;padding:4px 14px;font-size:14px;font-weight:600;border-radius:2px}
+.tf button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#07101d}
+.lg{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--mut)}
+.lg span::before{content:"";display:inline-block;width:11px;height:15px;margin-right:6px;vertical-align:-3px;border:1.5px solid}
+.lg .u::before{background:var(--up);border-color:var(--upb)}.lg .d::before{background:var(--dn);border-color:var(--dnb)}
+.tfn{font-size:14px;color:var(--mut);margin-bottom:12px}
+@media(max-width:560px){.tf,.ch+.tf{padding-left:16px;padding-right:16px}.lg{margin-left:0;width:100%}}
+</style></head><body>
+
+<section id="brana" class="scene">
+<nav class="top"><a href="index.html">TRADERMAKER</a><span><b>SK</b> &nbsp;|&nbsp; <a href="/en/rozhladna.html">EN</a></span></nav>
+<div class="wrap"><h1>Rozhľadňa</h1><p class="lead">Vystúp hore. Pozri sa na trh zhora, nie z chaosu.</p></div>
+</section>
+
+<section id="prech"><div class="forest" role="img" aria-label="Les, v ktorom sú stromy sviečky"><div class="trees" id="trees"></div></div><div class="wrap">
+<h2>Tu sa neponáhľa. Tu sa pozerá, kreslí, premýšľa.</h2>
+<div class="steps">
+<div class="step"><b>1</b><h3>Pozri sa</h3><p>Päť nástrojov, päť povah. Prepni a sleduj, ako sa správajú.</p></div>
+<div class="step"><b>2</b><h3>Nakresli si</h3><p>Čiara, šípka, obdĺžnik. Kresba sa hýbe spolu s grafom.</p></div>
+<div class="step"><b>3</b><h3>Spýtaj sa: bolelo by to?</h3><p>Pri každom nástroji čakajú tri otázky, ktoré v chaose nekladieš.</p></div>
+</div></div></section>
+
+<section id="jadro"><div class="ruler" aria-hidden="true"></div>
+<div class="wrap">
+<div class="tabs" id="tabs" role="group" aria-label="Nástroj"></div>
+<div class="stage">
+<div class="gut" aria-hidden="true"><span>PLÁN TRHU · MIERKA 1:1 · NIE JE TO SIGNÁL</span></div>
+<div id="slot"><div class="card" id="card">
+<div class="ch"><h2 id="ct"></h2><p id="cs"></p></div>
+<div class="tf" role="group" aria-label="Časový rámec"><button data-f="1min" aria-pressed="false">M1 — Šum</button><button data-f="1h" aria-pressed="true">H1 — Rozhľadňa</button><button data-f="1day" aria-pressed="false">D1 — Nadhľad</button><div class="lg" aria-label="Farby sviečok"><span class="u">rastúca sviečka</span><span class="d">klesajúca sviečka</span></div></div>
+<div class="tl" role="toolbar" aria-label="Kreslenie a pohyb">
+<button data-t="line" aria-pressed="false">Čiara</button><button data-t="arrow" aria-pressed="false">Šípka</button><button data-t="rect" aria-pressed="false">Obdĺžnik</button><button data-t="erase" aria-pressed="false">Guma</button>
+<button id="undo">Undo</button><button id="clr">Zmazať všetko</button><span class="sep"></span>
+<span>Pohyb:</span><span class="seg"><button id="mOn" class="on">Zapnutý</button><button id="mOff">Pozastavený</button></span>
+<span class="ind" id="ind"></span><button class="fsx" id="fsx" aria-label="Zavrieť">✕ Zavrieť</button>
+</div>
+<div class="cv" id="cv"><canvas id="c"></canvas><div class="bdg" id="bdg"></div><button class="fsb" id="fsb">⤢ Fullscreen</button></div>
+</div></div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<p class="done"><b>Hotovo — 5/5.</b> BTC • EUR/USD • Brent • S&amp;P 500 • Zlato.</p>
+</div></section>
+
+<section id="zaver" class="scene">
+<div class="wrap"><h2>Zíď dole. Ale už nie ako predtým.</h2><a class="back" href="vestica.html">← Späť do Veštice</a></div>
+</section>
+<p class="foot">Len vzdelávanie. Nie je to odporúčanie ani signál. Rozhoduješ sa sám.</p>
+
+<div id="fs" role="dialog" aria-modal="true" aria-label="Graf na celú plochu"><div class="win" id="win"></div></div>
+
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s);
+const I=[
+{k:'btc',sym:'BTC/USD',n:'BTC',t:'Raketa, čo aj padá',gen:'BTC',dat:'BTC',
+ kom:'BTC je raketa. Keď letí, všetci kričia. Keď padá, všetci mlčia. Ty nekrič ani nemlč, ty sa pozeraj.',
+ riz:['Koľko by ťa stálo, keby cena spadla o desatinu cez jednu noc?','Spal by si pokojne, keby si to nechal do rána?','Vieš, prečo tu si, okrem toho, že všetci kričia?']},
+{k:'eur',sym:'EUR/USD',n:'EUR/USD',t:'Bokovka, nie raketa',gen:'EUR/USD',dat:'EUR/USD',
+ kom:'Euro sa hýbe v bokovke. Čakáš na okraj, nie na stred. Keď to prerazí, ideš s tým. Keď nie, neklikáš.',
+ riz:['Vieš, kde sú okraje bokovky a kde by sa ukázala tvoja chyba?','Čo urobíš, ak to prerazí na druhú stranu, než čakáš?','Neklikáš len preto, že sa dlho nič nedeje?']},
+{k:'brent',sym:'BRENT',n:'Brent',t:'Ropa, čo reaguje na svet',gen:'Brentu',dat:'Brentu',
+ kom:'Ropa reaguje na svet rýchlejšie ako euro. Správa, napätie, zásoby — a graf to hneď ukáže. Preto tu najviac platí: neklikaj v prvej reakcii.',
+ riz:['Klikol by si v prvej minúte po správe? Prečo?','Koľko by bolelo, keby sa séria rýchlo vrátila späť?','Vieš, ktorá správa to hýbe, alebo vidíš len farbu sviečky?']},
+{k:'spx',sym:'SPY',n:'S&P 500',t:'Celý trh, nie jedna firma',gen:'S&P 500',dat:'S&P 500',
+ note:'S&P 500 tu zobrazujeme cez SPY, čo je ETF na S&P 500, nie cez samotný index.',
+ kom:'S&P nie je jedna firma, je to celý trh. Keď tu niečo padá, nie je to o jednej správe, je to o nálade všetkých.',
+ riz:['Nepliešeš si pokojný trh s bezpečným trhom?','Čo by sa stalo s účtom, keby prišla korekcia väčšia než tie, čo vidíš?','Hráš na celý trh, alebo na pocit, že „už musí ísť hore“?']},
+{k:'xau',sym:'XAU/USD',n:'Zlato / XAU',t:'Bezpečný prístav, čo tiež padá',gen:'zlata',dat:'zlatu',
+ kom:'Zlato je ten, ku ktorému všetci utekajú, keď sa boja. Ale aj ono padá. Bezpečný prístav neznamená, že nebolí.',
+ riz:['Berieš zlato ako istotu, alebo len ako „vždy rástlo“?','Koľko by bolelo pomalé ochladenie po prudkom skoku?','Vieš, čo budeš robiť, keď sa svet prestane báť?']}
+];
+/* ---------- ChartDataSource: jediné miesto, odkiaľ graf berie dáta ---------- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gs=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.2832*r());
+const PROF={ // tvar ukážky, nie ceny
+ btc:(s,r)=>gs(r)*.0075+(r()<.012?(r()-.5)*.05:0),
+ eur:(s,r)=>-.07*(s.p/100-1)+gs(r)*.0007,
+ brent:(s,r)=>{if(s.run<=0){s.dir=r()<.5?-1:1;s.run=8+r()*25|0}s.run--;return r()<.012?-s.dir*.018:s.dir*.0028+gs(r)*.0025},
+ spx:(s,r)=>{if(--s.q<=0){s.q=30+r()*60|0;s.v=r()<.6?.0006:.0016}return r()<.004?-.006:.00018+gs(r)*s.v},
+ xau:(s,r)=>{if(s.cool>0){s.cool--;return -.0005+gs(r)*.0006}if(r()<.006){s.cool=40;return .012+r()*.006}return .00045+gs(r)*.0006}
+};
+const REAL={map:null,fallback:false};
+const TF={'1min':{lab:'M1',name:'Šum',step:6e4,tick:600,n:8,vm:.45,note:'1-minútové sviečky, rýchle a nervózne, len na pocit chaosu.'},
+ '1h':{lab:'H1',name:'Rozhľadňa',step:36e5,tick:1200,n:10,vm:1,note:'1-hodinové sviečky, na tomto sa kreslí a premýšľa.'},
+ '1day':{lab:'D1',name:'Nadhľad',step:864e5,tick:2400,n:12,vm:2.2,note:'denné sviečky, pomalý, veľký obraz.'}};
+const ChartDataSource={create(i,idx,tf){
+ // TU SA NAPOJÍ REÁLNY ZDROJ: data/market-candles.json (zapisuje skript), frontend nikdy nevolá Twelve Data
+ const T=TF[tf],rec=REAL.map&&REAL.map[i.sym],slot=rec&&(rec[tf]||(tf==='1h'&&rec.candles?rec:null));
+ const cbs=[];let run=true,src;
+ if(slot&&slot.candles&&slot.candles.length>=20){
+  const cs=slot.candles.map(c=>({id:Math.round(c.t/T.step),o:c.o,h:c.h,l:c.l,c:c.c}));
+  src={mode:'real',fallback:!!slot.fallback,getCandles:()=>cs};
+ }else{
+  const r=rng(77+idx*31+T.n*7),st={p:100,run:0,dir:1,q:0,v:.0006,cool:0},cs=[{id:1000,o:100,h:100,l:100,c:100}];let n=0;
+  const adv=()=>{const c=cs[cs.length-1];st.p*=1+PROF[i.k](st,r)*T.vm;c.c=st.p;c.h=Math.max(c.h,st.p);c.l=Math.min(c.l,st.p);if(++n>=T.n){n=0;cs.push({id:c.id+1,o:st.p,h:st.p,l:st.p,c:st.p});if(cs.length>220)cs.shift()}};
+  for(let j=0;j<T.n*80;j++)adv();
+  src={mode:'demo',fallback:!!REAL.map,getCandles:()=>cs,_adv:adv};
+ }
+ src.onTick=f=>cbs.push(f);
+ src.setRunning=v=>{run=v};src.isRunning=()=>run;
+ setInterval(()=>{if(!run)return;if(src._adv)src._adv();cbs.forEach(f=>f(src.getCandles()))},T.tick);
+ return src;
+}};
+/* ---------- stav ---------- */
+let cur=0,tf='1h',tool=null,motion=true,drawing=false;
+const mk=()=>new Proxy({},{get:(o,k)=>o[k]||(o[k]=[]),set:(o,k,v)=>(o[k]=v,true)});
+const D=mk(),H=mk(),V={},SRC=I.map(()=>({}));
+const KD=()=>cur+'|'+tf;
+const SC=()=>{const o=SRC[cur];if(!o[tf]){const s=o[tf]=ChartDataSource.create(I[cur],cur,tf);s.setRunning(motion);s.onTick(()=>{if(s===SC())tech()})}return o[tf]};
+const cv=$('#c'),ctx=cv.getContext('2d'),vw={};
+let W=0,Hh=0,dpr=1,prev=null,lastId=null;
+function setTf(t){tf=t;prev=null;drawing=false;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===t));SC();delete V[KD()];lastId=null;head();panel()}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setTf(b.dataset.f));
+/* ---------- UI ---------- */
+const tabs=$('#tabs');
+I.forEach((q,i)=>{const b=document.createElement('button');b.textContent=q.n;b.setAttribute('aria-pressed',i===0);b.onclick=()=>sw(i);tabs.appendChild(b)});
+function sw(i){cur=i;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));delete V[KD()];lastId=null;head();panel()}
+function head(){const q=I[cur],s=SC();$('#ct').textContent=q.n+' — '+q.t;$('#cs').textContent=q.note||'';
+ const b=$('#bdg');if(s.mode==='demo'){b.textContent=s.fallback&&REAL.map?'POZOR: dáta neprišli. TVAR UKÁŽKY — nie živé dáta':'TVAR UKÁŽKY — nie živé dáta';b.className='bdg warn'}else{b.textContent=s.fallback?'POZOR: záložné dáta z včerajška (oneskorenie 15 min)':'Reálne dáta, oneskorenie 15 min';b.className='bdg'+(s.fallback?' warn':'')}
+ ind()}
+function ind(){const s=SC();$('#ind').textContent='ZDROJ: '+(s.mode==='demo'?'Ukážka':'Reálne')+' • TICK: '+(s.isRunning()?'beží':'pozastavený')}
+function panel(){const q=I[cur];
+ $('#panel').innerHTML=`<p class="tfn">Časový rámec: ${TF[tf].lab} — ${TF[tf].name}. ${TF[tf].note}</p><p class="tg">${q.t}</p>
+<section><h3>Komentár</h3><p class="kom">${q.kom}</p></section>
+<section><h3>Technická</h3><p id="tech"></p></section>
+<section><h3>Fundamentálna</h3><p>Čo sa deje vo svete okolo ${q.gen}, over si zo zdroja vo Veštici. Nevymýšľame si tu správy.</p></section>
+<section><h3>Veštba</h3><p>Veštba k ${q.dat} je vo Veštici — karta ${q.n}. Tu ju neprepisujeme, len na ňu odkazujeme. Ak je tam starý zdroj, platí POZOR.</p><p style="margin-top:8px"><a href="vestica.html">Pozrieť veštbu k ${q.dat} vo Veštici →</a></p></section>
+<section class="risk"><p>Ak to zlyhá, nemalo by to až tak bolieť. Ak bolelo, dojebal si to ty.</p><ul>${q.riz.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;tech()}
+function tech(){const cs=SC().getCandles(),a=cs.slice(-20),up=a.filter(c=>c.c>=c.o).length,bd=a.map(c=>Math.abs(c.c-c.o)),av=bd.reduce((x,y)=>x+y,0)/a.length||1,big=Math.max(...bd)/av;
+ let run=1;for(let i=a.length-1;i>0&&(a[i].c>=a[i].o)===(a[i-1].c>=a[i-1].o);i--)run++;
+ const ch=(a[a.length-1].c/a[0].o-1)*100,w=run===1?'sviečka':run<5?'sviečky':'sviečok';
+ $('#tech').textContent=`Vidíme posledných ${a.length} sviečok: ${up} rástlo, ${a.length-up} kleslo. Najväčšie telo sviečky je ${big.toFixed(1)}× väčšie než priemerné. Posledná séria: ${run} ${w} jedným smerom`+(SC().mode==='real'?`, zmena v okne ${ch>=0?'+':'−'}${Math.abs(ch).toFixed(1)} %`:'')+'. Žiadny záver, len popis tvaru.'}
+/* ---------- nástroje ---------- */
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=tool===b.dataset.t?null:b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===tool));cv.style.touchAction=tool?'none':'pan-y'});
+const snap=()=>{H[KD()].push(D[KD()].map(s=>({...s})))};
+$('#undo').onclick=()=>{const h=H[KD()].pop();if(h)D[KD()]=h};
+$('#clr').onclick=()=>{if(D[KD()].length){snap();D[KD()]=[]}};
+function setMotion(v){motion=v;$('#mOn').classList.toggle('on',v);$('#mOff').classList.toggle('on',!v);SRC.forEach(o=>Object.values(o).forEach(s=>s.setRunning(v)));ind()}
+$('#mOn').onclick=()=>setMotion(true);$('#mOff').onclick=()=>setMotion(false);
+/* ---------- súradnice: x = id sviečky, y = hodnota ---------- */
+const toD=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return{id:(x-vw.L)/vw.cw+vw.first-.5,p:vw.lo+(1-(y-vw.T)/vw.hh)*(vw.hi-vw.lo)}};
+const toP=a=>({x:vw.L+(a.id-vw.first+.5)*vw.cw,y:vw.T+vw.hh*(1-(a.p-vw.lo)/(vw.hi-vw.lo))});
+function dseg(px,py,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;let t=((px-a.x)*dx+(py-a.y)*dy)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(px-a.x-t*dx,py-a.y-t*dy)}
+function hit(s,px,py){const a=toP(s.a),b=toP(s.b);if(s.t!=='rect')return dseg(px,py,a,b);
+ const c=[{x:a.x,y:a.y},{x:b.x,y:a.y},{x:b.x,y:b.y},{x:a.x,y:b.y}];return Math.min(...c.map((p,i)=>dseg(px,py,p,c[(i+1)%4])))}
+cv.addEventListener('pointerdown',e=>{if(!tool||!vw.cw)return;cv.setPointerCapture(e.pointerId);
+ if(tool==='erase'){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;const i=D[KD()].findIndex(s=>hit(s,px,py)<12);if(i>=0){snap();D[KD()].splice(i,1)}return}
+ drawing=true;SC().setRunning(false);const p=toD(e);prev={t:tool,a:p,b:p}});
+cv.addEventListener('pointermove',e=>{if(prev)prev.b=toD(e)});
+const end=()=>{if(!prev)return;const a=toP(prev.a),b=toP(prev.b);if(Math.hypot(a.x-b.x,a.y-b.y)>6){snap();D[KD()].push(prev)}prev=null;drawing=false;SC().setRunning(motion);ind()};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+/* ---------- vykresľovanie ---------- */
+function frame(ts){requestAnimationFrame(frame);const s=SC();if(!s||!W)return;
+ const cs=s.getCandles(),real=s.mode==='real',slots=W<520?38:72,L=10,R=real?68:16,T=16,B=14,hh=Hh-T-B,last=cs[cs.length-1],first=last.id-slots+4,cw=(W-L-R)/slots;
+ if(last.id!==lastId){lastId=last.id;tech()}
+ let lo=1e18,hi=-1e18;for(const c of cs)if(c.id>=first-1){lo=Math.min(lo,c.l);hi=Math.max(hi,c.h)}
+ const pad=(hi-lo)*.12||1;lo-=pad;hi+=pad;const v=V[KD()]||(V[KD()]={lo,hi});v.lo+=(lo-v.lo)*.14;v.hi+=(hi-v.hi)*.14;
+ Object.assign(vw,{first,cw,L,T,hh,lo:v.lo,hi:v.hi});const X=id=>L+(id-first+.5)*cw,Y=p=>T+hh*(1-(p-v.lo)/(v.hi-v.lo));
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,Hh);ctx.lineWidth=1;
+ ctx.strokeStyle='rgba(255,255,255,.09)';ctx.beginPath();for(let i=0;i<=8;i++){const y=T+hh*i/8;ctx.moveTo(L,y);ctx.lineTo(W-R,y)}
+ for(let id=Math.ceil(first/6)*6;id<=last.id+4;id+=6){const x=X(id);ctx.moveTo(x,T);ctx.lineTo(x,T+hh)}ctx.stroke();
+ const pulse=.5+.5*Math.sin(ts/380),bw=Math.max(1.5,cw*.58);
+ for(const c of cs){if(c.id<first-1)continue;const x=X(c.id),isL=c===last,up=c.c>=c.o,yo=Y(c.o),yc=Y(c.c),col=up?'#15803D':'#B91C1C',bd=up?'#22C55E':'#EF4444';
+  ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,Y(c.h));ctx.lineTo(x,Y(c.l));ctx.stroke();
+  const by=Math.min(yo,yc),bh=Math.max(1.5,Math.abs(yo-yc));
+  if(isL){ctx.save();ctx.shadowColor=bd;ctx.shadowBlur=motion?4+12*pulse:4}
+  ctx.fillStyle=col;ctx.fillRect(x-bw/2,by,bw,bh);ctx.lineWidth=1+(isL&&motion?pulse*.9:0);ctx.strokeStyle=bd;ctx.strokeRect(x-bw/2,by,bw,bh);if(isL)ctx.restore()}
+ const yl=Y(last.c);ctx.save();ctx.setLineDash([2,5]);ctx.lineWidth=1.8;ctx.strokeStyle='#A855F7';ctx.beginPath();ctx.moveTo(L,yl);ctx.lineTo(W-R,yl);ctx.stroke();ctx.restore();
+ if(real){ctx.fillStyle='#A855F7';ctx.fillRect(W-R+2,yl-10,R-4,20);ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.fillText(last.c.toFixed(last.c>500?0:last.c>20?2:4),W-R+6,yl);
+  ctx.fillStyle='rgba(234,242,251,.65)';for(let i=1;i<8;i+=2){const p=v.hi-(v.hi-v.lo)*i/8;ctx.fillText(p.toFixed(p>500?0:p>20?2:4),W-R+6,T+hh*i/8)}}
+ ctx.save();ctx.beginPath();ctx.rect(L,T,W-L-R,hh);ctx.clip();ctx.strokeStyle='#E8B923';ctx.fillStyle='rgba(232,185,35,.09)';ctx.lineWidth=2;ctx.lineCap='round';
+ for(const sh of prev?[...D[KD()],prev]:D[KD()]){const a=toP(sh.a),b=toP(sh.b);ctx.beginPath();
+  if(sh.t==='rect'){ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.fill();ctx.stroke()}
+  else{ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);if(sh.t==='arrow'){const g=Math.atan2(b.y-a.y,b.x-a.x);for(const d of[2.6,-2.6]){ctx.moveTo(b.x,b.y);ctx.lineTo(b.x+13*Math.cos(g+d),b.y+13*Math.sin(g+d))}}ctx.stroke()}}
+ ctx.restore()}
+const ro=new ResizeObserver(()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr});ro.observe($('#cv'));
+/* ---------- fullscreen (centrované okno) ---------- */
+const fs=$('#fs'),win=$('#win'),card=$('#card'),slot=$('#slot');
+function openFs(){win.appendChild(card);document.body.classList.add('fsopen');fs.classList.add('on');$('#fsx').focus()}
+function closeFs(){fs.classList.remove('on');slot.appendChild(card);document.body.classList.remove('fsopen');$('#fsb').focus()}
+$('#fsb').onclick=openFs;$('#fsx').onclick=closeFs;
+fs.addEventListener('pointerdown',e=>{if(e.target===fs)closeFs()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fs.classList.contains('on'))closeFs()});
+/* ---------- štart ---------- */
+function init(){cv.style.touchAction='pan-y';head();panel();requestAnimationFrame(frame)}
+/* les sviečok: kmeň = knôt, koruna = telo; zelený strom = rastúca, červený = klesajúca */
+(()=>{const r=rng(4242),el=$('#trees'),N=innerWidth<560?15:30;let h='';
+ for(let L=0;L<3;L++){const n=N-L*4,sc=[1,.72,.5][L];for(let k=0;k<n;k++){const up=r()<.55,w=(14+r()*22)*sc,ht=(150+r()*190)*sc,x=(k+r()*.8)/n*100,tp=6+r()*22,bh=26+r()*30;
+  h+=`<div class="tr" style="left:${x}%;bottom:${L*5}%;width:${w}px;height:${ht}px;opacity:${[1,.78,.55][L]};z-index:${3-L}"><i style="background:${up?'#15803D':'#B91C1C'}"></i><b style="top:${tp}%;height:${bh}%;background:${up?'#15803D':'#B91C1C'};border-color:${up?'#22C55E':'#EF4444'}"></b></div>`}}
+ el.innerHTML=h})();
+fetch('data/market-candles.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.symbols){REAL.map=j.symbols;REAL.fallback=!!j.fallback}}).catch(()=>{}).finally(init);
+})();
+</script>
+</body></html>

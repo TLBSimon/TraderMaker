@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lookout — TraderMaker</title>
+<meta name="description" content="Lookout: five instruments, a blueprint chart, your own drawing and one question: would it hurt? Education only, not a recommendation.">
+<link rel="alternate" hreflang="sk" href="/rozhladna.html">
+<link rel="alternate" hreflang="en" href="/en/rozhladna.html">
+<link rel="alternate" hreflang="x-default" href="/rozhladna.html">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{--bg:#070E1A;--gold:#E8B923;--vio:#A855F7;--b1:#1A3A5C;--b2:#2B5A8A;--ink:#EAF2FB;--mut:#A9C0DB}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body.fsopen{overflow:hidden}
+h1,h2,h3,.ser{font-family:Georgia,"Times New Roman",serif}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);position:relative}
+/* nav */
+.top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px clamp(20px,4vw,48px);font-size:14px;letter-spacing:.08em}
+.top a{color:#fff;text-decoration:none}.top b{color:var(--gold)}
+/* hero */
+.scene{position:relative;overflow:hidden}
+.scene::after{content:"";pointer-events:none;position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,var(--bg))}
+#brana{min-height:100svh;background:linear-gradient(#0a1830,#17325a 60%,#27467a)}
+#brana::before{content:"";position:absolute;inset:0;transform-origin:50% 60%;animation:zoom 22s ease-out both;background:linear-gradient(180deg,rgba(7,14,26,.9) 0%,rgba(7,14,26,.76) 30%,rgba(7,14,26,.4) 60%,rgba(7,14,26,.3) 100%),radial-gradient(ellipse 70% 55% at 30% 26%,rgba(7,14,26,.6),transparent 70%),url(../assets/rozhladna/alpy-vychod.webp) center/cover no-repeat}
+#brana .wrap{padding-top:clamp(110px,22vh,230px)}
+h1{font-size:clamp(58px,15vw,176px);font-weight:700;letter-spacing:-.035em;color:#fff;text-shadow:0 4px 40px rgba(7,14,26,.55)}
+.lead{margin-top:22px;max-width:26ch;font:400 clamp(20px,2.8vw,32px)/1.3 Georgia,serif;color:#fff;text-shadow:0 2px 16px rgba(7,14,26,.7)}
+.lead::after{content:"";display:block;width:110px;height:5px;background:var(--gold);margin-top:26px}
+/* prechadzka */
+#prech{padding:clamp(80px,13vw,170px) 0 clamp(70px,10vw,130px)}
+#prech h2{font-size:clamp(28px,4.4vw,54px);max-width:20ch;font-weight:400}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(34px,5vw,70px);margin-top:clamp(44px,6vw,72px)}
+.step b{display:block;font:700 72px/1 Georgia,serif;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.step h3{margin-top:10px;font-size:24px;font-weight:400}
+.step p{margin-top:8px;color:var(--mut);max-width:30ch}
+/* jadro */
+#jadro{position:relative;overflow:clip;padding:clamp(60px,8vw,110px) 0 clamp(80px,10vw,150px);
+background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(160deg,var(--b1),var(--b2))}
+#jadro::before,#jadro::after{content:"";position:absolute;left:0;right:0;height:90px;pointer-events:none}
+#jadro::before{top:0;background:linear-gradient(var(--bg),transparent)}
+#jadro::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
+.ruler{position:absolute;z-index:1;top:34px;right:-40px;width:min(430px,62vw);height:44px;background:#E6DCBE;border-radius:3px;transform:rotate(-4.5deg);box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:.94;pointer-events:none}
+.ruler::before{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,#3b3322 0 1px,transparent 1px 10px)}
+.ruler::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#3b3322 0 1.5px,transparent 1.5px 50px)}
+.tabs{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:2}
+.tabs button,.tl button{cursor:pointer;background:transparent;border:1.5px solid rgba(255,255,255,.55);min-height:44px;padding:8px 18px;font-weight:600;font-size:15px;border-radius:2px}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#07101d}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(24px,3vw,44px);margin-top:34px;padding-left:clamp(0px,4.5vw,72px);align-items:start}
+.gut{position:absolute;left:0;top:0;bottom:0;width:60px;display:none;align-items:center;justify-content:center;color:var(--mut);font-size:13px;letter-spacing:.3em}
+.gut span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.card{display:flex;flex-direction:column;border:1.5px solid rgba(255,255,255,.8);background:rgba(6,16,32,.62);box-shadow:0 36px 70px rgba(0,0,0,.4);min-width:0}
+.ch{padding:20px 22px 6px}
+.ch h2{font-size:clamp(24px,3vw,34px);font-weight:400}
+.ch p{color:var(--mut);font-size:15px}
+.tl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 22px 14px}
+.tl button{min-height:38px;padding:4px 12px;font-size:14px;border-color:rgba(255,255,255,.35)}
+.tl button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.tl .sep{width:1px;height:24px;background:rgba(255,255,255,.3);margin:0 4px}
+.seg{display:flex}.seg button{border-radius:0}.seg button+button{border-left:0}
+.seg button.on{background:rgba(168,85,247,.28);border-color:var(--vio)}
+.ind{margin-left:auto;font-size:13px;color:var(--mut)}
+.cv{position:relative;height:clamp(480px,58vw,760px);border-top:1px solid rgba(255,255,255,.25)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bdg{position:absolute;left:12px;top:10px;font-size:12px;color:var(--mut);background:rgba(7,14,26,.7);padding:3px 8px;pointer-events:none;max-width:70%}
+.bdg.warn{color:var(--gold)}
+.fsb{position:absolute;right:12px;bottom:12px;z-index:2;cursor:pointer;background:rgba(7,14,26,.8);border:1.5px solid rgba(255,255,255,.7);min-height:40px;padding:6px 14px;font-size:14px;border-radius:2px}
+.fsx{display:none;margin-left:8px}
+.done{margin-top:34px;font:400 clamp(18px,2.3vw,26px)/1.4 Georgia,serif}
+.done b{color:var(--gold);font-weight:700}
+/* panel */
+.panel{border-left:1px dashed rgba(255,255,255,.5);padding-left:28px;min-width:0}
+.panel section{margin-bottom:26px}
+.panel h3{font:600 14px system-ui,sans-serif;color:var(--mut);margin-bottom:6px;letter-spacing:.04em}
+.panel .tg{font:italic 400 22px/1.3 Georgia,serif;margin-bottom:26px}
+.panel .kom{font:400 22px/1.4 Georgia,serif;color:#fff}
+.panel p{font-size:16px}
+.risk{border:2px solid var(--gold);padding:18px 18px 8px;background:rgba(232,185,35,.07)}
+.risk p{font-weight:600}.risk ul{margin:12px 0 8px;padding-left:20px}.risk li{margin-bottom:8px}
+/* fullscreen */
+#fs{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(4,9,18,.84);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s;overflow:hidden}
+#fs.on{opacity:1;visibility:visible}
+.win{width:min(1180px,94vw);height:min(780px,90svh);display:flex;transform:translateY(10px) scale(.97);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#fs.on .win{transform:none}
+.win .card{flex:1;min-height:0;overflow:hidden}
+.win .cv{flex:1;height:auto;min-height:0}
+.win .fsb{display:none}.win .fsx{display:inline-flex}
+/* zaver */
+#zaver{min-height:90svh;background:linear-gradient(180deg,#070E1A 0%,#1b1440 70%,#2a1b4d 100%)}
+#zaver::before{content:"";position:absolute;left:0;right:0;top:0;height:50svh;pointer-events:none;background:linear-gradient(180deg,rgba(7,14,26,.62) 0%,rgba(7,14,26,.18) 48%,rgba(7,14,26,.3) 100%),url(../assets/rozhladna/himalaje.webp) center top/cover no-repeat;background-size:100% 100%,max(100vw,160svh) auto;background-position:0 0,center top;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+#zaver .wrap{padding-top:clamp(90px,16vh,170px)}
+#zaver h2{font-size:clamp(34px,6.4vw,84px);font-weight:700;letter-spacing:-.02em;max-width:14ch;color:#fff}
+#zaver a.back{display:inline-block;margin-top:30px;padding:13px 24px;border:2px solid var(--gold);text-decoration:none;font-weight:600;background:rgba(7,14,26,.5)}
+.foot{padding:30px 20px 40px;text-align:center;color:var(--mut);font-size:14px}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr);padding-left:0;gap:44px}.panel{border-left:0;border-top:1px dashed rgba(255,255,255,.5);padding:32px 0 0}.ind{margin-left:0;width:100%}}
+@media(min-width:981px){.gut{display:flex}}
+@media(max-width:560px){body{font-size:16px}.tl button,.tf button{min-height:40px;padding:4px 10px;font-size:13px}.tf{gap:6px}.wrap{padding:0 20px}.tabs{gap:10px}.tabs button{flex:1 1 calc(50% - 10px)}.ch,.tl{padding-left:16px;padding-right:16px}.cv{height:440px}.ruler{top:14px;opacity:.8}#jadro{padding-top:90px}.stage{margin-top:28px}}
+
+:root{--up:#15803D;--upb:#22C55E;--dn:#B91C1C;--dnb:#EF4444}
+#prech{position:relative;padding:0 0 clamp(70px,10vw,130px);background:var(--bg)}
+#prech .wrap{padding-top:clamp(48px,7vw,90px)}
+.forest{position:relative;height:clamp(320px,46vw,540px);overflow:hidden;background:linear-gradient(rgba(43,90,138,.14) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(43,90,138,.14) 1px,transparent 1px) 0 0/28px 28px,radial-gradient(ellipse 85% 75% at 50% 100%,#12294a 0%,transparent 72%),linear-gradient(var(--bg),#0a1626)}
+.forest::before{content:"";position:absolute;left:0;right:0;bottom:9%;border-top:1.5px dashed rgba(255,255,255,.28)}
+.forest::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(transparent,var(--bg))}
+.trees{position:absolute;inset:0;pointer-events:none}
+.tr{position:absolute}
+.tr i{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px}
+.tr b{position:absolute;left:0;right:0;border:1.5px solid;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.tr em{position:absolute;left:-40%;right:-40%;bottom:-3px;height:6px;border-radius:50%;background:rgba(0,0,0,.5)}
+.tf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 22px 4px}
+.tf button{cursor:pointer;background:transparent;border:1.5px solid rgba(255,255,255,.35);min-height:38px;padding:4px 14px;font-size:14px;font-weight:600;border-radius:2px}
+.tf button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#07101d}
+.lg{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--mut)}
+.lg span::before{content:"";display:inline-block;width:11px;height:15px;margin-right:6px;vertical-align:-3px;border:1.5px solid}
+.lg .u::before{background:var(--up);border-color:var(--upb)}.lg .d::before{background:var(--dn);border-color:var(--dnb)}
+.tfn{font-size:14px;color:var(--mut);margin-bottom:12px}
+@media(max-width:560px){.tf,.ch+.tf{padding-left:16px;padding-right:16px}.lg{margin-left:0;width:100%}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hr{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+.js .step{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .step.in{opacity:1;transform:none}
+.cv,.panel{transition:opacity .2s ease}
+.fo{opacity:0}
+#jadro .wrap{max-width:1480px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .step{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style></head><body>
+
+<section id="brana" class="scene">
+<nav class="top"><a href="index.html">TRADERMAKER</a><span><a href="../rozhladna.html" hreflang="sk">SK</a> &nbsp;|&nbsp; <b>EN</b></span></nav>
+<div class="wrap"><h1 class="hr">Lookout</h1><p class="lead hr" style="animation-delay:.5s">Climb up. Look at the market from above, not from chaos.</p></div>
+</section>
+
+<section id="prech"><div class="forest" role="img" aria-label="A forest where the trees are candles"><div class="trees" id="trees"></div></div><div class="wrap">
+<h2>No rush here. Here you look, draw and think.</h2>
+<div class="steps">
+<div class="step"><b>1</b><h3>Look</h3><p>Five instruments, five personalities. Switch between them and just watch how they behave.</p></div>
+<div class="step"><b>2</b><h3>Draw</h3><p>A line, an arrow, a rectangle. Your drawing moves with the chart.</p></div>
+<div class="step"><b>3</b><h3>Ask: would it hurt?</h3><p>Every instrument comes with three questions you never ask yourself in the chaos.</p></div>
+</div></div></section>
+
+<section id="jadro"><div class="ruler" aria-hidden="true"></div>
+<div class="wrap">
+<div class="tabs" id="tabs" role="group" aria-label="Instrument"></div>
+<div class="stage">
+<div class="gut" aria-hidden="true"><span>MARKET PLAN · SCALE 1:1 · NOT A SIGNAL</span></div>
+<div id="slot"><div class="card" id="card">
+<div class="ch"><h2 id="ct"></h2><p id="cs"></p></div>
+<div class="tf" role="group" aria-label="Timeframe"><button data-f="1min" aria-pressed="false">M1 — Noise</button><button data-f="1h" aria-pressed="true">H1 — Lookout</button><button data-f="1day" aria-pressed="false">D1 — Overview</button><div class="lg" aria-label="Candle colors"><span class="u">rising candle</span><span class="d">falling candle</span></div></div>
+<div class="tl" role="toolbar" aria-label="Drawing and motion">
+<button data-t="line" aria-pressed="false">Line</button><button data-t="arrow" aria-pressed="false">Arrow</button><button data-t="rect" aria-pressed="false">Rectangle</button><button data-t="erase" aria-pressed="false">Eraser</button>
+<button id="undo">Undo</button><button id="clr">Clear all</button><span class="sep"></span>
+<span>Motion:</span><span class="seg"><button id="mOn" class="on">On</button><button id="mOff">Paused</button></span>
+<span class="ind" id="ind"></span><button class="fsx" id="fsx" aria-label="Close">✕ Close</button>
+</div>
+<div class="cv" id="cv"><canvas id="c"></canvas><div class="bdg" id="bdg"></div><button class="fsb" id="fsb">⤢ Fullscreen</button></div>
+</div></div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<p class="done"><b>Done — 5/5.</b> BTC • EUR/USD • Brent • S&amp;P 500 • Gold.</p>
+</div></section>
+
+<section id="zaver" class="scene">
+<div class="wrap"><h2>Come back down. But not like before.</h2><a class="back" href="vestica.html">← Back to Veštica (the Fortune Teller)</a></div>
+</section>
+<p class="foot">Education only. Not a recommendation, not a signal. You decide for yourself.</p>
+
+<div id="fs" role="dialog" aria-modal="true" aria-label="Full-screen chart"><div class="win" id="win"></div></div>
+
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const I=[
+{k:'btc',sym:'BTC/USD',n:'BTC',t:'A rocket that falls too',gen:'BTC',dat:'BTC',
+ kom:'BTC is a rocket. When it flies, everyone screams. When it falls, everyone goes quiet. Don’t scream and don’t go quiet, just watch.',
+ riz:['What would it cost you if the price dropped a tenth overnight?','Would you sleep fine if you left it until morning?','Do you know why you’re here, other than everyone screaming?']},
+{k:'eur',sym:'EUR/USD',n:'EUR/USD',t:'Sideways, not a rocket',gen:'EUR/USD',dat:'EUR/USD',
+ kom:'The euro drifts sideways. You wait for the edge, not the middle. When it breaks out, you go with it. When it doesn’t, you don’t click.',
+ riz:['Do you know where the edges of the range are, and where your mistake would show?','What will you do if it breaks out the other way than you expected?','Aren’t you clicking just because nothing has happened for a while?']},
+{k:'brent',sym:'BRENT',n:'Brent',t:'Oil that reacts to the world',gen:'Brent',dat:'Brent',
+ kom:'Oil reacts to the world faster than the euro. News, tension, stockpiles — and the chart shows it instantly. That’s why this is where it matters most: don’t click on the first reaction.',
+ riz:['Would you click in the first minute after the news? Why?','How much would it hurt if the streak snapped right back?','Do you know which news is moving it, or do you only see the color of the candle?']},
+{k:'spx',sym:'SPY',n:'S&P 500',t:'The whole market, not one company',gen:'S&P 500',dat:'S&P 500',
+ note:'We show the S&P 500 here via SPY, an ETF that tracks the S&P 500, not the index itself.',
+ kom:'The S&P is not one company, it’s the whole market. When it falls, it’s not about one piece of news, it’s about everyone’s mood.',
+ riz:['Are you mixing up a calm market with a safe market?','What would happen to your account if a correction came bigger than the ones you see here?','Are you betting on the whole market, or on the feeling that “it has to go up now”?']},
+{k:'xau',sym:'XAU/USD',n:'Gold / XAU',t:'A safe haven that falls too',gen:'gold',dat:'gold',
+ kom:'Gold is the one everybody runs to when they’re scared. But it falls too. A safe haven doesn’t mean it doesn’t hurt.',
+ riz:['Do you see gold as a sure thing, or just as “it has always gone up”?','How much would a slow cool-down after a sharp jump hurt?','Do you know what you’ll do when the world stops being scared?']}
+];
+/* ---------- ChartDataSource: jediné miesto, odkiaľ graf berie dáta ---------- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gs=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.2832*r());
+const PROF={ // tvar ukážky, nie ceny
+ btc:(s,r)=>gs(r)*.0075+(r()<.012?(r()-.5)*.05:0),
+ eur:(s,r)=>-.07*(s.p/100-1)+gs(r)*.0007,
+ brent:(s,r)=>{if(s.run<=0){s.dir=r()<.5?-1:1;s.run=8+r()*25|0}s.run--;return r()<.012?-s.dir*.018:s.dir*.0028+gs(r)*.0025},
+ spx:(s,r)=>{if(--s.q<=0){s.q=30+r()*60|0;s.v=r()<.6?.0006:.0016}return r()<.004?-.006:.00018+gs(r)*s.v},
+ xau:(s,r)=>{if(s.cool>0){s.cool--;return -.0005+gs(r)*.0006}if(r()<.006){s.cool=40;return .012+r()*.006}return .00045+gs(r)*.0006}
+};
+const REAL={map:null,fallback:false};
+const TF={'1min':{lab:'M1',name:'Noise',step:6e4,tick:600,n:8,vm:.45,note:'1-minute candles, fast and jittery, just for the feeling of chaos.'},
+ '1h':{lab:'H1',name:'Lookout',step:36e5,tick:1200,n:10,vm:1,note:'1-hour candles, this is where you draw and think.'},
+ '1day':{lab:'D1',name:'Overview',step:864e5,tick:2400,n:12,vm:2.2,note:'daily candles, slow, the big picture.'}};
+const ChartDataSource={create(i,idx,tf){
+ // TU SA NAPOJÍ REÁLNY ZDROJ: data/market-candles.json (zapisuje skript), frontend nikdy nevolá Twelve Data
+ const T=TF[tf],rec=REAL.map&&REAL.map[i.sym],slot=rec&&(rec[tf]||(tf==='1h'&&rec.candles?rec:null));
+ const cbs=[];let run=true,src;
+ if(slot&&slot.candles&&slot.candles.length>=20){
+  const cs=slot.candles.map(c=>({id:Math.round(c.t/T.step),o:c.o,h:c.h,l:c.l,c:c.c}));
+  src={mode:'real',fallback:!!slot.fallback,getCandles:()=>cs};
+ }else{
+  const r=rng(77+idx*31+T.n*7),st={p:100,run:0,dir:1,q:0,v:.0006,cool:0},cs=[{id:1000,o:100,h:100,l:100,c:100}];let n=0;
+  const adv=()=>{const c=cs[cs.length-1];st.p*=1+PROF[i.k](st,r)*T.vm;c.c=st.p;c.h=Math.max(c.h,st.p);c.l=Math.min(c.l,st.p);if(++n>=T.n){n=0;cs.push({id:c.id+1,o:st.p,h:st.p,l:st.p,c:st.p});if(cs.length>220)cs.shift()}};
+  for(let j=0;j<T.n*80;j++)adv();
+  src={mode:'demo',fallback:!!REAL.map,getCandles:()=>cs,_adv:adv};
+ }
+ src.onTick=f=>cbs.push(f);
+ src.setRunning=v=>{run=v};src.isRunning=()=>run;
+ setInterval(()=>{if(!run)return;if(src._adv)src._adv();cbs.forEach(f=>f(src.getCandles()))},T.tick);
+ return src;
+}};
+/* ---------- stav ---------- */
+let cur=0,tf='1h',tool=null,motion=true,drawing=false;
+const mk=()=>new Proxy({},{get:(o,k)=>o[k]||(o[k]=[]),set:(o,k,v)=>(o[k]=v,true)});
+const D=mk(),H=mk(),V={},SRC=I.map(()=>({}));
+const KD=()=>cur+'|'+tf;
+const SC=()=>{const o=SRC[cur];if(!o[tf]){const s=o[tf]=ChartDataSource.create(I[cur],cur,tf);s.setRunning(motion);s.onTick(()=>{if(s===SC())tech()})}return o[tf]};
+const cv=$('#c'),ctx=cv.getContext('2d'),vw={};
+let W=0,Hh=0,dpr=1,prev=null,lastId=null;
+function setTf(t){document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===t));swap(()=>{tf=t;prev=null;drawing=false;SC();delete V[KD()];lastId=null;head();panel()})}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setTf(b.dataset.f));
+/* ---------- UI ---------- */
+const tabs=$('#tabs');
+I.forEach((q,i)=>{const b=document.createElement('button');b.textContent=q.n;b.setAttribute('aria-pressed',i===0);b.onclick=()=>sw(i);tabs.appendChild(b)});
+let swT=0,pend=[];
+function swap(fn){pend.push(fn);if(RM){pend.splice(0).forEach(f=>f());return}const els=[$('#cv'),$('#panel')];els.forEach(e=>e.classList.add('fo'));clearTimeout(swT);swT=setTimeout(()=>{pend.splice(0).forEach(f=>f());els.forEach(e=>e.classList.remove('fo'))},190)}
+function sw(i){if(i===cur&&!pend.length)return;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));swap(()=>{cur=i;prev=null;drawing=false;delete V[KD()];lastId=null;head();panel()})}
+function head(){const q=I[cur],s=SC();$('#ct').textContent=q.n+' — '+q.t;$('#cs').textContent=q.note||'';
+ const b=$('#bdg');if(s.mode==='demo'){b.textContent=s.fallback&&REAL.map?'CAUTION: no data arrived. SAMPLE SHAPE — not live data':'SAMPLE SHAPE — not live data';b.className='bdg warn'}else{b.textContent=s.fallback?'CAUTION: fallback data from yesterday (15 min delay)':'Real data, 15 min delay';b.className='bdg'+(s.fallback?' warn':'')}
+ ind()}
+function ind(){const s=SC();$('#ind').textContent='SOURCE: '+(s.mode==='demo'?'Sample':'Real')+' • TICK: '+(s.isRunning()?'running':'paused')}
+function panel(){const q=I[cur];
+ $('#panel').innerHTML=`<p class="tfn">Timeframe: ${TF[tf].lab} — ${TF[tf].name}. ${TF[tf].note}</p><p class="tg">${q.t}</p>
+<section><h3>Comment</h3><p class="kom">${q.kom}</p></section>
+<section><h3>Technical</h3><p id="tech"></p></section>
+<section><h3>Fundamental</h3><p>What is going on in the world around ${q.gen}, check it at the source in Veštica. We don’t make up news here.</p></section>
+<section><h3>Fortune-teller</h3><p>The prophecy for ${q.dat} is in Veštica — the ${q.n} card. We don’t copy it here, we only link to it. If the source there is old, CAUTION applies.</p><p style="margin-top:8px"><a href="vestica.html">See the prophecy for ${q.dat} in Veštica →</a></p></section>
+<section class="risk"><p>If it fails, it shouldn’t hurt that much. If it hurt, you fucked it up yourself.</p><ul>${q.riz.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;tech()}
+function tech(){const cs=SC().getCandles(),a=cs.slice(-20),up=a.filter(c=>c.c>=c.o).length,bd=a.map(c=>Math.abs(c.c-c.o)),av=bd.reduce((x,y)=>x+y,0)/a.length||1,big=Math.max(...bd)/av;
+ let run=1;for(let i=a.length-1;i>0&&(a[i].c>=a[i].o)===(a[i-1].c>=a[i-1].o);i--)run++;
+ const ch=(a[a.length-1].c/a[0].o-1)*100,w=run===1?'candle':'candles';
+ $('#tech').textContent=`We see the last ${a.length} candles: ${up} rose, ${a.length-up} fell. The biggest candle body is ${big.toFixed(1)}× the average. Last streak: ${run} ${w} in one direction`+(SC().mode==='real'?`, change over the window ${ch>=0?'+':'−'}${Math.abs(ch).toFixed(1)} %`:'')+'. No conclusion, just a description of the shape.'}
+/* ---------- nástroje ---------- */
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=tool===b.dataset.t?null:b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===tool));cv.style.touchAction=tool?'none':'pan-y'});
+const snap=()=>{H[KD()].push(D[KD()].map(s=>({...s})))};
+$('#undo').onclick=()=>{const h=H[KD()].pop();if(h)D[KD()]=h};
+$('#clr').onclick=()=>{if(D[KD()].length){snap();D[KD()]=[]}};
+function setMotion(v){motion=v;$('#mOn').classList.toggle('on',v);$('#mOff').classList.toggle('on',!v);SRC.forEach(o=>Object.values(o).forEach(s=>s.setRunning(v)));ind()}
+$('#mOn').onclick=()=>setMotion(true);$('#mOff').onclick=()=>setMotion(false);
+/* ---------- súradnice: x = id sviečky, y = hodnota ---------- */
+const toD=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return{id:(x-vw.L)/vw.cw+vw.first-.5,p:vw.lo+(1-(y-vw.T)/vw.hh)*(vw.hi-vw.lo)}};
+const toP=a=>({x:vw.L+(a.id-vw.first+.5)*vw.cw,y:vw.T+vw.hh*(1-(a.p-vw.lo)/(vw.hi-vw.lo))});
+function dseg(px,py,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;let t=((px-a.x)*dx+(py-a.y)*dy)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(px-a.x-t*dx,py-a.y-t*dy)}
+function hit(s,px,py){const a=toP(s.a),b=toP(s.b);if(s.t!=='rect')return dseg(px,py,a,b);
+ const c=[{x:a.x,y:a.y},{x:b.x,y:a.y},{x:b.x,y:b.y},{x:a.x,y:b.y}];return Math.min(...c.map((p,i)=>dseg(px,py,p,c[(i+1)%4])))}
+cv.addEventListener('pointerdown',e=>{if(!tool||!vw.cw)return;cv.setPointerCapture(e.pointerId);
+ if(tool==='erase'){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;const i=D[KD()].findIndex(s=>hit(s,px,py)<12);if(i>=0){snap();D[KD()].splice(i,1)}return}
+ drawing=true;SC().setRunning(false);const p=toD(e);prev={t:tool,a:p,b:p}});
+cv.addEventListener('pointermove',e=>{if(prev)prev.b=toD(e)});
+const end=()=>{if(!prev)return;const a=toP(prev.a),b=toP(prev.b);if(Math.hypot(a.x-b.x,a.y-b.y)>6){snap();D[KD()].push(prev)}prev=null;drawing=false;SC().setRunning(motion);ind()};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+/* ---------- vykresľovanie ---------- */
+function frame(ts){requestAnimationFrame(frame);const s=SC();if(!s||!W)return;
+ const cs=s.getCandles(),real=s.mode==='real',slots=W<520?38:72,L=10,R=real?68:16,T=16,B=14,hh=Hh-T-B,last=cs[cs.length-1],first=last.id-slots+4,cw=(W-L-R)/slots;
+ if(last.id!==lastId){lastId=last.id;tech()}
+ let lo=1e18,hi=-1e18;for(const c of cs)if(c.id>=first-1){lo=Math.min(lo,c.l);hi=Math.max(hi,c.h)}
+ const pad=(hi-lo)*.12||1;lo-=pad;hi+=pad;const v=V[KD()]||(V[KD()]={lo,hi,lid:last.id,sc:0});if(last.id!==v.lid){v.sc=RM?0:Math.min(3,v.sc+(last.id-v.lid));v.lid=last.id}v.sc*=.88;if(v.sc<.002)v.sc=0;const fe=first-v.sc;v.lo+=(lo-v.lo)*.14;v.hi+=(hi-v.hi)*.14;
+ Object.assign(vw,{first:fe,cw,L,T,hh,lo:v.lo,hi:v.hi});const X=id=>L+(id-fe+.5)*cw,Y=p=>T+hh*(1-(p-v.lo)/(v.hi-v.lo));
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,Hh);ctx.lineWidth=1;
+ ctx.strokeStyle='rgba(255,255,255,.09)';ctx.beginPath();for(let i=0;i<=8;i++){const y=T+hh*i/8;ctx.moveTo(L,y);ctx.lineTo(W-R,y)}
+ for(let id=Math.ceil(fe/6)*6;id<=last.id+4;id+=6){const x=X(id);ctx.moveTo(x,T);ctx.lineTo(x,T+hh)}ctx.stroke();
+ const pulse=RM?.4:.5+.5*Math.sin(ts/380),bw=Math.max(1.5,cw*.58);if(!s._b){s._b=new Map();cs.forEach(c=>s._b.set(c.id,-1e9))}const bn=s._b;
+ for(const c of cs){if(c.id<first-2)continue;if(!bn.has(c.id))bn.set(c.id,ts);ctx.globalAlpha=RM?1:Math.min(1,(ts-bn.get(c.id))/520);const x=X(c.id),isL=c===last,up=c.c>=c.o,yo=Y(c.o),yc=Y(c.c),col=up?'#15803D':'#B91C1C',bd=up?'#22C55E':'#EF4444';
+  ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,Y(c.h));ctx.lineTo(x,Y(c.l));ctx.stroke();
+  const by=Math.min(yo,yc),bh=Math.max(1.5,Math.abs(yo-yc));
+  if(isL){ctx.save();ctx.shadowColor=bd;ctx.shadowBlur=motion?4+12*pulse:4}
+  ctx.fillStyle=col;ctx.fillRect(x-bw/2,by,bw,bh);ctx.lineWidth=1+(isL&&motion?pulse*.9:0);ctx.strokeStyle=bd;ctx.strokeRect(x-bw/2,by,bw,bh);if(isL)ctx.restore()}
+ ctx.globalAlpha=1;const yl=Y(last.c);ctx.save();ctx.setLineDash([2,5]);ctx.lineWidth=1.8;ctx.strokeStyle='#A855F7';ctx.beginPath();ctx.moveTo(L,yl);ctx.lineTo(W-R,yl);ctx.stroke();ctx.restore();
+ if(real){ctx.fillStyle='#A855F7';ctx.fillRect(W-R+2,yl-10,R-4,20);ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.fillText(last.c.toFixed(last.c>500?0:last.c>20?2:4),W-R+6,yl);
+  ctx.fillStyle='rgba(234,242,251,.65)';for(let i=1;i<8;i+=2){const p=v.hi-(v.hi-v.lo)*i/8;ctx.fillText(p.toFixed(p>500?0:p>20?2:4),W-R+6,T+hh*i/8)}}
+ ctx.save();ctx.beginPath();ctx.rect(L,T,W-L-R,hh);ctx.clip();ctx.strokeStyle='#E8B923';ctx.fillStyle='rgba(232,185,35,.09)';ctx.lineWidth=2;ctx.lineCap='round';
+ for(const sh of prev?[...D[KD()],prev]:D[KD()]){const a=toP(sh.a),b=toP(sh.b);ctx.beginPath();
+  if(sh.t==='rect'){ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.fill();ctx.stroke()}
+  else{ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);if(sh.t==='arrow'){const g=Math.atan2(b.y-a.y,b.x-a.x);for(const d of[2.6,-2.6]){ctx.moveTo(b.x,b.y);ctx.lineTo(b.x+13*Math.cos(g+d),b.y+13*Math.sin(g+d))}}ctx.stroke()}}
+ ctx.restore()}
+const ro=new ResizeObserver(()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr});ro.observe($('#cv'));
+/* ---------- fullscreen (centrované okno) ---------- */
+const fs=$('#fs'),win=$('#win'),card=$('#card'),slot=$('#slot');
+let ft=0;
+function openFs(){clearTimeout(ft);slot.style.minHeight=card.offsetHeight+'px';win.appendChild(card);document.body.classList.add('fsopen');fs.classList.add('on');$('#fsx').focus()}
+function closeFs(){fs.classList.remove('on');clearTimeout(ft);ft=setTimeout(()=>{slot.appendChild(card);slot.style.minHeight='';document.body.classList.remove('fsopen');$('#fsb').focus()},RM?0:260)}
+$('#fsb').onclick=openFs;$('#fsx').onclick=closeFs;
+fs.addEventListener('pointerdown',e=>{if(e.target===fs)closeFs()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fs.classList.contains('on'))closeFs()});
+/* ---------- štart ---------- */
+function init(){cv.style.touchAction='pan-y';head();panel();requestAnimationFrame(frame)}
+/* kreslený les sviečok (3 vrstvy): kmeň = knôt, koruna = telo; zelený strom rastie, červený klesá */
+(()=>{const r=rng(4242),el=$('#trees'),H0=el.clientHeight||320,N=(el.clientWidth||innerWidth)<560?12:22,Ly=[{sc:1,op:1,g:9},{sc:.7,op:.6,g:16},{sc:.5,op:.34,g:23}];let h='';
+ for(let L=2;L>=0;L--){const q=Ly[L],n=N-L*3;for(let k=0;k<n;k++){
+  const up=r()<.55,w=(16+r()*20)*q.sc,ht=H0*(.1+(.34+r()*.34)*q.sc),x=(k+.1+r()*.8)/n*100,bt=4+r()*18,bh=22+r()*14,c=up?'#15803D':'#B91C1C',bc=up?'#22C55E':'#EF4444';
+  h+=`<div class="tr" style="left:${x}%;bottom:${q.g}%;width:${w}px;height:${ht}px;opacity:${q.op}"><i style="background:${c}"></i><b style="top:${bt}%;height:${bh}%;background:${c};border-color:${bc}"></b><em></em></div>`}}
+ el.innerHTML=h})();
+/* kroky v Prechádzke sa objavia postupne pri scrolle */
+(()=>{const st=[...document.querySelectorAll('.step')];if(RM||!('IntersectionObserver' in window)){st.forEach(x=>x.classList.add('in'));return}
+ let t=0;const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=performance.now(),at=Math.max(n,t+240);t=at;setTimeout(()=>e.target.classList.add('in'),at-n)}),{rootMargin:'0px 0px -12% 0px'});st.forEach(x=>io.observe(x))})();
+fetch('../data/market-candles.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.symbols){REAL.map=j.symbols;REAL.fallback=!!j.fallback}}).catch(()=>{}).finally(init);
+})();
+</script>
+</body></html>

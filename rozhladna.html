@@ -3,7 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rozhľadňa — TraderMaker</title>
 <meta name="description" content="Rozhľadňa: päť nástrojov, blueprint graf, vlastná kresba a otázka, či by to bolelo. Len vzdelávanie, nie odporúčanie.">
+<link rel="alternate" hreflang="sk" href="/rozhladna.html">
 <link rel="alternate" hreflang="en" href="/en/rozhladna.html">
+<link rel="alternate" hreflang="x-default" href="/rozhladna.html">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{--bg:#070E1A;--gold:#E8B923;--vio:#A855F7;--b1:#1A3A5C;--b2:#2B5A8A;--ink:#EAF2FB;--mut:#A9C0DB}
 *{box-sizing:border-box;margin:0}
@@ -21,7 +24,8 @@ button{font:inherit;color:inherit}
 /* hero */
 .scene{position:relative;overflow:hidden}
 .scene::after{content:"";pointer-events:none;position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,var(--bg))}
-#brana{min-height:100svh;background:linear-gradient(180deg,rgba(7,14,26,.9) 0%,rgba(7,14,26,.76) 30%,rgba(7,14,26,.4) 60%,rgba(7,14,26,.3) 100%),radial-gradient(ellipse 70% 55% at 30% 26%,rgba(7,14,26,.6),transparent 70%),url(assets/rozhladna/alpy-vychod.webp) center/cover no-repeat,linear-gradient(#0a1830,#17325a 60%,#27467a)}
+#brana{min-height:100svh;background:linear-gradient(#0a1830,#17325a 60%,#27467a)}
+#brana::before{content:"";position:absolute;inset:0;transform-origin:50% 60%;animation:zoom 22s ease-out both;background:linear-gradient(180deg,rgba(7,14,26,.9) 0%,rgba(7,14,26,.76) 30%,rgba(7,14,26,.4) 60%,rgba(7,14,26,.3) 100%),radial-gradient(ellipse 70% 55% at 30% 26%,rgba(7,14,26,.6),transparent 70%),url(assets/rozhladna/alpy-vychod.webp) center/cover no-repeat}
 #brana .wrap{padding-top:clamp(110px,22vh,230px)}
 h1{font-size:clamp(58px,15vw,176px);font-weight:700;letter-spacing:-.035em;color:#fff;text-shadow:0 4px 40px rgba(7,14,26,.55)}
 .lead{margin-top:22px;max-width:26ch;font:400 clamp(20px,2.8vw,32px)/1.3 Georgia,serif;color:#fff;text-shadow:0 2px 16px rgba(7,14,26,.7)}
@@ -45,7 +49,7 @@ background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 2
 .tabs{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:2}
 .tabs button,.tl button{cursor:pointer;background:transparent;border:1.5px solid rgba(255,255,255,.55);min-height:44px;padding:8px 18px;font-weight:600;font-size:15px;border-radius:2px}
 .tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#07101d}
-.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:clamp(28px,4vw,64px);margin-top:34px;padding-left:clamp(0px,7vw,110px);align-items:start}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(24px,3vw,44px);margin-top:34px;padding-left:clamp(0px,4.5vw,72px);align-items:start}
 .gut{position:absolute;left:0;top:0;bottom:0;width:60px;display:none;align-items:center;justify-content:center;color:var(--mut);font-size:13px;letter-spacing:.3em}
 .gut span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
 .card{display:flex;flex-direction:column;border:1.5px solid rgba(255,255,255,.8);background:rgba(6,16,32,.62);box-shadow:0 36px 70px rgba(0,0,0,.4);min-width:0}
@@ -59,7 +63,7 @@ background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 2
 .seg{display:flex}.seg button{border-radius:0}.seg button+button{border-left:0}
 .seg button.on{background:rgba(168,85,247,.28);border-color:var(--vio)}
 .ind{margin-left:auto;font-size:13px;color:var(--mut)}
-.cv{position:relative;height:clamp(380px,50vw,640px);border-top:1px solid rgba(255,255,255,.25)}
+.cv{position:relative;height:clamp(480px,58vw,760px);border-top:1px solid rgba(255,255,255,.25)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bdg{position:absolute;left:12px;top:10px;font-size:12px;color:var(--mut);background:rgba(7,14,26,.7);padding:3px 8px;pointer-events:none;max-width:70%}
 .bdg.warn{color:var(--gold)}
@@ -75,11 +79,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .panel .kom{font:400 22px/1.4 Georgia,serif;color:#fff}
 .panel p{font-size:16px}
 .risk{border:2px solid var(--gold);padding:18px 18px 8px;background:rgba(232,185,35,.07)}
-.risk p{font-weight:600}.risk ul{margin:12px 0 8px 20px}.risk li{margin-bottom:8px}
+.risk p{font-weight:600}.risk ul{margin:12px 0 8px;padding-left:20px}.risk li{margin-bottom:8px}
 /* fullscreen */
-#fs{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(4,9,18,.84);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;overflow:hidden}
+#fs{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(4,9,18,.84);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s;overflow:hidden}
 #fs.on{opacity:1;visibility:visible}
-.win{width:min(1180px,94vw);height:min(780px,90svh);display:flex;transform:translateY(18px) scale(.95);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.win{width:min(1180px,94vw);height:min(780px,90svh);display:flex;transform:translateY(10px) scale(.97);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 #fs.on .win{transform:none}
 .win .card{flex:1;min-height:0;overflow:hidden}
 .win .cv{flex:1;height:auto;min-height:0}
@@ -93,18 +97,19 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .foot{padding:30px 20px 40px;text-align:center;color:var(--mut);font-size:14px}
 @media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr);padding-left:0;gap:44px}.panel{border-left:0;border-top:1px dashed rgba(255,255,255,.5);padding:32px 0 0}.ind{margin-left:0;width:100%}}
 @media(min-width:981px){.gut{display:flex}}
-@media(max-width:560px){body{font-size:16px}.wrap{padding:0 20px}.tabs{gap:10px}.tabs button{flex:1 1 calc(50% - 10px)}.ch,.tl{padding-left:16px;padding-right:16px}.cv{height:380px}.ruler{top:14px;opacity:.8}#jadro{padding-top:90px}.stage{margin-top:28px}}
-@media(prefers-reduced-motion:reduce){.win,#fs{transition:none}html{scroll-behavior:auto}}
+@media(max-width:560px){body{font-size:16px}.tl button,.tf button{min-height:40px;padding:4px 10px;font-size:13px}.tf{gap:6px}.wrap{padding:0 20px}.tabs{gap:10px}.tabs button{flex:1 1 calc(50% - 10px)}.ch,.tl{padding-left:16px;padding-right:16px}.cv{height:440px}.ruler{top:14px;opacity:.8}#jadro{padding-top:90px}.stage{margin-top:28px}}
 
 :root{--up:#15803D;--upb:#22C55E;--dn:#B91C1C;--dnb:#EF4444}
-#prech{position:relative;padding:0 0 clamp(70px,10vw,130px);background:linear-gradient(180deg,var(--bg) 0%,rgba(7,14,26,.8) 14%,rgba(7,14,26,.68) 42%,rgba(7,14,26,.86) 66%,var(--bg) 100%),url(assets/rozhladna/les.webp) center/cover no-repeat,linear-gradient(#0c1f1a,#07121a)}
+#prech{position:relative;padding:0 0 clamp(70px,10vw,130px);background:var(--bg)}
 #prech .wrap{padding-top:clamp(48px,7vw,90px)}
-.forest{position:relative;height:clamp(300px,46vw,520px);overflow:hidden}
-.trees{position:absolute;left:0;right:0;bottom:0;height:80%;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
+.forest{position:relative;height:clamp(320px,46vw,540px);overflow:hidden;background:linear-gradient(rgba(43,90,138,.14) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(43,90,138,.14) 1px,transparent 1px) 0 0/28px 28px,radial-gradient(ellipse 85% 75% at 50% 100%,#12294a 0%,transparent 72%),linear-gradient(var(--bg),#0a1626)}
+.forest::before{content:"";position:absolute;left:0;right:0;bottom:9%;border-top:1.5px dashed rgba(255,255,255,.28)}
+.forest::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(transparent,var(--bg))}
+.trees{position:absolute;inset:0;pointer-events:none}
 .tr{position:absolute}
-.tr u{position:absolute;left:50%;bottom:0;transform:translateX(-50%);background:linear-gradient(90deg,#241a12,#4b3925 48%,#241a12);clip-path:polygon(0 100%,14% 86%,22% 0,78% 0,86% 86%,100% 100%)}
-.tr i{position:absolute;left:50%;width:3px;margin-left:-1.5px}
-.tr b{position:absolute;left:0;right:0;border:1.5px solid;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.tr i{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px}
+.tr b{position:absolute;left:0;right:0;border:1.5px solid;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.tr em{position:absolute;left:-40%;right:-40%;bottom:-3px;height:6px;border-radius:50%;background:rgba(0,0,0,.5)}
 .tf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 22px 4px}
 .tf button{cursor:pointer;background:transparent;border:1.5px solid rgba(255,255,255,.35);min-height:38px;padding:4px 14px;font-size:14px;font-weight:600;border-radius:2px}
 .tf button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#07101d}
@@ -113,11 +118,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lg .u::before{background:var(--up);border-color:var(--upb)}.lg .d::before{background:var(--dn);border-color:var(--dnb)}
 .tfn{font-size:14px;color:var(--mut);margin-bottom:12px}
 @media(max-width:560px){.tf,.ch+.tf{padding-left:16px;padding-right:16px}.lg{margin-left:0;width:100%}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hr{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+.js .step{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .step.in{opacity:1;transform:none}
+.cv,.panel{transition:opacity .2s ease}
+.fo{opacity:0}
+#jadro .wrap{max-width:1480px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .step{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style></head><body>
 
 <section id="brana" class="scene">
-<nav class="top"><a href="index.html">TRADERMAKER</a><span><b>SK</b> &nbsp;|&nbsp; <a href="/en/rozhladna.html">EN</a></span></nav>
-<div class="wrap"><h1>Rozhľadňa</h1><p class="lead">Vystúp hore. Pozri sa na trh zhora, nie z chaosu.</p></div>
+<nav class="top"><a href="index.html">TRADERMAKER</a><span><b>SK</b> &nbsp;|&nbsp; <a href="en/rozhladna.html" hreflang="en">EN</a></span></nav>
+<div class="wrap"><h1 class="hr">Rozhľadňa</h1><p class="lead hr" style="animation-delay:.5s">Vystúp hore. Pozri sa na trh zhora, nie z chaosu.</p></div>
 </section>
 
 <section id="prech"><div class="forest" role="img" aria-label="Les, v ktorom sú stromy sviečky"><div class="trees" id="trees"></div></div><div class="wrap">
@@ -159,6 +173,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const I=[
 {k:'btc',sym:'BTC/USD',n:'BTC',t:'Raketa, čo aj padá',gen:'BTC',dat:'BTC',
  kom:'BTC je raketa. Keď letí, všetci kričia. Keď padá, všetci mlčia. Ty nekrič ani nemlč, ty sa pozeraj.',
@@ -217,12 +232,14 @@ const KD=()=>cur+'|'+tf;
 const SC=()=>{const o=SRC[cur];if(!o[tf]){const s=o[tf]=ChartDataSource.create(I[cur],cur,tf);s.setRunning(motion);s.onTick(()=>{if(s===SC())tech()})}return o[tf]};
 const cv=$('#c'),ctx=cv.getContext('2d'),vw={};
 let W=0,Hh=0,dpr=1,prev=null,lastId=null;
-function setTf(t){tf=t;prev=null;drawing=false;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===t));SC();delete V[KD()];lastId=null;head();panel()}
+function setTf(t){document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===t));swap(()=>{tf=t;prev=null;drawing=false;SC();delete V[KD()];lastId=null;head();panel()})}
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setTf(b.dataset.f));
 /* ---------- UI ---------- */
 const tabs=$('#tabs');
 I.forEach((q,i)=>{const b=document.createElement('button');b.textContent=q.n;b.setAttribute('aria-pressed',i===0);b.onclick=()=>sw(i);tabs.appendChild(b)});
-function sw(i){cur=i;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));delete V[KD()];lastId=null;head();panel()}
+let swT=0,pend=[];
+function swap(fn){pend.push(fn);if(RM){pend.splice(0).forEach(f=>f());return}const els=[$('#cv'),$('#panel')];els.forEach(e=>e.classList.add('fo'));clearTimeout(swT);swT=setTimeout(()=>{pend.splice(0).forEach(f=>f());els.forEach(e=>e.classList.remove('fo'))},190)}
+function sw(i){if(i===cur&&!pend.length)return;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));swap(()=>{cur=i;prev=null;drawing=false;delete V[KD()];lastId=null;head();panel()})}
 function head(){const q=I[cur],s=SC();$('#ct').textContent=q.n+' — '+q.t;$('#cs').textContent=q.note||'';
  const b=$('#bdg');if(s.mode==='demo'){b.textContent=s.fallback&&REAL.map?'POZOR: dáta neprišli. TVAR UKÁŽKY — nie živé dáta':'TVAR UKÁŽKY — nie živé dáta';b.className='bdg warn'}else{b.textContent=s.fallback?'POZOR: záložné dáta z včerajška (oneskorenie 15 min)':'Reálne dáta, oneskorenie 15 min';b.className='bdg'+(s.fallback?' warn':'')}
  ind()}
@@ -262,18 +279,18 @@ function frame(ts){requestAnimationFrame(frame);const s=SC();if(!s||!W)return;
  const cs=s.getCandles(),real=s.mode==='real',slots=W<520?38:72,L=10,R=real?68:16,T=16,B=14,hh=Hh-T-B,last=cs[cs.length-1],first=last.id-slots+4,cw=(W-L-R)/slots;
  if(last.id!==lastId){lastId=last.id;tech()}
  let lo=1e18,hi=-1e18;for(const c of cs)if(c.id>=first-1){lo=Math.min(lo,c.l);hi=Math.max(hi,c.h)}
- const pad=(hi-lo)*.12||1;lo-=pad;hi+=pad;const v=V[KD()]||(V[KD()]={lo,hi});v.lo+=(lo-v.lo)*.14;v.hi+=(hi-v.hi)*.14;
- Object.assign(vw,{first,cw,L,T,hh,lo:v.lo,hi:v.hi});const X=id=>L+(id-first+.5)*cw,Y=p=>T+hh*(1-(p-v.lo)/(v.hi-v.lo));
+ const pad=(hi-lo)*.12||1;lo-=pad;hi+=pad;const v=V[KD()]||(V[KD()]={lo,hi,lid:last.id,sc:0});if(last.id!==v.lid){v.sc=RM?0:Math.min(3,v.sc+(last.id-v.lid));v.lid=last.id}v.sc*=.88;if(v.sc<.002)v.sc=0;const fe=first-v.sc;v.lo+=(lo-v.lo)*.14;v.hi+=(hi-v.hi)*.14;
+ Object.assign(vw,{first:fe,cw,L,T,hh,lo:v.lo,hi:v.hi});const X=id=>L+(id-fe+.5)*cw,Y=p=>T+hh*(1-(p-v.lo)/(v.hi-v.lo));
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,Hh);ctx.lineWidth=1;
  ctx.strokeStyle='rgba(255,255,255,.09)';ctx.beginPath();for(let i=0;i<=8;i++){const y=T+hh*i/8;ctx.moveTo(L,y);ctx.lineTo(W-R,y)}
- for(let id=Math.ceil(first/6)*6;id<=last.id+4;id+=6){const x=X(id);ctx.moveTo(x,T);ctx.lineTo(x,T+hh)}ctx.stroke();
- const pulse=.5+.5*Math.sin(ts/380),bw=Math.max(1.5,cw*.58);
- for(const c of cs){if(c.id<first-1)continue;const x=X(c.id),isL=c===last,up=c.c>=c.o,yo=Y(c.o),yc=Y(c.c),col=up?'#15803D':'#B91C1C',bd=up?'#22C55E':'#EF4444';
+ for(let id=Math.ceil(fe/6)*6;id<=last.id+4;id+=6){const x=X(id);ctx.moveTo(x,T);ctx.lineTo(x,T+hh)}ctx.stroke();
+ const pulse=RM?.4:.5+.5*Math.sin(ts/380),bw=Math.max(1.5,cw*.58);if(!s._b){s._b=new Map();cs.forEach(c=>s._b.set(c.id,-1e9))}const bn=s._b;
+ for(const c of cs){if(c.id<first-2)continue;if(!bn.has(c.id))bn.set(c.id,ts);ctx.globalAlpha=RM?1:Math.min(1,(ts-bn.get(c.id))/520);const x=X(c.id),isL=c===last,up=c.c>=c.o,yo=Y(c.o),yc=Y(c.c),col=up?'#15803D':'#B91C1C',bd=up?'#22C55E':'#EF4444';
   ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,Y(c.h));ctx.lineTo(x,Y(c.l));ctx.stroke();
   const by=Math.min(yo,yc),bh=Math.max(1.5,Math.abs(yo-yc));
   if(isL){ctx.save();ctx.shadowColor=bd;ctx.shadowBlur=motion?4+12*pulse:4}
   ctx.fillStyle=col;ctx.fillRect(x-bw/2,by,bw,bh);ctx.lineWidth=1+(isL&&motion?pulse*.9:0);ctx.strokeStyle=bd;ctx.strokeRect(x-bw/2,by,bw,bh);if(isL)ctx.restore()}
- const yl=Y(last.c);ctx.save();ctx.setLineDash([2,5]);ctx.lineWidth=1.8;ctx.strokeStyle='#A855F7';ctx.beginPath();ctx.moveTo(L,yl);ctx.lineTo(W-R,yl);ctx.stroke();ctx.restore();
+ ctx.globalAlpha=1;const yl=Y(last.c);ctx.save();ctx.setLineDash([2,5]);ctx.lineWidth=1.8;ctx.strokeStyle='#A855F7';ctx.beginPath();ctx.moveTo(L,yl);ctx.lineTo(W-R,yl);ctx.stroke();ctx.restore();
  if(real){ctx.fillStyle='#A855F7';ctx.fillRect(W-R+2,yl-10,R-4,20);ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.fillText(last.c.toFixed(last.c>500?0:last.c>20?2:4),W-R+6,yl);
   ctx.fillStyle='rgba(234,242,251,.65)';for(let i=1;i<8;i+=2){const p=v.hi-(v.hi-v.lo)*i/8;ctx.fillText(p.toFixed(p>500?0:p>20?2:4),W-R+6,T+hh*i/8)}}
  ctx.save();ctx.beginPath();ctx.rect(L,T,W-L-R,hh);ctx.clip();ctx.strokeStyle='#E8B923';ctx.fillStyle='rgba(232,185,35,.09)';ctx.lineWidth=2;ctx.lineCap='round';
@@ -284,20 +301,23 @@ function frame(ts){requestAnimationFrame(frame);const s=SC();if(!s||!W)return;
 const ro=new ResizeObserver(()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr});ro.observe($('#cv'));
 /* ---------- fullscreen (centrované okno) ---------- */
 const fs=$('#fs'),win=$('#win'),card=$('#card'),slot=$('#slot');
-function openFs(){win.appendChild(card);document.body.classList.add('fsopen');fs.classList.add('on');$('#fsx').focus()}
-function closeFs(){fs.classList.remove('on');slot.appendChild(card);document.body.classList.remove('fsopen');$('#fsb').focus()}
+let ft=0;
+function openFs(){clearTimeout(ft);slot.style.minHeight=card.offsetHeight+'px';win.appendChild(card);document.body.classList.add('fsopen');fs.classList.add('on');$('#fsx').focus()}
+function closeFs(){fs.classList.remove('on');clearTimeout(ft);ft=setTimeout(()=>{slot.appendChild(card);slot.style.minHeight='';document.body.classList.remove('fsopen');$('#fsb').focus()},RM?0:260)}
 $('#fsb').onclick=openFs;$('#fsx').onclick=closeFs;
 fs.addEventListener('pointerdown',e=>{if(e.target===fs)closeFs()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&fs.classList.contains('on'))closeFs()});
 /* ---------- štart ---------- */
 function init(){cv.style.touchAction='pan-y';head();panel();requestAnimationFrame(frame)}
-/* les sviečok: zo stromu (kôra) rastie sviečka; telo = zelená / červená, knôt nad ním */
-(()=>{const r=rng(4242),el=$('#trees'),N=innerWidth<560?13:24,H0=el.clientHeight||320;let h='';
- for(let L=0;L<3;L++){const n=N-L*4,sc=[1,.72,.5][L];for(let k=0;k<n;k++){
-  const up=r()<.55,w=(16+r()*22)*sc,ht=H0*(.42+r()*.45)*sc,x=(k+r()*.8)/n*100,tH=ht*(.40+r()*.15),bH=ht*(.22+r()*.12),wH=Math.max(ht*.08,ht-tH-bH),lean=(r()-.5)*5;
-  const c=up?'#15803D':'#B91C1C',bc=up?'#22C55E':'#EF4444';
-  h+=`<div class="tr" style="left:${x}%;bottom:${L*5}%;width:${w}px;height:${ht}px;opacity:${[1,.82,.6][L]};z-index:${3-L};transform:rotate(${lean}deg);transform-origin:50% 100%"><u style="width:${w*.62}px;height:${tH+4}px"></u><b style="bottom:${tH}px;height:${bH}px;background:${c};border-color:${bc}"></b><i style="bottom:${tH+bH}px;height:${wH}px;background:${c}"></i></div>`}}
+/* kreslený les sviečok (3 vrstvy): kmeň = knôt, koruna = telo; zelený strom rastie, červený klesá */
+(()=>{const r=rng(4242),el=$('#trees'),H0=el.clientHeight||320,N=(el.clientWidth||innerWidth)<560?12:22,Ly=[{sc:1,op:1,g:9},{sc:.7,op:.6,g:16},{sc:.5,op:.34,g:23}];let h='';
+ for(let L=2;L>=0;L--){const q=Ly[L],n=N-L*3;for(let k=0;k<n;k++){
+  const up=r()<.55,w=(16+r()*20)*q.sc,ht=H0*(.1+(.34+r()*.34)*q.sc),x=(k+.1+r()*.8)/n*100,bt=4+r()*18,bh=22+r()*14,c=up?'#15803D':'#B91C1C',bc=up?'#22C55E':'#EF4444';
+  h+=`<div class="tr" style="left:${x}%;bottom:${q.g}%;width:${w}px;height:${ht}px;opacity:${q.op}"><i style="background:${c}"></i><b style="top:${bt}%;height:${bh}%;background:${c};border-color:${bc}"></b><em></em></div>`}}
  el.innerHTML=h})();
+/* kroky v Prechádzke sa objavia postupne pri scrolle */
+(()=>{const st=[...document.querySelectorAll('.step')];if(RM||!('IntersectionObserver' in window)){st.forEach(x=>x.classList.add('in'));return}
+ let t=0;const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=performance.now(),at=Math.max(n,t+240);t=at;setTimeout(()=>e.target.classList.add('in'),at-n)}),{rootMargin:'0px 0px -12% 0px'});st.forEach(x=>io.observe(x))})();
 fetch('data/market-candles.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.symbols){REAL.map=j.symbols;REAL.fallback=!!j.fallback}}).catch(()=>{}).finally(init);
 })();
 </script>

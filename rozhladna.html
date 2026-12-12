@@ -100,10 +100,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #prech{position:relative;padding:0 0 clamp(70px,10vw,130px);background:linear-gradient(180deg,var(--bg) 0%,rgba(7,14,26,.8) 14%,rgba(7,14,26,.68) 42%,rgba(7,14,26,.86) 66%,var(--bg) 100%),url(assets/rozhladna/les.webp) center/cover no-repeat,linear-gradient(#0c1f1a,#07121a)}
 #prech .wrap{padding-top:clamp(48px,7vw,90px)}
 .forest{position:relative;height:clamp(300px,46vw,520px);overflow:hidden}
-.trees{position:absolute;left:0;right:0;bottom:0;height:80%;pointer-events:none}
+.trees{position:absolute;left:0;right:0;bottom:0;height:80%;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
 .tr{position:absolute}
-.tr i{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px}
-.tr b{position:absolute;left:0;right:0;border:1.5px solid;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tr u{position:absolute;left:50%;bottom:0;transform:translateX(-50%);background:linear-gradient(90deg,#241a12,#4b3925 48%,#241a12);clip-path:polygon(0 100%,14% 86%,22% 0,78% 0,86% 86%,100% 100%)}
+.tr i{position:absolute;left:50%;width:3px;margin-left:-1.5px}
+.tr b{position:absolute;left:0;right:0;border:1.5px solid;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .tf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 22px 4px}
 .tf button{cursor:pointer;background:transparent;border:1.5px solid rgba(255,255,255,.35);min-height:38px;padding:4px 14px;font-size:14px;font-weight:600;border-radius:2px}
 .tf button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#07101d}
@@ -290,10 +291,12 @@ fs.addEventListener('pointerdown',e=>{if(e.target===fs)closeFs()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&fs.classList.contains('on'))closeFs()});
 /* ---------- štart ---------- */
 function init(){cv.style.touchAction='pan-y';head();panel();requestAnimationFrame(frame)}
-/* les sviečok: kmeň = knôt, koruna = telo; zelený strom = rastúca, červený = klesajúca */
-(()=>{const r=rng(4242),el=$('#trees'),N=innerWidth<560?15:30;let h='';
- for(let L=0;L<3;L++){const n=N-L*4,sc=[1,.72,.5][L];for(let k=0;k<n;k++){const up=r()<.55,w=(14+r()*22)*sc,ht=(150+r()*190)*sc,x=(k+r()*.8)/n*100,tp=6+r()*22,bh=26+r()*30;
-  h+=`<div class="tr" style="left:${x}%;bottom:${L*5}%;width:${w}px;height:${ht}px;opacity:${[1,.78,.55][L]};z-index:${3-L}"><i style="background:${up?'#15803D':'#B91C1C'}"></i><b style="top:${tp}%;height:${bh}%;background:${up?'#15803D':'#B91C1C'};border-color:${up?'#22C55E':'#EF4444'}"></b></div>`}}
+/* les sviečok: zo stromu (kôra) rastie sviečka; telo = zelená / červená, knôt nad ním */
+(()=>{const r=rng(4242),el=$('#trees'),N=innerWidth<560?13:24,H0=el.clientHeight||320;let h='';
+ for(let L=0;L<3;L++){const n=N-L*4,sc=[1,.72,.5][L];for(let k=0;k<n;k++){
+  const up=r()<.55,w=(16+r()*22)*sc,ht=H0*(.42+r()*.45)*sc,x=(k+r()*.8)/n*100,tH=ht*(.40+r()*.15),bH=ht*(.22+r()*.12),wH=Math.max(ht*.08,ht-tH-bH),lean=(r()-.5)*5;
+  const c=up?'#15803D':'#B91C1C',bc=up?'#22C55E':'#EF4444';
+  h+=`<div class="tr" style="left:${x}%;bottom:${L*5}%;width:${w}px;height:${ht}px;opacity:${[1,.82,.6][L]};z-index:${3-L};transform:rotate(${lean}deg);transform-origin:50% 100%"><u style="width:${w*.62}px;height:${tH+4}px"></u><b style="bottom:${tH}px;height:${bH}px;background:${c};border-color:${bc}"></b><i style="bottom:${tH+bH}px;height:${wH}px;background:${c}"></i></div>`}}
  el.innerHTML=h})();
 fetch('data/market-candles.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.symbols){REAL.map=j.symbols;REAL.fallback=!!j.fallback}}).catch(()=>{}).finally(init);
 })();

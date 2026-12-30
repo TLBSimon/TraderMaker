@@ -31,5 +31,98 @@
         }
       ]
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/emocie.html",
+      "destination": "/api/premium?page=emocie"
+    },
+    {
+      "source": "/xau.html",
+      "destination": "/api/premium?page=xau"
+    },
+    {
+      "source": "/vesmir.html",
+      "destination": "/api/premium?page=vesmir"
+    },
+    {
+      "source": "/en/emocie.html",
+      "destination": "/api/premium?page=en/emocie"
+    },
+    {
+      "source": "/en/xau.html",
+      "destination": "/api/premium?page=en/xau"
+    },
+    {
+      "source": "/en/vesmir.html",
+      "destination": "/api/premium?page=en/vesmir"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ostrov.html",
+      "destination": "/ostrov/ostrov.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/ostrov.html",
+      "destination": "/en/ostrov/ostrov.html",
+      "permanent": false
+    },
+    {
+      "source": "/majak.html",
+      "destination": "/ostrov/majak.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/majak.html",
+      "destination": "/en/ostrov/majak.html",
+      "permanent": false
+    },
+    {
+      "source": "/pivnica.html",
+      "destination": "/ostrov/pivnica.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/pivnica.html",
+      "destination": "/en/ostrov/pivnica.html",
+      "permanent": false
+    },
+    {
+      "source": "/stanica.html",
+      "destination": "/ostrov/stanica.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/stanica.html",
+      "destination": "/en/ostrov/stanica.html",
+      "permanent": false
+    },
+    {
+      "source": "/sud.html",
+      "destination": "/ostrov/sud.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/sud.html",
+      "destination": "/en/ostrov/sud.html",
+      "permanent": false
+    },
+    {
+      "source": "/zahrada.html",
+      "destination": "/ostrov/zahrada.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/zahrada.html",
+      "destination": "/en/ostrov/zahrada.html",
+      "permanent": false
+    }
+  ],
+  "functions": {
+    "api/premium.js": {
+      "includeFiles": "api/_protected/**"
+    }
+  }
 }

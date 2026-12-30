@@ -1,1 +1,407 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/en/ostrov/sud.html"><link rel="canonical" href="https://www.tradermaker.app/en/ostrov/sud.html"><title>TraderMaker</title></head><body><a href="/en/ostrov/sud.html">Pokračovať / Continue</a></body></html>
+<!DOCTYPE html>
+<html lang="en" data-tm-page="sud" data-tm-top="own"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Court | Island | TraderMaker</title><meta name="description" content="The Court on the TraderMaker Island: face your trades without excuses, with rules. Education, not signals.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box} html,body{background:#070E1A;color:#E8E0C8;font-family:Georgia,serif;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:absolute;top:0;left:0;right:0;z-index:40}
+header b{color:#E8B923;letter-spacing:3px;font-family:Arial,sans-serif;font-size:13px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.live{position:absolute;top:56px;right:18px;z-index:40;display:flex;gap:8px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(7,14,26,.6);border:1px solid rgba(232,185,35,.35);backdrop-filter:blur(10px);font:9px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:rgba(255,255,255,.9)}
+.live i{width:7px;height:7px;border-radius:50%;background:#E8B923;box-shadow:0 0 10px #E8B923} .live b{color:#E8B923}
+
+/* ===== COURT = THE WHOLE PAGE IS THE SCENE ===== */
+.hero{width:100vw;position:relative;left:50%;transform:translateX(-50%);margin:0;padding:0;line-height:0;overflow:hidden;background:#070E1A;height:min(88vh,820px)}
+.stage{display:block;width:100vw;height:min(88vh,820px);filter:brightness(.6) saturate(.82);transition:filter .8s ease}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,14,26,.52) 0%,transparent 26%,transparent 60%,rgba(7,14,26,.92) 100%);pointer-events:none}
+.hero-text{position:absolute;top:78px;left:18px;text-align:left;z-index:20;pointer-events:none;line-height:1.25;padding:0 18px;max-width:560px}
+.hero-text .k{font:700 10px Arial,sans-serif;letter-spacing:.28em;color:#E8B923;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.hero-text h1{font-size:clamp(44px,7vw,72px);font-weight:400;text-shadow:0 4px 24px rgba(0,0,0,.9);margin-top:8px}
+.hero-text p{color:#fff;font-style:italic;font-size:15px;margin-top:10px;text-shadow:0 2px 12px rgba(0,0,0,.9);max-width:480px;line-height:1.6}
+
+/* moving parts of the scales (SVG layers) */
+.pv{transition:transform .8s ease}
+.sw-b{transform-origin:964px 660px;animation:swb 9s ease-in-out infinite}
+.sw-l{transform-origin:808px 710px;animation:swl 6.5s ease-in-out infinite}
+.sw-r{transform-origin:1113px 710px;animation:swl 7.3s ease-in-out infinite reverse}
+@keyframes swb{0%,100%{transform:rotate(calc(var(--sw,.4deg) * -.5))}50%{transform:rotate(calc(var(--sw,.4deg) * .5))}}
+@keyframes swl{0%,100%{transform:rotate(calc(var(--sw,.4deg) * -1))}50%{transform:rotate(var(--sw,.4deg))}}
+.glow{transition:opacity .8s ease}
+
+/* stone steps */
+.steps{position:relative;margin-top:-1px;line-height:0;filter:brightness(.45);transition:filter .8s ease;background:#070E1A}
+.steps svg{display:block;width:100%;height:auto}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(180deg,#070E1A,transparent);z-index:2;pointer-events:none}
+
+/* below: text, button */
+.below{max-width:640px;margin:0 auto;padding:26px 22px 0;text-align:center;position:relative;z-index:5}
+.state{font-style:italic;font-size:16px;line-height:1.7;color:#E8E0C8;transition:opacity .4s ease;min-height:3.4em}
+.state.fade{opacity:0}
+.verdict{margin-top:14px;font-size:14px;line-height:1.7;color:#C9C2AC}
+.verdict b{color:#E8B923;font-weight:400}
+.truth{margin-top:26px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #E8B923;background:rgba(232,185,35,.1);color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s}
+.truth:hover,.truth:focus-visible{background:#E8B923;color:#070E1A;outline:none}
+.truth:active{transform:scale(.98)}
+.small{margin-top:10px;font:12px Arial,sans-serif;color:#8A93A3;line-height:1.6}
+.foot{max-width:920px;margin:0 auto;padding:30px 20px 20px;text-align:center;color:#6B7280;font:12px Arial,sans-serif;line-height:1.65}
+.no-anim,.no-anim *{transition:none!important}
+@media(max-width:640px){.hero,.stage{height:76vh}.hero-text{top:72px}}
+@media(prefers-reduced-motion:reduce){.pv,.stage,.steps,.glow{transition-duration:.2s}.sw-b,.sw-l,.sw-r{animation:none}}
+</style><style id="tm-walk-css">
+/* ===== TM-WALK: shared transition + navigation (same in all files) ===== */
+html{background:#070E1A}
+#tm-walk{position:fixed;inset:0;z-index:2147483000;background:#070E1A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s}
+#tm-walk.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s ease}
+#tm-walk .tm-w-t{font:600 clamp(18px,4vw,26px) Georgia,serif;letter-spacing:.32em;padding-left:.32em;color:#E8E0C8}
+#tm-walk .tm-w-bar{width:min(320px,70vw);height:4px;border-radius:4px;overflow:hidden;background:rgba(232,185,35,.18)}
+#tm-walk .tm-w-bar i{display:block;height:100%;background:#E8B923;transform:scaleX(0);transform-origin:left center}
+#tm-walk.on .tm-w-bar i{transform:scaleX(1);transition:transform 1.45s linear}
+#tm-walk.tm-rm{transition:opacity .2s ease}
+#tm-walk.tm-rm .tm-w-bar{display:none}
+#tm-walk.tm-rm.on .tm-w-bar i{transition:none}
+
+.tm-pill{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;display:flex;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;border-radius:999px;background:rgba(10,14,26,.92);border:1px solid rgba(232,185,35,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tm-pill::-webkit-scrollbar{display:none}
+.tm-pill a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.68);text-decoration:none;font:600 10px Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.tm-pill a:hover{color:#fff}
+.tm-pill a.on{background:#E8B923;color:#070E1A}
+
+.tm-walknav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:920px;margin:20px auto 0;padding:0 18px}
+.tm-walknav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.08em}
+.tm-walknav a.primary{background:#E8B923;border-color:#E8B923;color:#070E1A}
+.content .tm-walknav{padding:0;margin-top:20px}
+
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html[data-tm-top="pad"] body{padding-top:62px}
+html:not([data-tm-top="own"]) .live{top:68px!important}
+html[data-tm-top="over"] .hero-text{top:88px!important}
+@media(prefers-reduced-motion:reduce){#tm-walk{transition:opacity .2s ease}#tm-walk.on .tm-w-bar i{transition:none}}
+/* ===== /TM-WALK ===== */
+</style>
+<style id="tm-top-css">
+/* ===== TM-TOP: jednotný horný bar SK/EN (rovnaký vo všetkých súboroch) ===== */
+.tm-top{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px;background:linear-gradient(180deg,rgba(7,14,26,.94),rgba(7,14,26,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,185,35,.18)}
+.tm-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tm-lang{display:flex;border:1px solid rgba(232,185,35,.6);border-radius:999px;overflow:hidden;flex:none}
+.tm-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#E8B923;font:700 12px Arial,sans-serif;letter-spacing:.06em;text-decoration:none}
+.tm-lang a[aria-current="true"]{background:#E8B923;color:#070E1A}
+.tm-brand{color:#E8B923;font:700 13px Arial,sans-serif;letter-spacing:3px;white-space:nowrap}
+.tm-home{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif;letter-spacing:.1em;flex:none}
+.tm-home:hover{background:#E8B923;border-color:#E8B923;color:#070E1A}
+@media(max-width:420px){.tm-brand{font-size:11px;letter-spacing:2px}.tm-home{padding:0 12px}}
+/* ===== /TM-TOP ===== */
+</style>
+<style id="tm-top-offset">
+/* odsadenie pre pevný bar (zachováva pôvodné rozloženie stránky) */
+.live{top:68px!important}
+.hero-text{top:88px!important}
+</style>
+</head><body class="no-anim">
+<header class="tm-top"><div class="tm-left"><div class="tm-lang" role="group" aria-label="Language"><a href="/ostrov/sud.html" hreflang="sk" lang="sk">SK</a><a href="/en/ostrov/sud.html" hreflang="en" lang="en" aria-current="true">EN</a></div><span class="tm-brand">TRADERMAKER</span></div><a class="tm-home" href="/en/">HOME</a></header>
+<header><div class="live"><i></i><span>LIVE • LOCKED</span><b>ISLAND • COURT</b></div></header>
+<section class="hero" aria-label="Court">
+<svg class="stage" id="stage" viewBox="0 0 1920 1280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Court — scales in the pavilion by the sea">
+<defs>
+<radialGradient id="gl"><stop offset="0" stop-color="#FFC25A" stop-opacity=".85"/><stop offset=".35" stop-color="#FFB040" stop-opacity=".35"/><stop offset="1" stop-color="#FFB040" stop-opacity="0"/></radialGradient>
+<radialGradient id="gs"><stop offset="0" stop-color="#F6D98A" stop-opacity=".5"/><stop offset=".5" stop-color="#E8B923" stop-opacity=".14"/><stop offset="1" stop-color="#E8B923" stop-opacity="0"/></radialGradient>
+</defs>
+<image href="../../assets/img/tm-8f67cc377bf4.webp" x="0" y="0" width="1920" height="1280"/>
+<g class="pv" id="gBeam" style="transform-origin:964px 660px"><g class="sw-b"><image href="../../assets/img/tm-7b14c402bdca.webp" x="760" y="610" width="400" height="106"/></g></g>
+<g class="pv" id="gL"><g class="sw-l"><image href="../../assets/img/tm-3bc74caa180a.webp" x="700" y="710" width="235" height="285"/></g></g>
+<g class="pv" id="gR"><g class="sw-r"><image href="../../assets/img/tm-50aff7a669d5.webp" x="990" y="710" width="230" height="285"/></g></g>
+<circle class="glow" id="glS" cx="964" cy="800" r="460" fill="url(#gs)" opacity="0"/>
+<circle class="glow" id="glA" cx="547" cy="413" r="190" fill="url(#gl)" opacity="0"/>
+<circle class="glow" id="glB" cx="1465" cy="384" r="190" fill="url(#gl)" opacity="0"/>
+<circle class="glow" id="glC" cx="1843" cy="394" r="190" fill="url(#gl)" opacity="0"/>
+</svg>
+<div class="hero-text"><p class="k" data-sk="SÚD • VONKU • PAVILÓN" data-en="COURT • OUTSIDE • PAVILION">COURT • OUTSIDE • PAVILION</p><h1 data-sk="Súd" data-en="Court">Court</h1><p data-sk="Sudca je tvoj plán. Nie tvoja výhovorka." data-en="The judge is your plan. Not your excuse.">The judge is your plan. Not your excuse.</p></div>
+</section>
+
+<div class="steps" id="steps" aria-hidden="true">
+<svg viewBox="0 0 1920 340" preserveAspectRatio="none">
+<defs>
+<filter id="stone" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="4" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .5  0 0 0 0 .55  0 0 0 0 .66  0 0 0 .5 -.12" result="t"/><feComposite in="t" in2="SourceGraphic" operator="in" result="tt"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tt"/></feMerge></filter>
+<linearGradient id="tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55627a"/><stop offset="1" stop-color="#3a4558"/></linearGradient>
+<linearGradient id="ri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242d3e"/><stop offset="1" stop-color="#171e2c"/></linearGradient>
+<linearGradient id="sd" x1="0" x2="1"><stop offset="0" stop-color="#070E1A" stop-opacity=".95"/><stop offset=".22" stop-color="#070E1A" stop-opacity="0"/><stop offset=".78" stop-color="#070E1A" stop-opacity="0"/><stop offset="1" stop-color="#070E1A" stop-opacity=".95"/></linearGradient>
+</defs>
+<g filter="url(#stone)">
+<polygon points="330,0 1590,0 1650,40 270,40" fill="url(#tr)"/>
+<polygon points="270,40 1650,40 1700,84 220,84" fill="url(#ri)"/>
+<polygon points="220,84 1700,84 1760,130 160,130" fill="url(#tr)"/>
+<polygon points="160,130 1760,130 1820,178 100,178" fill="url(#ri)"/>
+<polygon points="100,178 1820,178 1890,228 30,228" fill="url(#tr)"/>
+<polygon points="30,228 1890,228 1930,290 -10,290" fill="url(#ri)"/>
+<polygon points="-10,290 1930,290 1930,340 -10,340" fill="url(#tr)"/>
+</g>
+<g fill="#fff" opacity=".16"><rect x="330" y="0" width="1260" height="2"/><rect x="220" y="84" width="1480" height="2"/><rect x="100" y="178" width="1720" height="2"/><rect x="-10" y="290" width="1940" height="2"/></g>
+<g fill="#F4B6CC" opacity=".7"><ellipse cx="700" cy="18" rx="9" ry="4" transform="rotate(-20 700 18)"/><ellipse cx="1210" cy="104" rx="10" ry="4" transform="rotate(15 1210 104)"/><ellipse cx="420" cy="200" rx="11" ry="4.5" transform="rotate(30 420 200)"/><ellipse cx="1500" cy="310" rx="11" ry="4.5" transform="rotate(-25 1500 310)"/><ellipse cx="930" cy="256" rx="8" ry="3.5" transform="rotate(8 930 256)"/></g>
+<rect width="1920" height="340" fill="url(#sd)"/>
+</svg>
+</div>
+
+<div class="below" data-tm-fade>
+<p class="state" id="state" aria-live="polite"></p>
+<p class="verdict" data-sk="Neodsudzuj sa. Toto bola tvoja chyba. Toto si dojebal. A to je dobre." data-en="Don't condemn yourself. This was your mistake. You screwed this up. And that's good.">Don't condemn yourself. This was your mistake. You screwed this up. And that's good.</p>
+<button type="button" class="truth" id="truth" data-sk="Napísal som pravdu, aj keď to bola strata" data-en="I wrote the truth, even though it was a loss">I wrote the truth, even though it was a loss</button>
+<p class="small" data-sk="Nie je to streak. Je to pravda. Keď nenapíšeš, nič sa nestane." data-en="It's not a streak. It's the truth. If you don't write, nothing happens.">It's not a streak. It's the truth. If you don't write, nothing happens.</p>
+<div data-tm-walknav></div>
+</div>
+<div class="foot"><span data-sk="TraderMaker • Ostrov • Súd — infinity, bez ohraničenia" data-en="TraderMaker • Island • Court — infinity, without limits">TraderMaker • Island • Court — infinity, without limits</span><br><span data-sk="Len informácie, nie odporúčanie. Rozhoduješ sa sám." data-en="Information only, not a recommendation. You decide for yourself.">Information only, not a recommendation. You decide for yourself.</span></div>
+
+<script id="sud-js">
+/* ===== COURT: the whole Court changes with truthful diary entries (one truth shared with the Garden) ===== */
+(function () {
+  'use strict';
+  var KEY = 'tm-ostrov-zahrada';              // same key as the Garden
+  var COUNT_FIELDS = ['listy','leaves','count','pocet','n','total','dennicky','pravdy','truths','entries','items'];
+
+  /* ---- reading / writing the count (same count as the Garden: 23 leaves = 23 steps) ---- */
+  function countOf(v) {
+    if (v == null) return 0;
+    if (typeof v === 'number') return isFinite(v) && v > 0 ? Math.floor(v) : 0;
+    if (typeof v === 'string') { var x = parseInt(v, 10); return isNaN(x) || x < 0 ? 0 : x; }
+    if (Array.isArray(v)) return v.length;
+    if (typeof v === 'object') {
+      for (var i = 0; i < COUNT_FIELDS.length; i++) if (COUNT_FIELDS[i] in v) return countOf(v[COUNT_FIELDS[i]]);
+      var k; for (k in v) if (Array.isArray(v[k])) return v[k].length;
+      for (k in v) if (typeof v[k] === 'number') return countOf(v[k]);
+    }
+    return 0;
+  }
+  function load() {
+    try { var raw = localStorage.getItem(KEY); if (raw == null) return null; try { return JSON.parse(raw); } catch (e) { return raw; } }
+    catch (e) { return null; }
+  }
+  function readN() { return countOf(load()); }
+  function bump(v) {                            // adds 1 truth in the form the Garden stores it
+    var entry = { t: new Date().toISOString(), pravda: true, z: 'sud' };
+    if (v == null) return 1;
+    if (typeof v === 'number') return v + 1;
+    if (typeof v === 'string') { var x = parseInt(v, 10); return isNaN(x) ? 1 : x + 1; }
+    if (Array.isArray(v)) { v.push(entry); return v; }
+    if (typeof v === 'object') {
+      var i, k;
+      for (i = 0; i < COUNT_FIELDS.length; i++) { k = COUNT_FIELDS[i]; if (k in v) { v[k] = bump(v[k]); return v; } }
+      for (k in v) if (Array.isArray(v[k])) { v[k].push(entry); return v; }
+      for (k in v) if (typeof v[k] === 'number') { v[k] += 1; return v; }
+      v.count = 1; return v;
+    }
+    return 1;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(bump(load()))); } catch (e) {}
+  }
+
+  /* ---- what the Court looks like for count n ---- */
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function tilt(n) {                           // tilt degrees (0 = exactly in the middle)
+    if (n >= 31) return 0;
+    if (n <= 10) return lerp(10, 7.5, n / 10);
+    if (n <= 30) return lerp(7.5, 1.5, (n - 10) / 20);
+    return lerp(1.5, 0, n - 30);
+  }
+  function bright(n) {                         // pavilion: 0 dark, 1–10 just +5%, 11–30 bright and calm
+    if (n >= 31) return .96;
+    if (n <= 10) return .60 + .003 * n;
+    return .63 + (n - 10) * (.25 / 20);
+  }
+  function stepsB(n) {                         // stone steps
+    if (n >= 31) return 1;
+    if (n <= 10) return .45 + .005 * n;
+    return .50 + (n - 10) * (.36 / 20);
+  }
+  function glow(n) { return n >= 31 ? .9 : n <= 10 ? .012 * n : lerp(.12, .6, (n - 10) / 20); }
+
+  var TXT = {
+    0:  ['Váhy sú ťažké na jednej strane. Tak sa súdiš sám so sebou. Ticho je ťažké.', 'The scales hang heavy on one side. This is how you judge yourself alone. The silence is heavy.'],
+    1:  ['Váhy sa pomaly vyrovnávajú. Každá pravda je o kúsok bližšie k stredu.', 'The scales slowly level out. Every truth is a little closer to the centre.'],
+    11: ['Váhy sú skoro vyrovnané. Pavilón je kľudný, nie ťažký. Cítiš, že sudca je tvoj plán, nie tvoja výhovorka.', 'The scales are almost level. The pavilion is calm, not heavy. You feel the judge is your plan, not your excuse.'],
+    31: ['Sudca je tvoj plán. Nie pocit, nie panika. Verdikt si napísal pred vstupom.', 'The judge is your plan. Not a feeling, not panic. You wrote the verdict before you entered.']
+  };
+  function textKey(n) { return n >= 31 ? 31 : n >= 11 ? 11 : n >= 1 ? 1 : 0; }
+  function lang() { return document.documentElement.lang === 'sk' ? 'sk' : 'en'; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), steps = $('steps'), st = $('state');
+  var HUB = [964, 660], PL = [808, 710], PR = [1113, 710];
+  function swing(p, deg) {                     // pan mount shift when the beam rotates by deg around the axis
+    var a = deg * Math.PI / 180, dx = p[0] - HUB[0], dy = p[1] - HUB[1];
+    return [dx * Math.cos(a) - dy * Math.sin(a) - dx, dx * Math.sin(a) + dy * Math.cos(a) - dy];
+  }
+  var lastKey = -1;
+  function render(n) {
+    var deg = -tilt(n);                        // left side (heavy) down
+    $('gBeam').style.transform = 'rotate(' + deg.toFixed(3) + 'deg)';
+    var l = swing(PL, deg), r = swing(PR, deg);
+    $('gL').style.transform = 'translate(' + l[0].toFixed(2) + 'px,' + l[1].toFixed(2) + 'px)';
+    $('gR').style.transform = 'translate(' + r[0].toFixed(2) + 'px,' + r[1].toFixed(2) + 'px)';
+    stage.style.filter = 'brightness(' + bright(n).toFixed(3) + ') saturate(' + (0.82 + 0.18 * Math.min(1, n / 31)).toFixed(3) + ')';
+    steps.style.filter = 'brightness(' + stepsB(n).toFixed(3) + ')';
+    var g = glow(n);
+    ['glA','glB','glC'].forEach(function (id) { $(id).setAttribute('opacity', g.toFixed(3)); });
+    $('glS').setAttribute('opacity', (n >= 31 ? .7 : Math.max(0, (n - 10) / 30) * .7).toFixed(3));
+    document.documentElement.style.setProperty('--sw', (n >= 31 ? 0 : lerp(.5, .15, Math.min(1, n / 30))).toFixed(2) + 'deg');
+    var k = textKey(n), idx = lang() === 'en' ? 1 : 0, txt = TXT[k][idx];
+    if (st.textContent !== txt) {
+      if (lastKey !== -1 && k !== lastKey) { st.classList.add('fade'); setTimeout(function () { st.textContent = txt; st.classList.remove('fade'); }, 400); }
+      else st.textContent = txt;
+    }
+    lastKey = k;
+  }
+
+  render(readN());
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.remove('no-anim'); }); });
+
+  $('truth').addEventListener('click', function () { save(); render(readN()); });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) render(readN()); });
+  window.addEventListener('pageshow', function () { render(readN()); });
+})();
+</script>
+<script id="tm-walk-js">
+/* ===== TM-WALK: shared transition + navigation (same code in every file; the language switch is plain links, no JS) ===== */
+(function () {
+  'use strict';
+  if (window.TM && window.TM.ready) return;
+
+  /* ---------- SETTINGS (change here) ---------- */
+  var WALK_MS = 1450;                       // transition duration in ms
+  var PILL = [                              // bottom pill: [file without .html, name]
+    ['ostrov', 'ISLAND'], ['sud', 'COURT'], ['zahrada', 'GARDEN'], ['stanica', 'STATION'],
+    ['majak', 'LIGHTHOUSE'], ['pivnica', 'BASEMENT'], ['pocasie', 'WEATHER'],
+    ['trhovisko', 'MARKETPLACE'], ['lupez', 'ROBBERY'], ['vestica', 'FORTUNE TELLER']
+  ];
+  var FLOW = {                              // BACK / CONTINUE THE WALK for every page
+    brana: { back: 'index', next: 'specialna_ponuka' },
+    specialna_ponuka: { back: 'index', next: 'pocasie' },
+    ostrov: { back: 'index', next: 'zahrada' },
+    zahrada: { back: 'pivnica', next: 'sud' },
+    sud: { back: 'zahrada', next: 'stanica' },
+    stanica: { back: 'sud', next: 'majak' },
+    majak: { back: 'stanica', next: 'pivnica' },
+    pivnica: { back: 'majak', next: 'zahrada' },
+    pocasie: { back: 'specialna_ponuka', next: 'trhovisko' },
+    trhovisko: { back: 'pocasie', next: 'lupez' },
+    lupez: { back: 'trhovisko', next: 'vestica' },
+    vestica: { back: 'lupez', next: 'ostrov' }
+  };
+  /* ---------- /SETTINGS ---------- */
+
+  var root = document.documentElement;
+  var ISL = { ostrov: 1, sud: 1, zahrada: 1, stanica: 1, majak: 1, pivnica: 1 };
+  function U(n) {   /* správna relatívna cesta medzi koreňom a ostrov/ */
+    var here = /\/ostrov\/[^\/]*$/.test(location.pathname), there = !!ISL[n];
+    return (here && !there ? '../' : (!here && there ? 'ostrov/' : '')) + n + '.html';
+  }
+  var PAGE = root.getAttribute('data-tm-page') || '';
+  var busy = false, ov = null;
+
+  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+
+  /* ---------- is it a link to another TraderMaker page? ---------- */
+  function internal(a) {
+    if (!a || !a.getAttribute) return false;
+    if (a.closest && a.closest('.tm-lang')) return false;            // prepínač jazyka: nikdy walk
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return false;
+    if (a.hasAttribute('download') || a.target === '_blank') return false;
+    if (a.protocol !== location.protocol || a.host !== location.host) return false;
+    if (!/^\/en(\/|$)/.test(a.pathname)) return false;               // EN stránka: walk len pre /en/ linky, SK linky bez prechodu
+    if (!/(\.html?|\/)$/.test(a.pathname)) return false;
+    if (a.pathname === location.pathname && a.search === location.search && a.hash) return false;
+    return true;
+  }
+  function mark(scope) {
+    (scope || document).querySelectorAll('a[href]:not([data-walk])').forEach(function (a) {
+      if (internal(a)) a.setAttribute('data-walk', '');
+    });
+  }
+
+  /* ---------- WALK… transition ---------- */
+  function makeOverlay() {
+    ov = document.createElement('div');
+    ov.id = 'tm-walk';
+    ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<div class="tm-w-t">WALK…</div><div class="tm-w-bar"><i></i></div>';
+    document.body.appendChild(ov);
+  }
+  function walk(url) {
+    if (busy) return;
+    busy = true;
+    var r = reduced();
+    ov.classList.toggle('tm-rm', r);
+    void ov.offsetWidth;                    // locks the bar's initial state (0%)
+    ov.classList.add('on');
+    setTimeout(function () { location.href = url; }, r ? 200 : WALK_MS);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest && e.target.closest('.tm-lang')) return;   // prepínač jazyka = obyčajná linka, nikdy bez prechodu
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !(a.hasAttribute('data-walk') || internal(a)) || !internal(a)) return;
+    e.preventDefault();
+    if (a.pathname === location.pathname && a.search === location.search) { window.scrollTo(0, 0); return; }
+    walk(a.href);
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && ov) { busy = false; ov.classList.remove('on'); }
+  });
+
+  /* ---------- navigation ---------- */
+  function buildPill() {
+    if (document.querySelector('.tm-pill')) return;
+    var n = document.createElement('nav');
+    n.className = 'tm-pill';
+    n.setAttribute('aria-label', 'TraderMaker');
+    n.innerHTML = PILL.map(function (p) {
+      return '<a href="' + U(p[0]) + '" data-walk' + (p[0] === PAGE ? ' class="on" aria-current="page"' : '') + '>' + p[1] + '</a>';
+    }).join('');
+    document.body.appendChild(n);
+    var on = n.querySelector('a.on');
+    if (on) n.scrollLeft = on.offsetLeft - (n.clientWidth - on.offsetWidth) / 2;
+  }
+  function buildWalkNav() {
+    var f = FLOW[PAGE], slot = document.querySelector('[data-tm-walknav]');
+    if (!f || !slot) return;
+    slot.className = 'tm-walknav';
+    slot.innerHTML =
+      '<a href="' + U(f.back) + '" data-walk data-sk="SPÄŤ" data-en="BACK">BACK</a>' +
+      '<a class="primary" href="' + U(f.next) + '" data-walk data-sk="POKRAČOVAŤ V PRECHÁDZKE" data-en="CONTINUE THE WALK">CONTINUE THE WALK</a>';
+  }
+
+  /* ---------- arrival on a new page: hero zoom 1.08 → 1.0 (2.4 s) + fade-up (0.65 s, stagger 120 ms) ---------- */
+  function arrive() {
+    if (!document.body.animate) return;
+    if (reduced()) { document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); return; }
+    var hero = document.querySelector('[data-tm-hero]') || document.querySelector('.stage') ||
+      document.querySelector('.hero > img') || document.querySelector('.hero') ||
+      document.querySelector('main section') || document.querySelector('.gate') || document.querySelector('.card');
+    if (hero) hero.animate([{ scale: 1.08 }, { scale: 1 }], { duration: 2400, easing: 'cubic-bezier(.22,1,.36,1)' });
+    var sel = '[data-tm-fade],.hero-text>*,.hero h1,.hero .en,.hero .line,.hero .slip,.hero .what,.content,.truth,.gate,.card,.tm-walknav';
+    var list = [].slice.call(document.querySelectorAll(sel)).filter(function (el, i, all) {
+      var r = el.getBoundingClientRect();
+      if (r.top > innerHeight * 1.2) return false;
+      return !all.some(function (o) { return o !== el && o.contains(el); });
+    }).slice(0, 10);
+    list.forEach(function (el, i) {
+      el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 600, delay: i * 80, easing: 'ease-out', fill: 'backwards' });
+    });
+  }
+
+  /* ---------- start ---------- */
+  makeOverlay();
+  buildPill();
+  buildWalkNav();
+  mark();
+  var t = 0;
+  if (window.MutationObserver) {
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(mark, 150); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  requestAnimationFrame(arrive);
+
+  window.TM = { ready: true, walk: walk };
+})();
+/* ===== /TM-WALK ===== */
+</script>
+</body></html>
+

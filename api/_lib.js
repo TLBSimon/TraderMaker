@@ -4,8 +4,21 @@ const crypto = require("crypto");
 
 function env(name) {
   const v = process.env[name];
-  if (!v) throw new Error("Chýba env premenná " + name);
+  if (!v) {
+    const e = new Error("Chýba env premenná " + name + " vo Vercel Environment Variables.");
+    e.code = "missing_env";
+    e.envName = name;
+    throw e;
+  }
   return v;
+}
+
+// Jednotná odpoveď pri chýbajúcej konfigurácii: zrozumiteľná chyba, nie pád.
+function sendError(res, e) {
+  if (e && e.code === "missing_env") {
+    return res.status(500).json({ error: "config", message: e.message });
+  }
+  return res.status(500).json({ error: "server" });
 }
 
 async function sb(path, options) {
@@ -37,6 +50,39 @@ async function findUserByEmail(email) {
 
 function sha256hex(s) {
   return crypto.createHash("sha256").update(String(s), "utf8").digest("hex");
+}
+
+// Heslá: klient posiela SHA-256 hesla; server ho ukladá ako scrypt so soľou
+// vo formáte scrypt$N$r$p$salt$hash. Staré záznamy (čistý SHA-256) sa pri
+// úspešnom prihlásení automaticky prepíšu na scrypt (migrácia pri prihlásení).
+const SCRYPT = { N: 16384, r: 8, p: 1, keylen: 64 };
+function upgradePasswordHash(sha256Value) {
+  const salt = crypto.randomBytes(16);
+  const hash = crypto.scryptSync(String(sha256Value), salt, SCRYPT.keylen, SCRYPT);
+  return ["scrypt", SCRYPT.N, SCRYPT.r, SCRYPT.p, salt.toString("base64"), hash.toString("base64")].join("$");
+}
+function isLegacyHash(stored) {
+  return /^[a-f0-9]{64}$/.test(String(stored || ""));
+}
+// Vráti { ok, needsUpgrade } pre heslo v čistom tvare.
+function verifyPassword(password, stored) {
+  const sha = sha256hex(password);
+  if (isLegacyHash(stored)) {
+    const a = Buffer.from(sha), b = Buffer.from(String(stored));
+    const ok = a.length === b.length && crypto.timingSafeEqual(a, b);
+    return { ok, needsUpgrade: ok };
+  }
+  const parts = String(stored || "").split("$");
+  if (parts.length !== 6 || parts[0] !== "scrypt") return { ok: false, needsUpgrade: false };
+  try {
+    const expected = Buffer.from(parts[5], "base64");
+    const actual = crypto.scryptSync(sha, Buffer.from(parts[4], "base64"), expected.length, {
+      N: Number(parts[1]), r: Number(parts[2]), p: Number(parts[3]),
+    });
+    return { ok: actual.length === expected.length && crypto.timingSafeEqual(actual, expected), needsUpgrade: false };
+  } catch {
+    return { ok: false, needsUpgrade: false };
+  }
 }
 
 function sign(payload) {
@@ -86,4 +132,4 @@ function isEntitled(userValue) {
   );
 }
 
-module.exports = { env, sb, findUserByEmail, sha256hex, sign, verify, readCookie, isEntitled };
+module.exports = { env, sendError, sb, findUserByEmail, sha256hex, upgradePasswordHash, isLegacyHash, verifyPassword, sign, verify, readCookie, isEntitled };

@@ -1,7 +1,7 @@
 // api/session.js — serverové prihlásenie pre prémiový obsah.
 // Overí e-mail + heslo voči tm_records (service role) a nastaví podpísanú
 // HttpOnly cookie. Bez tejto cookie api/premium obsah nevydá.
-const { findUserByEmail, sha256hex, sign, isEntitled } = require("./_lib");
+const { findUserByEmail, verifyPassword, upgradePasswordHash, sha256hex, sign, isEntitled, sb, sendError } = require("./_lib");
 
 module.exports = async (req, res) => {
   if (req.method === "DELETE") {
@@ -14,8 +14,18 @@ module.exports = async (req, res) => {
     if (!email || !password) return res.status(400).json({ error: "missing" });
     const row = await findUserByEmail(email);
     const value = row && row.value;
-    if (!value || !value.passwordHash || value.passwordHash !== sha256hex(password)) {
+    const check = value && value.passwordHash ? verifyPassword(password, value.passwordHash) : { ok: false };
+    if (!check.ok) {
       return res.status(401).json({ error: "credentials" });
+    }
+    if (check.needsUpgrade) {
+      // Migrácia starého SHA-256 na scrypt so soľou; zlyhanie neblokuje prihlásenie.
+      try {
+        await sb("tm_records?id=eq." + encodeURIComponent(row.id), {
+          method: "PATCH",
+          body: { value: Object.assign({}, value, { passwordHash: upgradePasswordHash(sha256hex(password)) }) },
+        });
+      } catch {}
     }
     const entitled = isEntitled(value);
     const token = sign({
@@ -30,6 +40,6 @@ module.exports = async (req, res) => {
     );
     return res.status(200).json({ ok: true, entitled });
   } catch (e) {
-    return res.status(500).json({ error: "server" });
+    return sendError(res, e);
   }
 };

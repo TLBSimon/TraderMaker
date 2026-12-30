@@ -4,7 +4,7 @@
 // tečú len cez túto funkciu so service role.
 // Pravidlá: whitelist kolekcií, passwordHash sa nikdy nevracia,
 // paid/role si klient nevie nastaviť sám.
-const { sb } = require("./_lib");
+const { sb, sendError, upgradePasswordHash, isLegacyHash } = require("./_lib");
 
 const COLLECTIONS = ["users", "trades", "checklists", "comments", "teams", "garden"];
 
@@ -22,6 +22,15 @@ function guardValue(collection, value, existing) {
     v.paid = existing ? existing.paid === true : false;
     v.role = existing ? existing.role || "Klient" : "Klient";
     if (existing && !v.passwordHash) v.passwordHash = existing.passwordHash || "";
+    else if (isLegacyHash(v.passwordHash) && (!existing || v.passwordHash !== existing.passwordHash)) {
+      // Nové heslo od klienta (SHA-256) server uloží ako scrypt so soľou.
+      v.passwordHash = upgradePasswordHash(v.passwordHash);
+    } else if (existing && v.passwordHash !== existing.passwordHash) {
+      // Klient nesmie nastaviť vlastný hash vo formáte scrypt ani iný cudzí tvar.
+      v.passwordHash = existing.passwordHash || "";
+    } else if (!existing && v.passwordHash && !isLegacyHash(v.passwordHash)) {
+      v.passwordHash = "";
+    }
   }
   return v;
 }
@@ -64,6 +73,6 @@ module.exports = async (req, res) => {
     }
     return res.status(405).json({ error: "method" });
   } catch (e) {
-    return res.status(500).json({ error: "server" });
+    return sendError(res, e);
   }
 };

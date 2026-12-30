@@ -3,7 +3,7 @@
 // nie sú verejne dostupné ako statické súbory.
 const fs = require("fs");
 const path = require("path");
-const { verify, readCookie, findUserByEmail, isEntitled } = require("./_lib");
+const { verify, readCookie, findUserByEmail, isEntitled, sendError } = require("./_lib");
 
 const PAGES = {
   emocie: "emocie.html",
@@ -18,7 +18,12 @@ module.exports = async (req, res) => {
   const page = String((req.query && req.query.page) || "");
   const file = PAGES[page];
   if (!file) return res.status(404).send("Not found");
-  const session = verify(readCookie(req, "tm_session"));
+  let session;
+  try {
+    session = verify(readCookie(req, "tm_session"));
+  } catch (e) {
+    return sendError(res, e);
+  }
   const en = page.startsWith("en/");
   if (!session) {
     res.setHeader("Location", (en ? "/en/" : "/") + "#registracia");
@@ -32,7 +37,7 @@ module.exports = async (req, res) => {
       return res.status(302).end();
     }
   } catch (e) {
-    return res.status(500).send("Server error");
+    return sendError(res, e);
   }
   const html = fs.readFileSync(path.join(__dirname, "_protected", file), "utf8");
   res.setHeader("Content-Type", "text/html; charset=utf-8");

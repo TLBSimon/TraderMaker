@@ -6,7 +6,7 @@
 // udalosti: checkout.session.completed, invoice.paid,
 // customer.subscription.deleted, invoice.payment_failed
 const crypto = require("crypto");
-const { env, sb, findUserByEmail } = require("./_lib");
+const { env, sb, findUserByEmail, sendError } = require("./_lib");
 
 function readRaw(req) {
   return new Promise((resolve, reject) => {
@@ -56,7 +56,13 @@ module.exports = async (req, res) => {
   } catch {
     return res.status(400).json({ error: "body" });
   }
-  if (!verifySignature(raw, req.headers["stripe-signature"], env("STRIPE_WEBHOOK_SECRET"))) {
+  let secret;
+  try {
+    secret = env("STRIPE_WEBHOOK_SECRET");
+  } catch (e) {
+    return sendError(res, e);
+  }
+  if (!verifySignature(raw, req.headers["stripe-signature"], secret)) {
     return res.status(400).json({ error: "signature" });
   }
   let event;
